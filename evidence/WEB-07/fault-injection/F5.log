@@ -1,0 +1,61 @@
+===== F5 a stopped run loses the output that arrived | unit-runtime: CAUGHT
+     × keeps the output that arrived before a program was stopped 52ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/client.test.ts > BrowserRuntime: standard input and output (WEB-07) > keeps the output that arrived before a program was stopped
+AssertionError: expected { kind: 'stopped', …(4) } to deeply equal { kind: 'stopped', …(4) }
+
+- Expected
++ Received
+
+@@ -3,24 +3,15 @@
+      "stderr": {
+        "kept": 0,
+        "written": 0,
+      },
+      "stdout": {
+-       "kept": 3,
+-       "written": 3,
++       "kept": 0,
++       "written": 0,
+      },
+    },
+    "diagnostics": "a warning
+  ",
+    "during": "running",
+    "kind": "stopped",
+-   "output": [
+-     {
+-       "bytes": Uint8Array [
+-         104,
+-         105,
+-         10,
+-       ],
+-       "stream": "stdout",
+-     },
+-   ],
++   "output": [],
+  }
+
+ ❯ test/client.test.ts:552:26
+    550|     });
+    551|
+    552|     await expect(outcome).resolves.toEqual({
+       |                          ^
+    553|       kind: "stopped",
+    554|       during: "running",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 85 passed (86)
+   Start at  17:54:11
+   Duration  3.53s (tests 96%, import 2%, transform 2%)
+
+[ELIFECYCLE] Test failed. See above for more details.
+Error: ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL
+
+  × "pnpm recursive run" failed in /home/user/website_ide/packages/browser-runtime
+

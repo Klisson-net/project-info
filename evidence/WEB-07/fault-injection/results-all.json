@@ -1,0 +1,94 @@
+[
+  {
+    "fault": "F1",
+    "what": "the output capture ignores the limit",
+    "file": "packages/browser-runtime/src/streams.ts",
+    "checks": {
+      "unit-runtime": "caught"
+    },
+    "caught": true
+  },
+  {
+    "fault": "F2",
+    "what": "standard input is ignored (always end of file)",
+    "file": "packages/browser-runtime/src/streams.ts",
+    "checks": {
+      "unit-runtime": "caught"
+    },
+    "caught": true
+  },
+  {
+    "fault": "F3",
+    "what": "standard error is captured as standard output",
+    "file": "packages/browser-runtime/src/run.ts",
+    "checks": {
+      "unit-runtime": "caught"
+    },
+    "caught": true
+  },
+  {
+    "fault": "F4",
+    "what": "the runner holds output back instead of posting each write",
+    "file": "packages/browser-runtime/src/forward.ts",
+    "checks": {
+      "unit-runtime": "caught",
+      "e2e:output appears while the program runs": "caught"
+    },
+    "caught": true
+  },
+  {
+    "fault": "F5",
+    "what": "a stopped run loses the output that arrived",
+    "file": "packages/browser-runtime/src/client.ts",
+    "checks": {
+      "unit-runtime": "caught"
+    },
+    "caught": true
+  },
+  {
+    "fault": "F6",
+    "what": "the IDE does not check the input's size",
+    "file": "apps/ide/src/Workspace.tsx",
+    "checks": {
+      "e2e:an input over its limit": "caught"
+    },
+    "caught": true
+  },
+  {
+    "fault": "F7",
+    "what": "the output view drops the newline that ends a block",
+    "file": "apps/ide/src/run-view.ts",
+    "checks": {
+      "unit-ide": "caught",
+      "e2e:kept up to its limit": "caught"
+    },
+    "caught": true
+  },
+  {
+    "fault": "F8",
+    "what": "the parts of a gathered write are not joined",
+    "file": "packages/browser-runtime/src/run.ts",
+    "checks": {
+      "unit-runtime": "caught"
+    },
+    "caught": true
+  },
+  {
+    "fault": "F9",
+    "what": "the runner does not send the last grouped output before reporting the end",
+    "file": "packages/browser-runtime/src/runner-worker.ts",
+    "checks": {
+      "e2e:kept up to its limit": "caught"
+    },
+    "caught": true
+  },
+  {
+    "fault": "F10",
+    "what": "the browser lays out every block of output (no content-visibility)",
+    "file": "apps/ide/src/app.css",
+    "checks": {
+      "e2e:floods its output": "missed"
+    },
+    "caught": false
+  }
+]

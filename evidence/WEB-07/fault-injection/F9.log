@@ -1,0 +1,27 @@
+===== F9 the runner does not send the last grouped output before reporting the end | e2e:kept up to its limit: CAUGHT
+
+Running 1 test using 1 worker
+
+[1/1] [chromium] › e2e/streams.e2e.ts:94:1 › each output stream is kept up to its limit and the page says what was cut
+  1) [chromium] › e2e/streams.e2e.ts:94:1 › each output stream is kept up to its limit and the page says what was cut 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "finished writing
+    "
+    Received: ""
+
+      108 |   expect(stdout.endsWith("000104856\n000104")).toBe(true);
+      109 |   // Standard error has its own limit, so the program's last line is still shown.
+    > 110 |   expect(await streamText(page, "stderr")).toBe("finished writing\n");
+          |                                            ^
+      111 |   // 3,000,000 bytes written, 1,048,576 kept: 1,951,424 not kept.
+      112 |   await expect(cutNotices(page)).toHaveText([
+      113 |     "Standard output reached its limit: the first 1.0 MB are shown, the remaining 2.0 MB were not kept.",
+        at /home/user/website_ide/apps/ide/e2e/streams.e2e.ts:110:44
+
+    Error Context: test-results/streams.e2e.ts-each-output-74051--the-page-says-what-was-cut-chromium/error-context.md
+
+
+  1 failed
+    [chromium] › e2e/streams.e2e.ts:94:1 › each output stream is kept up to its limit and the page says what was cut 

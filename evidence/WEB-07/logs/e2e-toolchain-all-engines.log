@@ -1,0 +1,58 @@
+$ pnpm --recursive --workspace-concurrency=1 --no-bail test:e2e
+$ playwright test
+
+Running 30 tests using 2 workers
+
+  ✓   1 [chromium] › e2e/bundle.e2e.ts:138:1 › a clean browser downloads and verifies the pinned C bundle, then builds C with it (6.1s)
+  ✓   2 [firefox] › e2e/bundle.e2e.ts:138:1 › a clean browser downloads and verifies the pinned C bundle, then builds C with it (8.3s)
+  ✓   3 [chromium] › e2e/bundle.e2e.ts:187:1 › a corrupted file is rejected and the compiler never starts (5.0s)
+  ✓   4 [firefox] › e2e/bundle.e2e.ts:187:1 › a corrupted file is rejected and the compiler never starts (6.1s)
+  ✓   5 [chromium] › e2e/bundle.e2e.ts:209:1 › a truncated file is retried, then rejected (4.5s)
+  ✓   7 [chromium] › e2e/bundle.e2e.ts:221:1 › a changed manifest is rejected before any file is downloaded (191ms)
+  ✓   8 [chromium] › e2e/bundle.e2e.ts:232:1 › a missing bundle is reported as a download failure (209ms)
+  ✓   6 [firefox] › e2e/bundle.e2e.ts:209:1 › a truncated file is retried, then rejected (5.3s)
+  ✓  10 [firefox] › e2e/bundle.e2e.ts:221:1 › a changed manifest is rejected before any file is downloaded (367ms)
+  ✓  11 [firefox] › e2e/bundle.e2e.ts:232:1 › a missing bundle is reported as a download failure (467ms)
+  ✓   9 [chromium] › e2e/bundle.e2e.ts:243:1 › a cancelled download keeps the draft, activates nothing, and resumes on Try again (6.5s)
+  ✓  13 [chromium] › e2e/bundle.e2e.ts:276:1 › a connection failure is retried automatically (6.0s)
+  ✓  12 [firefox] › e2e/bundle.e2e.ts:243:1 › a cancelled download keeps the draft, activates nothing, and resumes on Try again (7.8s)
+  ✓  14 [chromium] › e2e/bundle.e2e.ts:290:1 › after repeated failures, Try again downloads only the missing file (6.8s)
+  ✓  15 [firefox] › e2e/bundle.e2e.ts:276:1 › a connection failure is retried automatically (6.9s)
+  ✓  16 [chromium] › e2e/bundle.e2e.ts:314:1 › a second visit takes the verified bundle from the browser cache and downloads nothing (7.9s)
+  ✓  17 [firefox] › e2e/bundle.e2e.ts:290:1 › after repeated failures, Try again downloads only the missing file (7.8s)
+  ✓  18 [chromium] › e2e/bundle.e2e.ts:338:1 › damaged files in the browser cache are rejected and downloaded again (10.4s)
+  ✓  19 [firefox] › e2e/bundle.e2e.ts:314:1 › a second visit takes the verified bundle from the browser cache and downloads nothing (13.0s)
+  ✓  20 [webkit] › e2e/bundle.e2e.ts:138:1 › a clean browser downloads and verifies the pinned C bundle, then builds C with it (6.8s)
+  ✓  22 [webkit] › e2e/bundle.e2e.ts:187:1 › a corrupted file is rejected and the compiler never starts (5.8s)
+  ✓  23 [webkit] › e2e/bundle.e2e.ts:209:1 › a truncated file is retried, then rejected (5.1s)
+  ✓  24 [webkit] › e2e/bundle.e2e.ts:221:1 › a changed manifest is rejected before any file is downloaded (461ms)
+  ✓  25 [webkit] › e2e/bundle.e2e.ts:232:1 › a missing bundle is reported as a download failure (274ms)
+  ✓  21 [firefox] › e2e/bundle.e2e.ts:338:1 › damaged files in the browser cache are rejected and downloaded again (16.6s)
+  ✓  26 [webkit] › e2e/bundle.e2e.ts:243:1 › a cancelled download keeps the draft, activates nothing, and resumes on Try again (6.1s)
+  ✓  27 [webkit] › e2e/bundle.e2e.ts:276:1 › a connection failure is retried automatically (6.1s)
+  ✓  28 [webkit] › e2e/bundle.e2e.ts:290:1 › after repeated failures, Try again downloads only the missing file (7.0s)
+  ✓  29 [webkit] › e2e/bundle.e2e.ts:314:1 › a second visit takes the verified bundle from the browser cache and downloads nothing (10.9s)
+  ✓  30 [webkit] › e2e/bundle.e2e.ts:338:1 › damaged files in the browser cache are rejected and downloaded again (13.7s)
+
+  30 passed (2.0m)
+$ playwright test
+[WebServer] error when starting preview server:
+[WebServer] Error: Found another Vite preview process for this project at http://localhost:4199/ (PID 14915).
+[WebServer] Pass --bypass-lock to bypass this check.
+[WebServer]     at scanCommandLocks (file:///home/user/website_ide/node_modules/.pnpm/vite@8.4.1_@types+node@26.6.11/node_modules/vite/dist/node/cli.js:741:9)
+[WebServer]     at async Object.publish (file:///home/user/website_ide/node_modules/.pnpm/vite@8.4.1_@types+node@26.6.11/node_modules/vite/dist/node/cli.js:808:4)
+[WebServer]     at async BasicMinimalPluginContext.configureServer (file:///home/user/website_ide/node_modules/.pnpm/vite@8.4.1_@types+node@26.6.11/node_modules/vite/dist/node/cli.js:852:3)
+[WebServer]     at async preview (file:///home/user/website_ide/node_modules/.pnpm/vite@8.4.1_@types+node@26.6.11/node_modules/vite/dist/node/chunks/node.js:36237:91)
+[WebServer]     at async CAC.<anonymous> (file:///home/user/website_ide/node_modules/.pnpm/vite@8.4.1_@types+node@26.6.11/node_modules/vite/dist/node/cli.js:1063:18) {
+[WebServer]   plugin: 'vite:command-lock',
+[WebServer]   hook: 'configurePreviewServer'
+[WebServer] }
+Error: Process from config.webServer was not able to start. Exit code: 1
+
+[ELIFECYCLE] Command failed with exit code 1.
+Error: ERR_PNPM_RECURSIVE_FAIL
+
+  × "pnpm recursive run" failed in 1 packages
+
+[ELIFECYCLE] Command failed with exit code 1.
+EXIT 1

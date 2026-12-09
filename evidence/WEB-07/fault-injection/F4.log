@@ -1,0 +1,105 @@
+===== F4 the runner holds output back instead of posting each write | unit-runtime: CAUGHT
+    },
+-   {
+-     "at": 1000,
+-     "texts": [
+-       "b",
+-     ],
+-     "written": 2,
+-   },
+  ]
+
+ ❯ test/forward.test.ts:43:19
+     41|     forwarder.write(chunk("b"), counts(2));
+     42|
+     43|     expect(posts).toEqual([
+       |                   ^
+     44|       { at: 1000, texts: ["a"], written: 1 },
+     45|       { at: 1000, texts: ["b"], written: 2 },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/forward.test.ts > OutputForwarder > groups writes after the immediate posts, posting once the interval has passed
+AssertionError: expected [] to deeply equal [ { at: 1016, …(2) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "at": 1016,
+-     "texts": [
+-       "c",
+-       "d",
+-       "e",
+-     ],
+-     "written": 5,
+-   },
+- ]
++ []
+
+ ❯ test/forward.test.ts:61:28
+     59|     forwarder.write(chunk("e"), counts(5));
+     60|
+     61|     expect(posts.slice(2)).toEqual([{ at: 1016, texts: ["c", "d", "e"]…
+       |                            ^
+     62|   });
+     63|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  2 failed | 84 passed (86)
+   Start at  17:52:04
+   Duration  3.23s (tests 97%, import 2%, transform 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.
+Error: ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL
+
+  × "pnpm recursive run" failed in /home/user/website_ide/packages/browser-runtime
+
+
+===== F4 the runner holds output back instead of posting each write | e2e:output appears while the program runs: CAUGHT
+
+Running 1 test using 1 worker
+
+[1/1] [chromium] › e2e/streams.e2e.ts:118:1 › output appears while the program runs and stays after Stop
+  1) [chromium] › e2e/streams.e2e.ts:118:1 › output appears while the program runs and stays after Stop 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('pre.output')
+    Timeout: 110000ms
+    - Expected  - 2
+    + Received  + 1
+
+    - started, now looping for ever
+    - a warning on stderr
+    + started, now looping for ever
+      ↵
+
+    Call log:
+      - Expect "toHaveText" locator('pre.output') with timeout 110000ms
+      - waiting for locator('pre.output')
+        12 × locator resolved to <pre dir="ltr" tabindex="0" class="output" aria-labelledby="output-title"></pre>
+           - unexpected value ""
+        210 × locator resolved to <pre dir="ltr" tabindex="0" class="output" aria-labelledby="output-title">…</pre>
+            - unexpected value "started, now looping for ever
+    "
+
+
+      132 |   await run(page, program);
+      133 |   // The program never ends, so this output can only have come while it ran.
+    > 134 |   await expect(output(page)).toHaveText(
+          |                              ^
+      135 |     "started, now looping for ever\na warning on stderr\n",
+      136 |     FIRST_RUN,
+      137 |   );
+        at /home/user/website_ide/apps/ide/e2e/streams.e2e.ts:134:30
+
+    Error Context: test-results/streams.e2e.ts-output-appe-729e9-m-runs-and-stays-after-Stop-chromium/error-context.md
+
+
+  1 failed
+    [chromium] › e2e/streams.e2e.ts:118:1 › output appears while the program runs and stays after Stop 

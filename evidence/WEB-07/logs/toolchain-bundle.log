@@ -1,0 +1,11 @@
+$ node scripts/bundle.ts
+Bundle c-yowasp-clang-21.1.4-3-1164ca161e1d (manifest SHA-256 38904d5df986e4cd48b2e8292fc7d9593f8b623e8eeabfca1c502c3c075c743d)
+  llvm.core.wasm     72.7 MB  gzip  22.1 MB
+  llvm.core2.wasm     0.0 MB  gzip   0.0 MB
+  llvm.core3.wasm     0.0 MB  gzip   0.0 MB
+  llvm.core4.wasm     0.0 MB  gzip   0.0 MB
+  sysroot-c.tar      11.0 MB  gzip   1.4 MB
+  c23-compat.tar      0.1 MB  gzip   0.0 MB
+  NOTICES.txt         0.1 MB  gzip   0.0 MB
+  C sysroot: 539 of 2462 upstream entries; 1923 C++-only entries left out
+  Total gzip 23.5 MB (budget 30.0 MB)

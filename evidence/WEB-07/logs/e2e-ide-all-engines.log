@@ -1,0 +1,90 @@
+$ playwright test
+
+Running 42 tests using 2 workers
+
+[chromium] {"what":"the compiler downloads, starts and compiles","keys":126,"medianKeyMs":5,"slowestKeyMs":20,"longestMainThreadPauseMs":21}
+  ✓   1 [chromium] › e2e/responsive.e2e.ts:158:1 › the editor stays usable while the compiler downloads, starts and compiles (7.5s)
+  ✓   2 [chromium] › e2e/run.e2e.ts:75:1 › the hello-world fixture compiles and runs in a browser that has never loaded the compiler (7.7s)
+  ✓   4 [chromium] › e2e/run.e2e.ts:154:1 › later runs reuse the compiler and show how each run ended (7.7s)
+[chromium] {"what":"a program runs","keys":42,"medianKeyMs":5,"slowestKeyMs":11,"longestMainThreadPauseMs":18}
+  ✓   3 [chromium] › e2e/responsive.e2e.ts:181:1 › the editor stays usable while a program runs, and Stop ends the program and its worker (12.1s)
+  ✓   5 [chromium] › e2e/run.e2e.ts:216:1 › a failed compiler download is reported, keeps the draft, and Run tries again (5.7s)
+[chromium] {"what":"clang compiles a large file","keys":20,"medianKeyMs":6,"slowestKeyMs":25,"longestMainThreadPauseMs":26}
+  ✓   7 [chromium] › e2e/run.e2e.ts:250:1 › a second visit runs with the compiler saved in this browser and downloads nothing (7.7s)
+  ✓   8 [chromium] › e2e/smoke.e2e.ts:3:1 › the production build opens the IDE page without errors (179ms)
+  ✓   6 [chromium] › e2e/responsive.e2e.ts:229:1 › Stop during a long build ends the compiler worker, and the next run starts a new one (12.0s)
+  ✓   9 [chromium] › e2e/streams.e2e.ts:59:1 › the standard input sample reads the input typed in the page and shows both streams apart (6.5s)
+  ✓  10 [chromium] › e2e/responsive.e2e.ts:264:1 › Stop during the compiler download ends the compiler worker, and Run starts again (7.2s)
+  ✓  11 [chromium] › e2e/streams.e2e.ts:94:1 › each output stream is kept up to its limit and the page says what was cut (6.8s)
+[firefox] {"what":"the compiler downloads, starts and compiles","keys":118,"medianKeyMs":8,"slowestKeyMs":33,"longestMainThreadPauseMs":10}
+  ✓  12 [firefox] › e2e/responsive.e2e.ts:158:1 › the editor stays usable while the compiler downloads, starts and compiles (9.9s)
+  ✓  13 [chromium] › e2e/streams.e2e.ts:118:1 › output appears while the program runs and stays after Stop (9.6s)
+  ✓  15 [chromium] › e2e/streams.e2e.ts:153:1 › an input over its limit is refused before anything starts (9.3s)
+[firefox] {"what":"a program runs","keys":38,"medianKeyMs":8,"slowestKeyMs":18,"longestMainThreadPauseMs":6}
+  ✓  14 [firefox] › e2e/responsive.e2e.ts:181:1 › the editor stays usable while a program runs, and Stop ends the program and its worker (11.8s)
+[chromium] flood {"runMs":1517,"longestMainThreadPauseMs":157}
+  ✓  16 [chromium] › e2e/streams.e2e.ts:176:1 › the page stays usable while a program floods its output (8.2s)
+[firefox] {"what":"clang compiles a large file","keys":19,"medianKeyMs":8,"slowestKeyMs":13,"longestMainThreadPauseMs":6}
+  ✓  17 [firefox] › e2e/responsive.e2e.ts:229:1 › Stop during a long build ends the compiler worker, and the next run starts a new one (12.0s)
+  ✓  18 [firefox] › e2e/run.e2e.ts:75:1 › the hello-world fixture compiles and runs in a browser that has never loaded the compiler (9.0s)
+  ✓  19 [firefox] › e2e/responsive.e2e.ts:264:1 › Stop during the compiler download ends the compiler worker, and Run starts again (12.1s)
+  ✓  21 [firefox] › e2e/smoke.e2e.ts:3:1 › the production build opens the IDE page without errors (467ms)
+  ✓  20 [firefox] › e2e/run.e2e.ts:154:1 › later runs reuse the compiler and show how each run ended (8.8s)
+  ✓  22 [firefox] › e2e/streams.e2e.ts:59:1 › the standard input sample reads the input typed in the page and shows both streams apart (9.0s)
+  ✓  23 [firefox] › e2e/run.e2e.ts:216:1 › a failed compiler download is reported, keeps the draft, and Run tries again (8.9s)
+  ✓  24 [firefox] › e2e/streams.e2e.ts:94:1 › each output stream is kept up to its limit and the page says what was cut (9.2s)
+  ✓  25 [firefox] › e2e/run.e2e.ts:250:1 › a second visit runs with the compiler saved in this browser and downloads nothing (13.4s)
+  ✓  26 [firefox] › e2e/streams.e2e.ts:118:1 › output appears while the program runs and stays after Stop (8.2s)
+[webkit] {"what":"the compiler downloads, starts and compiles","keys":100,"medianKeyMs":11,"slowestKeyMs":91,"longestMainThreadPauseMs":555}
+  ✘  27 [webkit] › e2e/responsive.e2e.ts:158:1 › the editor stays usable while the compiler downloads, starts and compiles (7.2s)
+  ✓  28 [firefox] › e2e/streams.e2e.ts:153:1 › an input over its limit is refused before anything starts (14.5s)
+[webkit] {"what":"a program runs","keys":41,"medianKeyMs":5,"slowestKeyMs":13,"longestMainThreadPauseMs":12}
+  ✓  29 [webkit] › e2e/responsive.e2e.ts:181:1 › the editor stays usable while a program runs, and Stop ends the program and its worker (11.9s)
+[firefox] flood {"runMs":952,"longestMainThreadPauseMs":27}
+  ✓  30 [firefox] › e2e/streams.e2e.ts:176:1 › the page stays usable while a program floods its output (9.5s)
+[webkit] {"what":"clang compiles a large file","keys":19,"medianKeyMs":5,"slowestKeyMs":30,"longestMainThreadPauseMs":11}
+  ✓  31 [webkit] › e2e/responsive.e2e.ts:229:1 › Stop during a long build ends the compiler worker, and the next run starts a new one (17.3s)
+  ✓  32 [webkit] › e2e/run.e2e.ts:75:1 › the hello-world fixture compiles and runs in a browser that has never loaded the compiler (9.7s)
+  ✓  34 [webkit] › e2e/run.e2e.ts:154:1 › later runs reuse the compiler and show how each run ended (10.5s)
+  ✓  33 [webkit] › e2e/responsive.e2e.ts:264:1 › Stop during the compiler download ends the compiler worker, and Run starts again (11.8s)
+  ✓  36 [webkit] › e2e/smoke.e2e.ts:3:1 › the production build opens the IDE page without errors (410ms)
+  ✓  35 [webkit] › e2e/run.e2e.ts:216:1 › a failed compiler download is reported, keeps the draft, and Run tries again (9.2s)
+  ✓  37 [webkit] › e2e/streams.e2e.ts:59:1 › the standard input sample reads the input typed in the page and shows both streams apart (9.6s)
+  ✓  39 [webkit] › e2e/streams.e2e.ts:94:1 › each output stream is kept up to its limit and the page says what was cut (9.7s)
+  ✓  38 [webkit] › e2e/run.e2e.ts:250:1 › a second visit runs with the compiler saved in this browser and downloads nothing (13.0s)
+  ✓  40 [webkit] › e2e/streams.e2e.ts:118:1 › output appears while the program runs and stays after Stop (6.2s)
+  ✓  41 [webkit] › e2e/streams.e2e.ts:153:1 › an input over its limit is refused before anything starts (9.1s)
+[webkit] flood {"runMs":888,"longestMainThreadPauseMs":31}
+  ✓  42 [webkit] › e2e/streams.e2e.ts:176:1 › the page stays usable while a program floods its output (6.7s)
+
+
+  1) [webkit] › e2e/responsive.e2e.ts:158:1 › the editor stays usable while the compiler downloads, starts and compiles 
+
+    Error: longest main-thread pause while the compiler downloads, starts and compiles
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 250
+    Received:   555
+
+      137 |   expect(medianKey, `median key while ${what}`).toBeLessThan(MAX_MEDIAN_KEY_MS);
+      138 |   expect(slowestKey, `slowest key while ${what}`).toBeLessThan(MAX_KEY_MS);
+    > 139 |   expect(typing.longestPauseMs, `longest main-thread pause while ${what}`).toBeLessThan(
+          |                                                                            ^
+      140 |     MAX_MAIN_THREAD_PAUSE_MS,
+      141 |   );
+      142 | }
+        at expectUsable (/home/user/website_ide/apps/ide/e2e/responsive.e2e.ts:139:76)
+        at /home/user/website_ide/apps/ide/e2e/responsive.e2e.ts:168:3
+
+    Error Context: test-results/responsive.e2e.ts-the-edit-393de-wnloads-starts-and-compiles-webkit/error-context.md
+
+  1 failed
+    [webkit] › e2e/responsive.e2e.ts:158:1 › the editor stays usable while the compiler downloads, starts and compiles 
+  41 passed (3.4m)
+[ELIFECYCLE] Command failed with exit code 1.
+Error: ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL
+
+  × "pnpm recursive run" failed in /home/user/website_ide/apps/ide
+
+EXIT 1

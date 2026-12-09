@@ -1,0 +1,11 @@
+[
+  {
+    "fault": "F10",
+    "what": "the browser lays out every block of output (no content-visibility)",
+    "file": "apps/ide/src/app.css",
+    "checks": {
+      "e2e:floods its output": "caught"
+    },
+    "caught": true
+  }
+]

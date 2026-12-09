@@ -1,0 +1,29 @@
+===== F10 the browser lays out every block of output (no content-visibility) | e2e:floods its output: CAUGHT
+
+Running 1 test using 1 worker
+
+[1/1] [chromium] › e2e/streams.e2e.ts:176:1 › the page stays usable while a program floods its output
+[chromium] › e2e/streams.e2e.ts:176:1 › the page stays usable while a program floods its output
+[chromium] flood {"runMs":1084,"longestMainThreadPauseMs":272}
+
+  1) [chromium] › e2e/streams.e2e.ts:176:1 › the page stays usable while a program floods its output 
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 250
+    Received:   272.3999999999651
+
+      193 |   console.log(`[${testInfo.project.name}] flood ${JSON.stringify(summary)}`);
+      194 |
+    > 195 |   expect(pause).toBeLessThan(MAX_MAIN_THREAD_PAUSE_MS);
+          |                 ^
+      196 |   expect((await text(output(page))).length).toBe(
+      197 |     DEFAULT_STREAM_LIMITS.stdout + "finished writing\n".length,
+      198 |   );
+        at /home/user/website_ide/apps/ide/e2e/streams.e2e.ts:195:17
+
+    Error Context: test-results/streams.e2e.ts-the-page-st-778ad-a-program-floods-its-output-chromium/error-context.md
+
+
+  1 failed
+    [chromium] › e2e/streams.e2e.ts:176:1 › the page stays usable while a program floods its output 

@@ -1,0 +1,41 @@
+WEB-07 measurements, 9 December 2026, cloud container (Linux x86-64), Playwright 1.65.2:
+Chromium 159.0.8154.6, Firefox 159.0, WebKit 27.2. Headless.
+
+1. Cost of posting output from a worker (postmessage-cost.mjs)
+   A worker posts N messages of one 12-byte chunk ("each") or groups them every 16 ms ("batched").
+   workerMs = time the worker spent, handlerMs = page's message handlers, wallMs = until the last arrived.
+   chromium each    10000 {"workerMs":43,"received":10000,"handlerMs":42,"wallMs":102}
+   chromium each   100000 {"workerMs":443,"received":100000,"handlerMs":337,"wallMs":825}
+   chromium batched 10000 {"workerMs":17,"received":10000,"handlerMs":7,"wallMs":45}
+   chromium batched 100000 {"workerMs":172,"received":100000,"handlerMs":138,"wallMs":206}
+   firefox  each    10000 {"workerMs":59,"received":10000,"handlerMs":4,"wallMs":144}
+   firefox  each   100000 {"workerMs":558,"received":100000,"handlerMs":20,"wallMs":941}
+   firefox  batched 10000 {"workerMs":12,"received":10000,"handlerMs":0,"wallMs":33}
+   firefox  batched 100000 {"workerMs":148,"received":100000,"handlerMs":0,"wallMs":225}
+   webkit   each    10000 {"workerMs":30,"received":10000,"handlerMs":0,"wallMs":73}
+   webkit   each   100000 {"workerMs":279,"received":100000,"handlerMs":21,"wallMs":411}
+   webkit   batched 10000 {"workerMs":22,"received":10000,"handlerMs":0,"wallMs":31}
+   webkit   batched 100000 {"workerMs":260,"received":100000,"handlerMs":0,"wallMs":276}
+   => 3 to 6 us per post in the worker: 10,000 immediate posts cost at most about 60 ms.
+
+2. Laying out 1 MiB of output (104,858 lines of 10 bytes), ms
+   One <pre> (pre-wrap + overflow-wrap:anywhere): chromium 369-396, firefox 395-588, webkit 499-744
+   Same text as 4 KB blocks with content-visibility:auto in a scroll box: chromium 9 (2 without overflow-wrap),
+   firefox 5 (2), webkit 10 (6). Appending one more block: 0 to 1 ms.
+
+3. Decoding 1 MiB that arrived as 104,858 chunks (Node 26, run-view.ts)
+   outputSegments: 35 to 54 ms; outputBlocks: 8 to 10 ms (1,639 blocks).
+   => the IDE decodes as output arrives (OutputText) instead of all of it each frame.
+
+4. Page's longest main-thread pause while a program writes 3 MB to stdout (e2e flood test, limit 250 ms)
+   First version (whole text redrawn each frame):     chromium 637
+   Blocks, everything re-decoded each frame:          chromium 88-185, firefox 60, webkit 78
+   Final (incremental decoding, memoized blocks):     chromium 139-157, firefox 27-92, webkit 31-138
+     (all three engines running in parallel; alone, chromium showed gaps of 50-88 ms,
+      webkit 44-79 ms, firefox none over 40 ms)
+
+5. wasi-libc order of prompt and read (exp-order: printf("First number: "); scanf ...)
+   read(1024) -> "3\n4\n"
+   err "note\n"
+   out "First number: Second number: Sum: 7"
+   => a pending line of stdout is not written out before stdin is read (as in musl). Matters for WEB-14.

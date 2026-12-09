@@ -1,0 +1,43 @@
+$ pnpm --recursive build
+$ node scripts/build.ts
+Wrote 32 files and manifest.json to dist/ (clang version 21.1.4 (https://github.com/YoWASP/llvm-project c37f6c36d202f1454181a98a68fda9fb44b45671)).
+$ node scripts/bundle.ts && vite build --config check/vite.config.ts
+Bundle c-yowasp-clang-21.1.4-3-1164ca161e1d (manifest SHA-256 38904d5df986e4cd48b2e8292fc7d9593f8b623e8eeabfca1c502c3c075c743d)
+  llvm.core.wasm     72.7 MB  gzip  22.1 MB
+  llvm.core2.wasm     0.0 MB  gzip   0.0 MB
+  llvm.core3.wasm     0.0 MB  gzip   0.0 MB
+  llvm.core4.wasm     0.0 MB  gzip   0.0 MB
+  sysroot-c.tar      11.0 MB  gzip   1.4 MB
+  c23-compat.tar      0.1 MB  gzip   0.0 MB
+  NOTICES.txt         0.1 MB  gzip   0.0 MB
+  C sysroot: 539 of 2462 upstream entries; 1923 C++-only entries left out
+  Total gzip 23.5 MB (budget 30.0 MB)
+vite v8.4.1 building client environment for production...
+transforming...
+[plugin rolldown:vite-resolve] Module "node:fs/promises" has been externalized for browser compatibility, imported by "/home/user/website_ide/node_modules/.pnpm/@yowasp+clang@21.1.4-3/node_modules/@yowasp/clang/gen/bundle.js". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+✓ 4 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/check/assets/__vite-browser-external-yD1Qrnfe.js    0.10 kB
+dist/check/index.html                                    1.49 kB │ gzip: 0.71 kB
+dist/check/assets/worker-CaWyAI90.js                    30.10 kB
+dist/check/assets/bundle-C1ZPyQim.js                   109.67 kB
+dist/check/assets/index-D3Cwqcdr.js                      2.47 kB │ gzip: 1.18 kB
+
+✓ built in 156ms
+$ vite build
+vite v8.4.1 building client environment for production...
+transforming...
+[plugin rolldown:vite-resolve] Module "node:fs/promises" has been externalized for browser compatibility, imported by "/home/user/website_ide/node_modules/.pnpm/@yowasp+clang@21.1.4-3/node_modules/@yowasp/clang/gen/bundle.js". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+✓ 35 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/assets/__vite-browser-external-yD1Qrnfe.js    0.10 kB
+dist/index.html                                    0.86 kB │ gzip:  0.46 kB
+dist/assets/compiler-worker-K0T6ZrGk.js           12.18 kB
+dist/assets/runner-worker-Zt2zB9AD.js             15.76 kB
+dist/assets/bundle-C1ZPyQim.js                   109.67 kB
+dist/assets/index-CQn6auls.css                     1.56 kB │ gzip:  0.72 kB
+dist/assets/index-U-plwfXC.js                    231.16 kB │ gzip: 72.89 kB
+
+✓ built in 244ms

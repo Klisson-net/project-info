@@ -1,0 +1,35 @@
+===== F6 the IDE does not check the input's size | e2e:an input over its limit: CAUGHT
+
+Running 1 test using 1 worker
+
+[1/1] [chromium] › e2e/streams.e2e.ts:153:1 › an input over its limit is refused before anything starts
+  1) [chromium] › e2e/streams.e2e.ts:153:1 › an input over its limit is refused before anything starts 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByRole('status')
+    Expected: "The standard input is 1.0 MB, more than the 1.0 MB limit. Shorten it and press Run again."
+    Received: "Something went wrong: RangeError: Klisson runtime: the standard input is 1048577 bytes, more than the 1048576-byte limit. Press Run to try again."
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" getByRole('status') with timeout 5000ms
+      - waiting for getByRole('status')
+        14 × locator resolved to <p role="status" class="status">Something went wrong: RangeError: Klisson runtime…</p>
+           - unexpected value "Something went wrong: RangeError: Klisson runtime: the standard input is 1048577 bytes, more than the 1048576-byte limit. Press Run to try again."
+
+
+      159 |   await run(page);
+      160 |
+    > 161 |   await expect(status(page)).toHaveText(
+          |                              ^
+      162 |     "The standard input is 1.0 MB, more than the 1.0 MB limit. Shorten it and press Run again.",
+      163 |   );
+      164 |   expect(workers).toEqual([]);
+        at /home/user/website_ide/apps/ide/e2e/streams.e2e.ts:161:30
+
+    Error Context: test-results/streams.e2e.ts-an-input-ov-80a7b-used-before-anything-starts-chromium/error-context.md
+
+
+  1 failed
+    [chromium] › e2e/streams.e2e.ts:153:1 › an input over its limit is refused before anything starts 

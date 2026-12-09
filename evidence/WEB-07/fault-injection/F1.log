@@ -1,0 +1,61 @@
+===== F1 the output capture ignores the limit | unit-runtime: CAUGHT
+-   null,
++   "stdout:defg",
++   "stdout:hi",
+    "stderr:still kept",
+  ]
+
+ ❯ test/streams.test.ts:82:42
+     80|     ]);
+     81|
+     82|     expect(seen.map(([chunk]) => chunk)).toEqual([
+       |                                          ^
+     83|       "stdout:abc",
+     84|       "stdout:de",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  test/streams.test.ts > OutputCapture > keeps nothing with a limit of 0, but still counts
+AssertionError: expected [ { stream: 'stdout', …(1) }, …(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "bytes": Uint8Array [
++       120,
++     ],
++     "stream": "stdout",
++   },
++   {
++     "bytes": Uint8Array [
++       121,
++       121,
++     ],
++     "stream": "stderr",
++   },
++ ]
+
+ ❯ test/streams.test.ts:102:27
+    100|     ]);
+    101|
+    102|     expect(output.chunks).toEqual([]);
+       |                           ^
+    103|     expect(output.counts).toEqual({
+    104|       stdout: { written: 1, kept: 0 },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  7 failed | 79 passed (86)
+   Start at  17:51:52
+   Duration  4.96s (tests 93%, transform 6%, import 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.
+Error: ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL
+
+  × "pnpm recursive run" failed in /home/user/website_ide/packages/browser-runtime
+

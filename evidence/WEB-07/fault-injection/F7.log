@@ -1,0 +1,88 @@
+===== F7 the output view drops the newline that ends a block | unit-ide: CAUGHT
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/run-view.test.ts > outputBlocks > changes no text, whatever the sizes (generated outputs)
+AssertionError: expected [ { stream: 'stdout', …(1) } ] to deeply equal [ { stream: 'stdout', …(1) } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "stream": "stdout",
+-     "text": "
+-
+- aa😀😀aa😀a😀
+- 😀😀
+- aaa😀a😀😀
+- a
+- 😀
+-
+-
+- 😀😀
+- aa
+- a
+-
+- aa😀😀😀aaa😀😀
+- a😀
+-
+- 😀
+- 😀
+-
+- a
+- a
+- a😀
+- 😀aaa a😀aaa",
++     "text": "aa😀😀aa😀a😀😀😀aaa😀a😀😀a😀😀😀aaaaa😀😀😀aaa😀😀a😀😀😀aaa😀😀aaa a😀aaa",
+    },
+  ]
+
+ ❯ src/run-view.test.ts:346:65
+    344|       const blocks = outputBlocks(segments, maxChars, maxLines);
+    345|
+    346|       expect(merged(blocks.flatMap((block) => block.segments))).toEqua…
+       |                                                                 ^
+    347|       for (const [index, block] of blocks.entries()) {
+    348|         const text = textOf(block);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  5 failed | 21 passed (26)
+   Start at  17:54:23
+   Duration  303ms (transform 56%, import 31%, tests 10%, worker 2%)
+
+[ELIFECYCLE] Test failed. See above for more details.
+Error: ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL
+
+  × "pnpm recursive run" failed in /home/user/website_ide/apps/ide
+
+
+===== F7 the output view drops the newline that ends a block | e2e:kept up to its limit: CAUGHT
+
+Running 1 test using 1 worker
+
+[1/1] [chromium] › e2e/streams.e2e.ts:94:1 › each output stream is kept up to its limit and the page says what was cut
+  1) [chromium] › e2e/streams.e2e.ts:94:1 › each output stream is kept up to its limit and the page says what was cut 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1048576
+    Received: 1046938
+
+      103 |   const stdout = await streamText(page, "stdout");
+      104 |   // The first 1 MiB exactly: lines 0, 1, 2... cut in the middle of a line.
+    > 105 |   expect(stdout.length).toBe(limit);
+          |                         ^
+      106 |   expect(stdout.startsWith("000000000\n000000001\n")).toBe(true);
+      107 |   // 104,857 whole lines, then the first 6 bytes of line 104857.
+      108 |   expect(stdout.endsWith("000104856\n000104")).toBe(true);
+        at /home/user/website_ide/apps/ide/e2e/streams.e2e.ts:105:25
+
+    Error Context: test-results/streams.e2e.ts-each-output-74051--the-page-says-what-was-cut-chromium/error-context.md
+
+
+  1 failed
+    [chromium] › e2e/streams.e2e.ts:94:1 › each output stream is kept up to its limit and the page says what was cut 

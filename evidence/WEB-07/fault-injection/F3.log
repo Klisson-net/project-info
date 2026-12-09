@@ -1,0 +1,61 @@
+===== F3 standard error is captured as standard output | unit-runtime: CAUGHT
+  {
+    "kept": 1048576,
+-   "written": 2400000,
++   "written": 2400005,
+  }
+
+ ❯ test/run.test.ts:307:34
+    305|       .reduce((total, chunk) => total + chunk.bytes.length, 0);
+    306|     expect(kept).toBe(1024 * 1024);
+    307|     expect(result.counts.stdout).toEqual({ written: 2_400_000, kept: 1…
+       |                                  ^
+    308|   });
+    309|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  test/run.test.ts > runProgram: bounded output (WEB-07) > reports each write as it happens, in order, with the counts so far
+AssertionError: expected [ [ 'stdout', …(3) ], …(3) ] to deeply equal [ [ 'stdout', …(3) ], …(3) ]
+
+- Expected
++ Received
+
+@@ -17,12 +17,11 @@
+      null,
+      36,
+      20,
+    ],
+    [
+-     "stderr",
+-     "done
+- ",
+-     36,
++     null,
++     null,
++     41,
+      20,
+    ],
+  ]
+
+ ❯ test/run.test.ts:327:7
+    325|         counts.stdout.kept,
+    326|       ]),
+    327|     ).toEqual([
+       |       ^
+    328|       ["stdout", "line 000000\n", 12, 12],
+    329|       ["stdout", "line 000", 24, 20],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  6 failed | 80 passed (86)
+   Start at  17:52:01
+   Duration  2.96s (tests 95%, import 2%, transform 2%)
+
+[ELIFECYCLE] Test failed. See above for more details.
+Error: ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL
+
+  × "pnpm recursive run" failed in /home/user/website_ide/packages/browser-runtime
+

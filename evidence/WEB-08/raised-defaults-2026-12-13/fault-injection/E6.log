@@ -1,0 +1,35 @@
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › e2e/limits.e2e.ts:126:1 › an infinite loop is stopped by the run time limit, and the source, input and output stay (10.7s)
+
+
+  1) [chromium] › e2e/limits.e2e.ts:126:1 › an infinite loop is stopped by the run time limit, and the source, input and output stay 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByRole('status')
+    Expected: "Running"
+    Received: "Stopped the program: it ran for more than 30 seconds, its time limit. Press Run to start again."
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" getByRole('status') with timeout 5000ms
+      - waiting for getByRole('status')
+        14 × locator resolved to <p role="status" class="status">Stopped the program: it ran for more than 30 seco…</p>
+           - unexpected value "Stopped the program: it ran for more than 30 seconds, its time limit. Press Run to start again."
+
+
+      150 |   await page.clock.fastForward(DEFAULT_RUN_LIMITS.runTime - 1_000);
+      151 |   await page.waitForTimeout(1_000);
+    > 152 |   await expect(status(page)).toHaveText("Running");
+          |                              ^
+      153 |   expect(workersOf(workers, RUNNER_WORKER).map((worker) => worker.closed)).toEqual([false]);
+      154 |   await page.clock.fastForward(1_000);
+      155 |   await expect(status(page)).toHaveText(RUN_TIME_LIMIT, { timeout: 5_000 });
+        at /home/user/website_ide/apps/ide/e2e/limits.e2e.ts:152:30
+
+    Error Context: test-results/limits.e2e.ts-an-infinite--473db-ource-input-and-output-stay-chromium/error-context.md
+
+  1 failed
+    [chromium] › e2e/limits.e2e.ts:126:1 › an infinite loop is stopped by the run time limit, and the source, input and output stay 

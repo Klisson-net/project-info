@@ -1,0 +1,376 @@
+﻿2026-12-13T23:44:37.4162019Z Current runner version: '2.338.2'
+2026-12-13T23:44:37.4197761Z ##[group]Runner Image Provisioner
+2026-12-13T23:44:37.4198406Z Hosted Compute Agent
+2026-12-13T23:44:37.4198797Z Version: 20261111.635
+2026-12-13T23:44:37.4199204Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-13T23:44:37.4199707Z Build Date: 2026-11-11T01:49:01Z
+2026-12-13T23:44:37.4200144Z Worker ID: {402f1f23-6be9-4459-8f10-02fa623e5751}
+2026-12-13T23:44:37.4200610Z Region: centralus
+2026-12-13T23:44:37.4201016Z Cloud: Azure
+2026-12-13T23:44:37.4201373Z ##[endgroup]
+2026-12-13T23:44:37.4202225Z ##[group]Operating System
+2026-12-13T23:44:37.4202609Z Ubuntu
+2026-12-13T23:44:37.4202969Z 24.04.5
+2026-12-13T23:44:37.4203357Z LTS
+2026-12-13T23:44:37.4203694Z ##[endgroup]
+2026-12-13T23:44:37.4204081Z ##[group]Runner Image
+2026-12-13T23:44:37.4204484Z Image: ubuntu-24.04
+2026-12-13T23:44:37.4204889Z Version: 20261129.29.1
+2026-12-13T23:44:37.4205699Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-13T23:44:37.4206626Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-13T23:44:37.4207396Z ##[endgroup]
+2026-12-13T23:44:37.4208159Z ##[group]GITHUB_TOKEN Permissions
+2026-12-13T23:44:37.4209644Z Contents: read
+2026-12-13T23:44:37.4210010Z Metadata: read
+2026-12-13T23:44:37.4210430Z ##[endgroup]
+2026-12-13T23:44:37.4211845Z Secret source: Actions
+2026-12-13T23:44:37.4212464Z Cache mode: write
+2026-12-13T23:44:37.4213104Z Prepare workflow directory
+2026-12-13T23:44:37.4433845Z Prepare all required actions
+2026-12-13T23:44:37.4477989Z Getting action download info
+2026-12-13T23:44:37.7752335Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-13T23:44:37.9285095Z Download action repository 'pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115' (SHA:73e46992e05b19abd31f2f3c20e0e7370d762115)
+2026-12-13T23:44:38.2297461Z Download action repository 'actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce' (SHA:8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce)
+2026-12-13T23:44:38.6917757Z Complete job name: Format, lint and unit tests
+2026-12-13T23:44:38.7609567Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-13T23:44:38.7610542Z with:
+2026-12-13T23:44:38.7611039Z   persist-credentials: false
+2026-12-13T23:44:38.7611717Z   repository: Klisson-net/website_ide
+2026-12-13T23:44:38.7617301Z   token: ***
+2026-12-13T23:44:38.7617796Z   ssh-strict: true
+2026-12-13T23:44:38.7618291Z   ssh-user: git
+2026-12-13T23:44:38.7618774Z   clean: true
+2026-12-13T23:44:38.7619294Z   sparse-checkout-cone-mode: true
+2026-12-13T23:44:38.7619900Z   fetch-depth: 1
+2026-12-13T23:44:38.7620400Z   fetch-tags: false
+2026-12-13T23:44:38.7620917Z   show-progress: true
+2026-12-13T23:44:38.7621428Z   lfs: false
+2026-12-13T23:44:38.7621914Z   submodules: false
+2026-12-13T23:44:38.7622450Z   set-safe-directory: true
+2026-12-13T23:44:38.7623053Z   allow-unsafe-pr-checkout: false
+2026-12-13T23:44:38.7623768Z ##[endgroup]
+2026-12-13T23:44:38.9537128Z Syncing repository: Klisson-net/website_ide
+2026-12-13T23:44:38.9539387Z ##[group]Getting Git version info
+2026-12-13T23:44:38.9540287Z Working directory is '/home/runner/work/website_ide/website_ide'
+2026-12-13T23:44:38.9541516Z [command]/usr/bin/git version
+2026-12-13T23:44:38.9585188Z git version 2.56.1
+2026-12-13T23:44:38.9600268Z ##[endgroup]
+2026-12-13T23:44:38.9607457Z Temporarily overriding HOME='/home/runner/work/_temp/fba066a3-332a-45cf-940c-0002dec7419e' before making global git config changes
+2026-12-13T23:44:38.9610048Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T23:44:38.9612180Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/website_ide/website_ide
+2026-12-13T23:44:38.9651495Z Deleting the contents of '/home/runner/work/website_ide/website_ide'
+2026-12-13T23:44:38.9653667Z ##[group]Determining repository object format
+2026-12-13T23:44:38.9655382Z Detected SHA-256 repository object format
+2026-12-13T23:44:38.9657121Z ##[endgroup]
+2026-12-13T23:44:38.9658652Z ##[group]Initializing the repository
+2026-12-13T23:44:38.9660174Z [command]/usr/bin/git init --object-format=sha256 /home/runner/work/website_ide/website_ide
+2026-12-13T23:44:38.9757108Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-13T23:44:38.9759116Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-13T23:44:38.9760930Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-13T23:44:38.9762761Z hint: call:
+2026-12-13T23:44:38.9768900Z hint:
+2026-12-13T23:44:38.9774247Z hint: 	git config --global init.defaultBranch <name>
+2026-12-13T23:44:38.9775543Z hint:
+2026-12-13T23:44:38.9776854Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-13T23:44:38.9778882Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-13T23:44:38.9780365Z hint:
+2026-12-13T23:44:38.9781223Z hint: 	git branch -m <name>
+2026-12-13T23:44:38.9782223Z hint:
+2026-12-13T23:44:38.9783571Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-13T23:44:38.9785746Z Initialized empty Git repository in /home/runner/work/website_ide/website_ide/.git/
+2026-12-13T23:44:38.9789458Z [command]/usr/bin/git remote add origin https://github.com/Klisson-net/website_ide
+2026-12-13T23:44:38.9827634Z ##[endgroup]
+2026-12-13T23:44:38.9828503Z ##[group]Disabling automatic garbage collection
+2026-12-13T23:44:38.9830393Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-13T23:44:38.9861789Z ##[endgroup]
+2026-12-13T23:44:38.9862715Z ##[group]Setting up auth
+2026-12-13T23:44:38.9863468Z Removing SSH command configuration
+2026-12-13T23:44:38.9867420Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T23:44:38.9899680Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T23:44:39.0201124Z Removing HTTP extra header
+2026-12-13T23:44:39.0205855Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T23:44:39.0245036Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T23:44:39.0439197Z Removing includeIf entries pointing to credentials config files
+2026-12-13T23:44:39.0442391Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T23:44:39.0480641Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T23:44:39.0682792Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-a59b375b-3f2b-4cfe-85c0-613a35c4e557.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-13T23:44:39.0726109Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/website_ide/website_ide/.git.path /home/runner/work/_temp/git-credentials-a59b375b-3f2b-4cfe-85c0-613a35c4e557.config
+2026-12-13T23:44:39.0764402Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/website_ide/website_ide/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-a59b375b-3f2b-4cfe-85c0-613a35c4e557.config
+2026-12-13T23:44:39.0830067Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-a59b375b-3f2b-4cfe-85c0-613a35c4e557.config
+2026-12-13T23:44:39.0867375Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-a59b375b-3f2b-4cfe-85c0-613a35c4e557.config
+2026-12-13T23:44:39.0903668Z ##[endgroup]
+2026-12-13T23:44:39.0904687Z ##[group]Fetching the repository
+2026-12-13T23:44:39.0908562Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +85f0c1ef6c5beb35e91ea4b29c1724a8381f2d8a0e27f4807309605121dc09c6:refs/remotes/pull/25/merge
+2026-12-13T23:44:39.5682712Z From https://github.com/Klisson-net/website_ide
+2026-12-13T23:44:39.5683246Z  * [new ref]         85f0c1ef6c5beb35e91ea4b29c1724a8381f2d8a0e27f4807309605121dc09c6 -> pull/25/merge
+2026-12-13T23:44:39.5687470Z ##[endgroup]
+2026-12-13T23:44:39.5687975Z ##[group]Determining the checkout info
+2026-12-13T23:44:39.5688485Z ##[endgroup]
+2026-12-13T23:44:39.5691853Z [command]/usr/bin/git sparse-checkout disable
+2026-12-13T23:44:39.5749065Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-13T23:44:39.5786649Z ##[group]Checking out the ref
+2026-12-13T23:44:39.5790302Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/25/merge
+2026-12-13T23:44:39.5973047Z Note: switching to 'refs/remotes/pull/25/merge'.
+2026-12-13T23:44:39.5973384Z 
+2026-12-13T23:44:39.5973630Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-13T23:44:39.5974180Z changes and commit them, and you can discard any commits you make in this
+2026-12-13T23:44:39.5974529Z state without impacting any branches by switching back to a branch.
+2026-12-13T23:44:39.5974722Z 
+2026-12-13T23:44:39.5974892Z If you want to create a new branch to retain commits you create, you may
+2026-12-13T23:44:39.5975331Z do so (now or later) by using -c with the switch command. Example:
+2026-12-13T23:44:39.5975569Z 
+2026-12-13T23:44:39.5975727Z   git switch -c <new-branch-name>
+2026-12-13T23:44:39.5975912Z 
+2026-12-13T23:44:39.5976061Z Or undo this operation with:
+2026-12-13T23:44:39.5976233Z 
+2026-12-13T23:44:39.5976366Z   git switch -
+2026-12-13T23:44:39.5976532Z 
+2026-12-13T23:44:39.5976940Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-13T23:44:39.5977194Z 
+2026-12-13T23:44:39.5977608Z HEAD is now at 85f0c1e Merge e64c0e0aee621113276939d161c39a564af3262d348a3cebb923933a994c8870 into 0a0ecda40e83fd15ec4a84499534c4d5bd13c23539944733da773223843a1526
+2026-12-13T23:44:39.5981486Z ##[endgroup]
+2026-12-13T23:44:39.6025648Z [command]/usr/bin/git log -1 --format=%H
+2026-12-13T23:44:39.6059581Z 85f0c1ef6c5beb35e91ea4b29c1724a8381f2d8a0e27f4807309605121dc09c6
+2026-12-13T23:44:39.6066872Z ##[group]Removing auth
+2026-12-13T23:44:39.6067358Z Removing SSH command configuration
+2026-12-13T23:44:39.6069850Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T23:44:39.6107662Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T23:44:39.6307181Z Removing HTTP extra header
+2026-12-13T23:44:39.6310110Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T23:44:39.6347312Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T23:44:39.6538406Z Removing includeIf entries pointing to credentials config files
+2026-12-13T23:44:39.6540994Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T23:44:39.6574569Z includeif.gitdir:/home/runner/work/website_ide/website_ide/.git.path
+2026-12-13T23:44:39.6575436Z includeif.gitdir:/home/runner/work/website_ide/website_ide/.git/worktrees/*.path
+2026-12-13T23:44:39.6575980Z includeif.gitdir:/github/workspace/.git.path
+2026-12-13T23:44:39.6576334Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-13T23:44:39.6581297Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/website_ide/website_ide/.git.path
+2026-12-13T23:44:39.6612124Z /home/runner/work/_temp/git-credentials-a59b375b-3f2b-4cfe-85c0-613a35c4e557.config
+2026-12-13T23:44:39.6620607Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/website_ide/website_ide/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-a59b375b\-3f2b\-4cfe\-85c0\-613a35c4e557\.config
+2026-12-13T23:44:39.6663685Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/website_ide/website_ide/.git/worktrees/*.path
+2026-12-13T23:44:39.6700019Z /home/runner/work/_temp/git-credentials-a59b375b-3f2b-4cfe-85c0-613a35c4e557.config
+2026-12-13T23:44:39.6706110Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/website_ide/website_ide/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-a59b375b\-3f2b\-4cfe\-85c0\-613a35c4e557\.config
+2026-12-13T23:44:39.6745223Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-13T23:44:39.6775687Z /github/runner_temp/git-credentials-a59b375b-3f2b-4cfe-85c0-613a35c4e557.config
+2026-12-13T23:44:39.6781043Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-a59b375b\-3f2b\-4cfe\-85c0\-613a35c4e557\.config
+2026-12-13T23:44:39.6822274Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-13T23:44:39.6853739Z /github/runner_temp/git-credentials-a59b375b-3f2b-4cfe-85c0-613a35c4e557.config
+2026-12-13T23:44:39.6859219Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-a59b375b\-3f2b\-4cfe\-85c0\-613a35c4e557\.config
+2026-12-13T23:44:39.6898147Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T23:44:39.7087724Z Removing credentials config '/home/runner/work/_temp/git-credentials-a59b375b-3f2b-4cfe-85c0-613a35c4e557.config'
+2026-12-13T23:44:39.7095839Z ##[endgroup]
+2026-12-13T23:44:39.7282077Z ##[group]Run pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+2026-12-13T23:44:39.7282409Z with:
+2026-12-13T23:44:39.7282616Z   dest: ~/setup-pnpm
+2026-12-13T23:44:39.7282834Z   run_install: null
+2026-12-13T23:44:39.7283043Z   cache: false
+2026-12-13T23:44:39.7283262Z   cache_dependency_path: pnpm-lock.yaml
+2026-12-13T23:44:39.7283524Z   package_json_file: package.json
+2026-12-13T23:44:39.7283763Z   standalone: false
+2026-12-13T23:44:39.7283977Z ##[endgroup]
+2026-12-13T23:44:39.8238678Z ##[group]Running self-installer...
+2026-12-13T23:44:41.3719931Z 
+2026-12-13T23:44:41.3720683Z added 2 packages, and audited 3 packages in 1s
+2026-12-13T23:44:41.3724335Z 
+2026-12-13T23:44:41.3724506Z found 0 vulnerabilities
+2026-12-13T23:44:41.4210298Z Checking for updates...
+2026-12-13T23:44:41.5419326Z Switching pnpm from v12.17.0 to v12.26.0...
+2026-12-13T23:44:42.4322988Z Downloading @pnpm/exe.linux-x64@12.26.0: 0.00 B/26.98 MB
+2026-12-13T23:44:42.4940508Z Packages are copied from the content-addressable store to the virtual store.
+2026-12-13T23:44:42.4947644Z   Content-addressable store is at: /home/runner/setup-pnpm/node_modules/.bin/store/v11
+2026-12-13T23:44:42.4948523Z   Virtual store is at:             node_modules/.bin/global/v11/8ea-18f0f4dd3bd1d068-0/node_modules/.pnpm
+2026-12-13T23:44:42.7796216Z .../global/v11/8ea-18f0f4dd3bd1d068-0    | Progress: resolved 2, reused 0, downloaded 2, added 2, done
+2026-12-13T23:44:43.0470842Z Successfully updated pnpm to v12.26.0
+2026-12-13T23:44:43.0540737Z ##[endgroup]
+2026-12-13T23:44:43.0541086Z Installation Completed!
+2026-12-13T23:44:43.0709766Z ##[group]Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+2026-12-13T23:44:43.0710023Z with:
+2026-12-13T23:44:43.0710151Z   node-version-file: .nvmrc
+2026-12-13T23:44:43.0710287Z   cache: pnpm
+2026-12-13T23:44:43.0710406Z   check-latest: false
+2026-12-13T23:44:43.0710538Z   allow-alpha: false
+2026-12-13T23:44:43.0711991Z   token: ***
+2026-12-13T23:44:43.0712121Z   package-manager-cache: true
+2026-12-13T23:44:43.0712431Z env:
+2026-12-13T23:44:43.0712587Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-13T23:44:43.0712768Z ##[endgroup]
+2026-12-13T23:44:43.1544298Z Node version file is not JSON file
+2026-12-13T23:44:43.1547730Z Node version file is not TOML file
+2026-12-13T23:44:43.1548087Z Resolved .nvmrc as 26.14.0
+2026-12-13T23:44:43.1558626Z Attempting to download 26.14.0...
+2026-12-13T23:44:43.8909329Z Acquiring 26.14.0 - x64 from https://github.com/actions/node-versions/releases/download/26.14.0-46561881984/node-26.14.0-linux-x64.tar.gz
+2026-12-13T23:44:44.3977762Z Extracting ...
+2026-12-13T23:44:44.4067062Z [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/793be56e-d6ee-4c30-be4c-21b9155e6be0 -f /home/runner/work/_temp/042d9737-111b-4c14-97e9-bc390074ed1e
+2026-12-13T23:44:45.4534849Z Adding to the cache ...
+2026-12-13T23:44:47.5181298Z ##[group]Environment details
+2026-12-13T23:44:47.6818512Z node: v26.14.0
+2026-12-13T23:44:47.6818810Z npm: 11.21.3
+2026-12-13T23:44:47.6818986Z yarn: 1.22.22
+2026-12-13T23:44:47.6819526Z ##[endgroup]
+2026-12-13T23:44:47.6831467Z [command]/home/runner/setup-pnpm/node_modules/.bin/bin/pnpm store path --silent
+2026-12-13T23:44:47.7006387Z /home/runner/setup-pnpm/node_modules/.bin/store/v11
+2026-12-13T23:44:47.8252174Z Cache hit for: node-cache-Linux-x64-pnpm-fa7ddbf935ce326d07d1ffa7bc44c71e82926e7e3ed88999eb83e0ab30936e0c
+2026-12-13T23:44:48.7129152Z Received 88605550 of 88605550 (100.0%), 113.7 MBs/sec
+2026-12-13T23:44:48.7129996Z Cache Size: ~85 MB (88605550 B)
+2026-12-13T23:44:48.7152162Z [command]/usr/bin/tar -xf /home/runner/work/_temp/a23c0b13-b736-4e14-8133-1870c4d73de3/cache.tzst -P -C /home/runner/work/website_ide/website_ide --use-compress-program unzstd
+2026-12-13T23:44:49.1710341Z Cache restored successfully
+2026-12-13T23:44:49.1752593Z Cache restored from key: node-cache-Linux-x64-pnpm-fa7ddbf935ce326d07d1ffa7bc44c71e82926e7e3ed88999eb83e0ab30936e0c
+2026-12-13T23:44:49.1990994Z ##[group]Run pnpm install --frozen-lockfile
+2026-12-13T23:44:49.1991244Z [36;1mpnpm install --frozen-lockfile[0m
+2026-12-13T23:44:49.2033495Z shell: /usr/bin/bash -e {0}
+2026-12-13T23:44:49.2033650Z env:
+2026-12-13T23:44:49.2033803Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-13T23:44:49.2033988Z ##[endgroup]
+2026-12-13T23:44:49.2712300Z Progress: resolved 1, reused 0, downloaded 0, added 0
+2026-12-13T23:44:49.2713316Z Packages are hard linked from the content-addressable store to the virtual store.
+2026-12-13T23:44:49.2714200Z   Content-addressable store is at: /home/runner/setup-pnpm/node_modules/.bin/store/v11
+2026-12-13T23:44:49.2715138Z   Virtual store is at:             node_modules/.pnpm
+2026-12-13T23:44:50.1951352Z Progress: resolved 183, reused 183, downloaded 0, added 183, done
+2026-12-13T23:44:50.1951800Z Packages: +183 (100% reused)
+2026-12-13T23:44:50.1952163Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+2026-12-13T23:44:50.2813960Z 
+2026-12-13T23:44:50.2814842Z ✓ Lockfile passes supply-chain policies
+2026-12-13T23:44:50.2815472Z · Lockfile is up to date, resolution step is skipped
+2026-12-13T23:44:50.2815808Z 
+2026-12-13T23:44:50.2816107Z Done in 1.1s using pnpm v12.26.0
+2026-12-13T23:44:50.2920416Z ##[group]Run pnpm format:check
+2026-12-13T23:44:50.2920601Z [36;1mpnpm format:check[0m
+2026-12-13T23:44:50.2955897Z shell: /usr/bin/bash -e {0}
+2026-12-13T23:44:50.2956041Z env:
+2026-12-13T23:44:50.2956187Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-13T23:44:50.2956366Z ##[endgroup]
+2026-12-13T23:44:50.3185492Z $ prettier --check .
+2026-12-13T23:44:50.3799760Z Checking formatting...
+2026-12-13T23:44:52.0957886Z All matched files use Prettier code style!
+2026-12-13T23:44:52.1416265Z ##[group]Run pnpm lint
+2026-12-13T23:44:52.1416441Z [36;1mpnpm lint[0m
+2026-12-13T23:44:52.1453351Z shell: /usr/bin/bash -e {0}
+2026-12-13T23:44:52.1453504Z env:
+2026-12-13T23:44:52.1453662Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-13T23:44:52.1453990Z ##[endgroup]
+2026-12-13T23:44:52.1658017Z $ eslint --max-warnings=0 .
+2026-12-13T23:44:58.7386328Z ##[group]Run pnpm test
+2026-12-13T23:44:58.7386522Z [36;1mpnpm test[0m
+2026-12-13T23:44:58.7422530Z shell: /usr/bin/bash -e {0}
+2026-12-13T23:44:58.7422684Z env:
+2026-12-13T23:44:58.7422835Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-13T23:44:58.7423021Z ##[endgroup]
+2026-12-13T23:44:58.7648408Z $ vitest run
+2026-12-13T23:44:59.0302012Z 
+2026-12-13T23:44:59.0303688Z [1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/website_ide/website_ide[39m
+2026-12-13T23:44:59.0304162Z 
+2026-12-13T23:44:59.2551996Z  [32m✓[39m [30m[45m @klisson/browser-runtime [49m[39m test/streams.test.ts [2m([22m[2m26 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+2026-12-13T23:44:59.3708895Z  [32m✓[39m [30m[45m @klisson/browser-runtime [49m[39m test/memory.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+2026-12-13T23:44:59.4897265Z  [32m✓[39m [30m[45m @klisson/browser-runtime [49m[39m test/forward.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+2026-12-13T23:44:59.5900178Z  [32m✓[39m [30m[45m @klisson/browser-runtime [49m[39m test/client.test.ts [2m([22m[2m46 tests[22m[2m)[22m[33m 354[2mms[22m[39m
+2026-12-13T23:44:59.7769221Z  [32m✓[39m [30m[45m @klisson/browser-runtime [49m[39m test/limits.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+2026-12-13T23:44:59.9398673Z  [32m✓[39m [30m[45m @klisson/browser-runtime [49m[39m test/protocol.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+2026-12-13T23:45:00.1168639Z  [32m✓[39m [30m[45m @klisson/browser-runtime [49m[39m test/profile.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+2026-12-13T23:45:00.4828892Z  [32m✓[39m [30m[42m @klisson/c23-compat [49m[39m test/units.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+2026-12-13T23:45:00.6593164Z  [32m✓[39m [30m[46m @klisson/core [49m[39m test/manifest.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+2026-12-13T23:45:00.8026581Z  [32m✓[39m [30m[46m @klisson/core [49m[39m test/fixtures.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+2026-12-13T23:45:00.9449017Z  [32m✓[39m [30m[46m @klisson/core [49m[39m test/ids.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+2026-12-13T23:45:01.2609041Z  [32m✓[39m [30m[45m @klisson/browser-runtime [49m[39m test/build.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 1567[2mms[22m[39m
+2026-12-13T23:45:01.2643692Z    [32m✓[39m buildC17 [2m(6)[22m
+2026-12-13T23:45:01.2678586Z      [33m[2m✓[22m[39m builds the hello-world fixture into a WebAssembly program, with no diagnostics[33m 489[2mms[22m[39m
+2026-12-13T23:45:01.4678630Z  [32m✓[39m [30m[42m @klisson/ide [49m[39m src/run-view.test.ts [2m([22m[2m29 tests[22m[2m)[22m[32m 265[2mms[22m[39m
+2026-12-13T23:45:01.6159405Z  [32m✓[39m [30m[42m @klisson/ide [49m[39m src/App.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+2026-12-13T23:45:01.8614477Z  [32m✓[39m [30m[43m @klisson/toolchain [49m[39m test/cache.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 86[2mms[22m[39m
+2026-12-13T23:45:01.9755738Z  [32m✓[39m [30m[43m @klisson/toolchain [49m[39m test/verify.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 290[2mms[22m[39m
+2026-12-13T23:45:02.0536911Z  [32m✓[39m [30m[43m @klisson/toolchain [49m[39m test/serve.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+2026-12-13T23:45:02.1791478Z  [32m✓[39m [30m[43m @klisson/toolchain [49m[39m test/manifest.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+2026-12-13T23:45:02.1884616Z  [32m✓[39m [30m[43m @klisson/toolchain [49m[39m test/tar.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+2026-12-13T23:45:02.3470784Z  [32m✓[39m [30m[43m @klisson/toolchain [49m[39m test/activate.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 37[2mms[22m[39m
+2026-12-13T23:45:02.4868959Z  [32m✓[39m [30m[43m @klisson/toolchain [49m[39m test/sysroot.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 62[2mms[22m[39m
+2026-12-13T23:45:02.4938391Z  [32m✓[39m [30m[43m @klisson/toolchain [49m[39m test/packaging.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+2026-12-13T23:45:05.9633843Z  [32m✓[39m [30m[45m @klisson/browser-runtime [49m[39m test/run.test.ts [2m([22m[2m31 tests[22m[2m)[22m[33m 6702[2mms[22m[39m
+2026-12-13T23:45:05.9634301Z    [32m✓[39m the hello-world fixture (WEB-05) [2m(1)[22m
+2026-12-13T23:45:05.9634892Z      [33m[2m✓[22m[39m builds and runs as expected.json says[33m 465[2mms[22m[39m
+2026-12-13T23:45:05.9635365Z    [32m✓[39m runProgram: bounded output (WEB-07) [2m(5)[22m
+2026-12-13T23:45:05.9635886Z      [33m[2m✓[22m[39m keeps no more than the default 1 MiB of each stream[33m 330[2mms[22m[39m
+2026-12-13T23:45:05.9636464Z    [32m✓[39m runProgram: the memory limit (WEB-08) [2m(6)[22m
+2026-12-13T23:45:05.9637280Z      [33m[2m✓[22m[39m refuses to start a program whose stack and static data need more than the limit[33m 328[2mms[22m[39m
+2026-12-13T23:45:05.9637901Z    [32m✓[39m runProgram: the output limit (WEB-08) [2m(5)[22m
+2026-12-13T23:45:05.9638625Z      [33m[2m✓[22m[39m stops a program writing for ever by default, after 50 MB, keeping the first 1 MiB[33m 2130[2mms[22m[39m
+2026-12-13T23:45:05.9676346Z 
+2026-12-13T23:45:05.9692630Z [2m Test Files [22m [1m[32m23 passed[39m[22m[90m (23)[39m
+2026-12-13T23:45:05.9693175Z [2m      Tests [22m [1m[32m309 passed[39m[22m[90m (309)[39m
+2026-12-13T23:45:05.9693555Z [2m   Start at [22m 23:44:59
+2026-12-13T23:45:05.9694023Z [2m   Duration [22m 6.93s[2m (tests 86%, transform 7%, import 6%, worker 1%)[22m
+2026-12-13T23:45:05.9699137Z 
+2026-12-13T23:45:05.9699776Z [2m    Isolate [22m [33m23 workers spawned[39m[2m · ~109ms startup each (spawn + environment, per file)[22m
+2026-12-13T23:45:05.9700813Z [2m            [22m [2mat least ~730ms faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+2026-12-13T23:45:05.9701218Z 
+2026-12-13T23:45:06.0235621Z ##[group]Run pnpm --filter @klisson/c23-compat check
+2026-12-13T23:45:06.0235864Z [36;1mpnpm --filter @klisson/c23-compat check[0m
+2026-12-13T23:45:06.0274000Z shell: /usr/bin/bash -e {0}
+2026-12-13T23:45:06.0274157Z env:
+2026-12-13T23:45:06.0274304Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-13T23:45:06.0274486Z ##[endgroup]
+2026-12-13T23:45:06.0682472Z $ node scripts/check.ts
+2026-12-13T23:45:11.7690394Z Overlay: 32 files, clang version 21.1.4 (https://github.com/YoWASP/llvm-project c37f6c36d202f1454181a98a68fda9fb44b45671), @yowasp/clang 21.1.4-3
+2026-12-13T23:46:26.3743649Z Include order: checked with every other standard header except setjmp.h, signal.h.
+2026-12-13T23:46:27.4241671Z Inventory: 142 items. Pinned C library: 11 provided, 6 hidden, 125 missing. With the overlay: 80 provided.
+2026-12-13T23:46:27.4245334Z Units: 18, each tested in c23 and c2y. 81.28532175800001 s.
+2026-12-13T23:46:27.4245753Z All checks passed.
+2026-12-13T23:46:27.5178649Z ##[group]Run pnpm --filter @klisson/c23-compat crosscheck
+2026-12-13T23:46:27.5178908Z [36;1mpnpm --filter @klisson/c23-compat crosscheck[0m
+2026-12-13T23:46:27.5215527Z shell: /usr/bin/bash -e {0}
+2026-12-13T23:46:27.5215684Z env:
+2026-12-13T23:46:27.5215833Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-13T23:46:27.5216014Z ##[endgroup]
+2026-12-13T23:46:27.5526597Z $ node scripts/crosscheck.ts
+2026-12-13T23:46:28.3463984Z Native reference: Ubuntu clang version 18.1.3 (1ubuntu1), glibc 2.39
+2026-12-13T23:46:33.5358188Z ok call_once (c23): 3 identical lines
+2026-12-13T23:46:33.6118055Z ok call_once (c2y): 3 identical lines
+2026-12-13T23:46:33.6118890Z skip float-snan: Clang 18's <float.h> on the CI runner, where these macros come from (not glibc), has neither the signaling NaN macros nor *_IS_IEC_60559.
+2026-12-13T23:46:33.6120203Z skip free_sized: glibc 2.39, the native C library used as the second implementation, does not have free_sized or free_aligned_sized.
+2026-12-13T23:46:33.8245600Z ok inttypes-binary (c23): 16 identical lines
+2026-12-13T23:46:33.9143177Z ok inttypes-binary (c2y): 16 identical lines
+2026-12-13T23:46:34.3085654Z ok math-ieee-bits (c23): 39831 identical lines
+2026-12-13T23:46:34.4970070Z ok math-ieee-bits (c2y): 39831 identical lines
+2026-12-13T23:46:35.9273053Z ok math-minmax (c23): 20100 identical lines
+2026-12-13T23:46:37.2142334Z ok math-minmax (c2y): 20100 identical lines
+2026-12-13T23:46:37.8036452Z ok math-rounding (c23): 20106 identical lines
+2026-12-13T23:46:38.2352804Z ok math-rounding (c2y): 20106 identical lines
+2026-12-13T23:46:38.2357571Z skip memalignment: glibc 2.39, the native C library used as the second implementation, does not have memalignment.
+2026-12-13T23:46:38.2377457Z skip memset_explicit: glibc 2.39, the native C library used as the second implementation, does not have memset_explicit.
+2026-12-13T23:46:39.3637575Z ok printf-c23 (c23): 180 identical lines
+2026-12-13T23:46:39.8327877Z ok printf-c23 (c2y): 180 identical lines
+2026-12-13T23:46:40.3227544Z ok scanf-c23 (c23): 3000 identical lines
+2026-12-13T23:46:40.5046481Z ok scanf-c23 (c2y): 3000 identical lines
+2026-12-13T23:46:41.7556250Z ok stdbit (c23): 114 identical lines
+2026-12-13T23:46:42.2733691Z ok stdbit (c2y): 114 identical lines
+2026-12-13T23:46:42.4534841Z ok stdint-widths (c23): 34 identical lines
+2026-12-13T23:46:42.5306526Z ok stdint-widths (c2y): 34 identical lines
+2026-12-13T23:46:45.0001346Z ok strfrom (c23): 851 identical lines
+2026-12-13T23:46:46.7900206Z ok strfrom (c2y): 851 identical lines
+2026-12-13T23:46:46.9621256Z ok string-posix-names (c23): 225 identical lines
+2026-12-13T23:46:47.0371176Z ok string-posix-names (c2y): 225 identical lines
+2026-12-13T23:46:47.3808081Z ok strtol-binary (c23): 10046 identical lines
+2026-12-13T23:46:47.5427009Z ok strtol-binary (c2y): 10046 identical lines
+2026-12-13T23:46:47.7417778Z ok time-posix-names (c23): 27 identical lines
+2026-12-13T23:46:47.8292182Z ok time-posix-names (c2y): 27 identical lines
+2026-12-13T23:46:48.0063728Z ok timespec_getres (c23): 11 identical lines
+2026-12-13T23:46:48.0814857Z ok timespec_getres (c2y): 11 identical lines
+2026-12-13T23:46:48.0822282Z All cross-checks passed.
+2026-12-13T23:46:48.1542203Z Post job cleanup.
+2026-12-13T23:46:48.2339375Z Cache hit occurred on the primary key node-cache-Linux-x64-pnpm-fa7ddbf935ce326d07d1ffa7bc44c71e82926e7e3ed88999eb83e0ab30936e0c, not saving cache.
+2026-12-13T23:46:48.2432675Z Post job cleanup.
+2026-12-13T23:46:48.3784999Z Pruning is unnecessary.
+2026-12-13T23:46:48.3994708Z Post job cleanup.
+2026-12-13T23:46:48.4647685Z [command]/usr/bin/git version
+2026-12-13T23:46:48.4685580Z git version 2.56.1
+2026-12-13T23:46:48.4708723Z Temporarily overriding HOME='/home/runner/work/_temp/f22a1e24-5751-480f-8bc5-741403cda6bf' before making global git config changes
+2026-12-13T23:46:48.4709547Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T23:46:48.4712849Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/website_ide/website_ide
+2026-12-13T23:46:48.4747223Z Removing SSH command configuration
+2026-12-13T23:46:48.4752055Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T23:46:48.4785780Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T23:46:48.5006876Z Removing HTTP extra header
+2026-12-13T23:46:48.5011249Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T23:46:48.5047730Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T23:46:48.5253474Z Removing includeIf entries pointing to credentials config files
+2026-12-13T23:46:48.5262226Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T23:46:48.5311422Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T23:46:48.5655561Z Cleaning up orphan processes

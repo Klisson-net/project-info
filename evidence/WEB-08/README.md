@@ -1,6 +1,6 @@
 # WEB-08 — Add timeout, Stop and resource limits: evidence
 
-> **Archived** on 2026-12-13 from the project's working files. Apart from this note and the CI section, text files are unchanged; the screenshots and terminal images were re-encoded as 256-colour PNG (2.7 MB instead of 5.9 MB). PR #25 was open for review when this record was archived; `a28ee1b` is its branch commit.
+> **Archived** on 2026-12-13 from the project's working files. Apart from this note and the CI section, text files are unchanged; the screenshots and terminal images were re-encoded as 256-colour PNG (2.7 MB instead of 5.9 MB). PR #25 was open for review when this record was archived; `a28ee1b` is its branch commit. On the same day the founder asked for higher default limits: a second commit, `e64c0e0`, raised them to 120 s to build, 30 s to run, 512 MiB of memory and 50 MB of output. The tables below are the first proposal's (60 s, 10 s, 256 MiB, 10 MB); the new values and their checks are in [raised-defaults-2026-12-13/](raised-defaults-2026-12-13/README.md).
 
 **Done when** (TODO.md): infinite loops and excessive output terminate without loss of source.
 

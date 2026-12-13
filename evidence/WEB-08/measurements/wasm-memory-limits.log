@@ -1,0 +1,4 @@
+# node wasm-memory-limits.mjs <module>: memory sections and memory imports, limits in 64 KiB pages
+# 2026-12-13T0743Z
+$ node wasm-memory-limits.mjs @yowasp/clang/gen/llvm.core.wasm   (the bundle's clang)
+memory { flags: 1, min: 271n, max: 65536n }

@@ -1,0 +1,49 @@
+# WEB-08 measurements printed by apps/ide/e2e/limits.e2e.ts (from the logs in ../logs)
+
+## e2e-all-engines.log
+[chromium] run time limit: stopped after 10001 ms
+[chromium] output limit {"runMs":851,"longestMainThreadPauseMs":29}
+[chromium] memory limit: malloc gave 254 MiB, then NULL
+[chromium] flood {"runMs":847,"longestMainThreadPauseMs":24}
+[firefox] run time limit: stopped after 10007 ms
+[firefox] output limit {"runMs":1411,"longestMainThreadPauseMs":16}
+[firefox] memory limit: malloc gave 254 MiB, then NULL
+[firefox] flood {"runMs":868,"longestMainThreadPauseMs":5}
+[webkit] run time limit: stopped after 10005 ms
+[webkit] output limit {"runMs":1436,"longestMainThreadPauseMs":24}
+[webkit] memory limit: malloc gave 254 MiB, then NULL
+[webkit] flood {"runMs":866,"longestMainThreadPauseMs":21}
+
+## e2e-limits-chromium-first-run.log
+[chromium] run time limit: stopped after 10005 ms
+[chromium] output limit {"runMs":855,"longestMainThreadPauseMs":50}
+[chromium] memory limit: malloc gave 254 MiB, then NULL
+
+## e2e-limits-firefox-webkit-first-run.log
+[firefox] run time limit: stopped after 10007 ms
+[firefox] output limit {"runMs":1402,"longestMainThreadPauseMs":11}
+[firefox] memory limit: malloc gave 254 MiB, then NULL
+[webkit] run time limit: stopped after 10313 ms
+[webkit] output limit {"runMs":864,"longestMainThreadPauseMs":30}
+[webkit] memory limit: malloc gave 254 MiB, then NULL
+
+## e2e-limits-stress-3-workers.log
+[chromium] run time limit: stopped after 9999 ms
+[chromium] run time limit: stopped after 10001 ms
+[firefox] run time limit: stopped after 10007 ms
+[chromium] output limit {"runMs":1387,"longestMainThreadPauseMs":64}
+[chromium] output limit {"runMs":1389,"longestMainThreadPauseMs":71}
+[firefox] output limit {"runMs":1446,"longestMainThreadPauseMs":18}
+[chromium] memory limit: malloc gave 254 MiB, then NULL
+[chromium] memory limit: malloc gave 254 MiB, then NULL
+[firefox] memory limit: malloc gave 254 MiB, then NULL
+[webkit] run time limit: stopped after 10002 ms
+[webkit] run time limit: stopped after 10003 ms
+[firefox] run time limit: stopped after 10020 ms
+[webkit] output limit {"runMs":2022,"longestMainThreadPauseMs":43}
+[webkit] output limit {"runMs":1452,"longestMainThreadPauseMs":40}
+[firefox] output limit {"runMs":1498,"longestMainThreadPauseMs":28}
+[webkit] memory limit: malloc gave 254 MiB, then NULL
+[webkit] memory limit: malloc gave 254 MiB, then NULL
+[firefox] memory limit: malloc gave 254 MiB, then NULL
+

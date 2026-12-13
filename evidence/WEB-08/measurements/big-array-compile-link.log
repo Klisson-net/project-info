@@ -1,0 +1,7 @@
+# node --experimental-strip-types big-array-compile-link.ts (run from packages/browser-runtime/.scratch, pinned @yowasp/clang 21.1.4-3)
+# 2026-12-13T0740Z node v26.14.0
+--target=wasm32-wasip1 -std=c17 -pedantic-errors -Wall -Wextra -O0 -fno-color-diagnostics -Wl,--stack-first -Wl,-z,stack-size=1048576 -Wl,--import-memory -Wl,--export-memory main.c -o main.wasm
+1 MiB: compile 306 ms (main.o 1049210 bytes), link 73 ms (main.wasm 840 bytes)
+4 MiB: compile 527 ms (main.o 4194940 bytes), link 63 ms (main.wasm 840 bytes)
+8 MiB: compile 1671 ms (main.o 8389245 bytes), link 58 ms (main.wasm 841 bytes)
+16 MiB: compile 7045 ms (main.o 16777853 bytes), link 64 ms (main.wasm 841 bytes)

@@ -1,0 +1,67 @@
+
+ RUN  v5.1.2 /home/user/website_ide
+
+ ❯ |@klisson/browser-runtime| test/memory.test.ts (18 tests | 1 failed) 15ms
+   ❯ programMemory (5)
+     × reports how much a program needs to start when that is more than the limit 4ms
+ ❯ |@klisson/browser-runtime| test/run.test.ts (31 tests | 1 failed) 4820ms
+   ❯ runProgram: the memory limit (WEB-08) (6)
+     × refuses to start a program whose stack and static data need more than the limit 571ms
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 47 passed (49)
+   Start at  07:27:00
+   Duration  5.01s (tests 97%, transform 2%, import 1%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |@klisson/browser-runtime| test/memory.test.ts > programMemory > reports how much a program needs to start when that is more than the limit
+RangeError: WebAssembly.Memory(): Property 'maximum': value 8 is below the lower bound 9
+ ❯ programMemory src/memory.ts:224:13
+    222|   return {
+    223|     kind: "created",
+    224|     memory: new WebAssembly.Memory({ initial: initialPages, maximum }),
+       |             ^
+    225|   };
+    226| }
+ ❯ test/memory.test.ts:164:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |@klisson/browser-runtime| test/run.test.ts > runProgram: the memory limit (WEB-08) > refuses to start a program whose stack and static data need more than the limit
+AssertionError: expected { kind: 'runtime-failure', …(3) } to deeply equal { kind: 'limit-exceeded', …(5) }
+
+- Expected
++ Received
+
+  {
+-   "bytes": 4194304,
+    "counts": {
+      "stderr": {
+        "kept": 0,
+        "written": 0,
+      },
+      "stdout": {
+        "kept": 0,
+        "written": 0,
+      },
+    },
+-   "kind": "limit-exceeded",
+-   "limit": "memory",
+-   "neededBytes": 5308416,
++   "kind": "runtime-failure",
++   "message": "RangeError: WebAssembly.Memory(): Property 'maximum': value 64 is below the lower bound 51",
+    "output": [],
+  }
+
+ ❯ test/run.test.ts:432:21
+    430|     // 4 MiB of array, 1 MiB of stack and a little data.
+    431|     expect(needed).toBeGreaterThan(5 * MIB);
+    432|     expect(refused).toEqual({
+       |                     ^
+    433|       kind: "limit-exceeded",
+    434|       limit: "memory",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

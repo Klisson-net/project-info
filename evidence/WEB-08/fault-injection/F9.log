@@ -1,0 +1,113 @@
+
+ RUN  v5.1.2 /home/user/website_ide
+
+ ❯ |@klisson/browser-runtime| test/run.test.ts (31 tests | 4 failed) 4486ms
+   ❯ runProgram: the output limit (WEB-08) (5)
+     × stops a program that writes for ever once it has written as much as the limit allows 115ms
+     × stops a program writing for ever by default, after 10 MB, keeping the first 1 MiB 565ms
+     × counts both streams together 81ms
+     × stops a single huge write in its middle 94ms
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 27 passed (31)
+   Start at  07:26:50
+   Duration  4.66s (tests 98%, transform 1%, import 1%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |@klisson/browser-runtime| test/run.test.ts > runProgram: the output limit (WEB-08) > stops a program that writes for ever once it has written as much as the limit allows
+AssertionError: expected { kind: 'exited', exitCode: +0, …(2) } to match object { kind: 'limit-exceeded', …(2) }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "bytes": 100000,
+-   "kind": "limit-exceeded",
+-   "limit": "output",
++   "kind": "exited",
+  }
+
+ ❯ test/run.test.ts:489:20
+    487|     });
+    488|
+    489|     expect(result).toMatchObject({ kind: "limit-exceeded", limit: "out…
+       |                    ^
+    490|     // 10,000 whole lines: the 10,001st write was the one stopped.
+    491|     expect(streamText(result.output, "stdout")).toBe(lines(10_000));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |@klisson/browser-runtime| test/run.test.ts > runProgram: the output limit (WEB-08) > stops a program writing for ever by default, after 10 MB, keeping the first 1 MiB
+AssertionError: expected { kind: 'exited', exitCode: +0, …(2) } to match object { kind: 'limit-exceeded', …(2) }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "bytes": 10000000,
+-   "kind": "limit-exceeded",
+-   "limit": "output",
++   "kind": "exited",
+  }
+
+ ❯ test/run.test.ts:503:20
+    501|     const result = await runProgram(await program(forever));
+    502|
+    503|     expect(result).toMatchObject({ kind: "limit-exceeded", limit: "out…
+       |                    ^
+    504|     expect(result.counts.stdout).toEqual({ written: 10_000_000, kept: …
+    505|     expect(streamText(result.output, "stdout")).toBe(lines(1_000_000).…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |@klisson/browser-runtime| test/run.test.ts > runProgram: the output limit (WEB-08) > counts both streams together
+AssertionError: expected { kind: 'exited', exitCode: +0, …(2) } to match object { kind: 'limit-exceeded', …(1) }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "kind": "limit-exceeded",
+-   "limit": "output",
++   "kind": "exited",
+  }
+
+ ❯ test/run.test.ts:522:20
+    520|     const result = await runProgram(wasm, { limits: { output: 20 } });
+    521|
+    522|     expect(result).toMatchObject({ kind: "limit-exceeded", limit: "out…
+       |                    ^
+    523|     // out, err, out, err, then "out" fits whole and the next "err" no…
+    524|     expect(result.counts).toEqual({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |@klisson/browser-runtime| test/run.test.ts > runProgram: the output limit (WEB-08) > stops a single huge write in its middle
+AssertionError: expected { kind: 'exited', exitCode: +0, …(2) } to match object { kind: 'limit-exceeded', …(2) }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "bytes": 1048576,
+-   "kind": "limit-exceeded",
+-   "limit": "output",
++   "kind": "exited",
+  }
+
+ ❯ test/run.test.ts:568:20
+    566|     });
+    567|
+    568|     expect(result).toMatchObject({ kind: "limit-exceeded", limit: "out…
+       |                    ^
+    569|     expect(result.counts).toEqual({
+    570|       stdout: { written: 1024 * 1024, kept: 1000 },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+

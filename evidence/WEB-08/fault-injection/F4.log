@@ -1,0 +1,54 @@
+
+ RUN  v5.1.2 /home/user/website_ide
+
+ ❯ |@klisson/browser-runtime| test/client.test.ts (46 tests | 2 failed) 348ms
+   ❯ BrowserRuntime: limits (WEB-08) (15)
+     × leaves no clock running once a run ends 6ms
+     × lets Stop end a run before its time limit, and the limit never fires afterwards 2ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 44 passed (46)
+   Start at  07:26:37
+   Duration  542ms (tests 82%, transform 12%, import 5%, worker 1%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime: limits (WEB-08) > leaves no clock running once a run ends
+AssertionError: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ test/client.test.ts:738:32
+    736|     await runtime.run(hello);
+    737|
+    738|     expect(vi.getTimerCount()).toBe(0);
+       |                                ^
+    739|   });
+    740|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime: limits (WEB-08) > lets Stop end a run before its time limit, and the limit never fires afterwards
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ test/client.test.ts:751:32
+    749|
+    750|     expect(run.outcome).toMatchObject({ kind: "stopped", during: "runn…
+    751|     expect(vi.getTimerCount()).toBe(0);
+       |                                ^
+    752|     await vi.advanceTimersByTimeAsync(5_000);
+    753|     expect(run.outcome).toMatchObject({ kind: "stopped" });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

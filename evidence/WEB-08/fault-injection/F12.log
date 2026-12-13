@@ -1,0 +1,54 @@
+
+ RUN  v5.1.2 /home/user/website_ide
+
+ ❯ |@klisson/browser-runtime| test/memory.test.ts (18 tests | 1 failed) 15ms
+   ❯ programMemory (5)
+     × refuses a program whose memory could not be limited 5ms
+ ❯ |@klisson/browser-runtime| test/run.test.ts (31 tests | 1 failed) 4837ms
+   ❯ runProgram: the memory limit (WEB-08) (6)
+     × refuses a program that defines its own memory, which could not be limited 90ms
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 47 passed (49)
+   Start at  07:27:05
+   Duration  5.03s (tests 97%, transform 2%, import 1%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |@klisson/browser-runtime| test/memory.test.ts > programMemory > refuses a program whose memory could not be limited
+AssertionError: expected function to throw an error, but it didn't
+ ❯ test/memory.test.ts:171:61
+    169|
+    170|   it("refuses a program whose memory could not be limited", () => {
+    171|     expect(() => programMemory(wasm(types), 8 * WASM_PAGE)).toThrow(Pr…
+       |                                                             ^
+    172|   });
+    173| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |@klisson/browser-runtime| test/run.test.ts > runProgram: the memory limit (WEB-08) > refuses a program that defines its own memory, which could not be limited
+AssertionError: expected { kind: 'exited', exitCode: +0, …(2) } to match object { kind: 'runtime-failure', …(2) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "kind": "runtime-failure",
+-   "message": "ProgramMemoryError: Klisson runtime: the program's memory cannot be limited: it defines a memory of its own.",
++   "kind": "exited",
+    "output": [],
+  }
+
+ ❯ test/run.test.ts:461:35
+    459|     if (!(wasm instanceof Uint8Array)) throw new Error(built.output);
+    460|
+    461|     await expect(runProgram(wasm)).resolves.toMatchObject({
+       |                                   ^
+    462|       kind: "runtime-failure",
+    463|       message:
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

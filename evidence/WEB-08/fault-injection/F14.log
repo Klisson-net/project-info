@@ -1,0 +1,128 @@
+
+ RUN  v5.1.2 /home/user/website_ide
+
+ ❯ |@klisson/browser-runtime| test/limits.test.ts (19 tests | 4 failed) 13ms
+   ❯ runLimits (19)
+     × refuses buildTime = 600001 3ms
+     × refuses memory = 4295032832 0ms
+     × refuses output = 1073741825 0ms
+     × refuses stdin = 67108865 0ms
+ ❯ |@klisson/browser-runtime| test/client.test.ts (46 tests | 2 failed) 348ms
+   ❯ BrowserRuntime: standard input and output (WEB-07) (10)
+     × refuses an invalid limit (67108865) before starting any worker 8ms
+   ❯ BrowserRuntime: limits (WEB-08) (15)
+     × refuses the invalid limits { runTime: 600001 } before starting any worker 1ms
+
+ Test Files  2 failed (2)
+      Tests  6 failed | 59 passed (65)
+   Start at  07:27:15
+   Duration  520ms (tests 75%, transform 16%, import 8%, worker 1%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime: standard input and output (WEB-07) > refuses an invalid limit (67108865) before starting any worker
+AssertionError: promise resolved "{ kind: 'exited', exitCode: +0, …(3) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "counts": {
++     "stderr": {
++       "kept": 0,
++       "written": 0,
++     },
++     "stdout": {
++       "kept": 3,
++       "written": 3,
++     },
++   },
++   "diagnostics": "a warning
++ ",
++   "exitCode": 0,
++   "kind": "exited",
++   "output": [
++     {
++       "bytes": Uint8Array [
++         104,
++         105,
++         10,
++       ],
++       "stream": "stdout",
++     },
++   ],
+  }
+
+ ❯ test/client.test.ts:511:70
+    509|       const { runtime, compilers } = setup();
+    510|
+    511|       await expect(runtime.run(hello, { limits: { stderr: limit } })).…
+       |                                                                      ^
+    512|         "the stderr limit must be a whole number of bytes",
+    513|       );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime: limits (WEB-08) > refuses the invalid limits { runTime: 600001 } before starting any worker
+AssertionError: promise resolved "{ kind: 'exited', exitCode: +0, …(3) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "counts": {
++     "stderr": {
++       "kept": 0,
++       "written": 0,
++     },
++     "stdout": {
++       "kept": 3,
++       "written": 3,
++     },
++   },
++   "diagnostics": "a warning
++ ",
++   "exitCode": 0,
++   "kind": "exited",
++   "output": [
++     {
++       "bytes": Uint8Array [
++         104,
++         105,
++         10,
++       ],
++       "stream": "stdout",
++     },
++   ],
+  }
+
+ ❯ test/client.test.ts:820:49
+    818|     const { runtime, compilers } = setup();
+    819|
+    820|     await expect(runtime.run(hello, { limits })).rejects.toThrow(Range…
+       |                                                 ^
+    821|     expect(compilers).toHaveLength(0);
+    822|     expect(runtime.busy).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |@klisson/browser-runtime| test/limits.test.ts > runLimits > refuses buildTime = 600001
+ FAIL  |@klisson/browser-runtime| test/limits.test.ts > runLimits > refuses memory = 4295032832
+ FAIL  |@klisson/browser-runtime| test/limits.test.ts > runLimits > refuses output = 1073741825
+ FAIL  |@klisson/browser-runtime| test/limits.test.ts > runLimits > refuses stdin = 67108865
+AssertionError: expected function to throw an error, but it didn't
+ ❯ test/limits.test.ts:74:48
+     72|     ["output", "10"],
+     73|   ])("refuses %s = %s", (name, value) => {
+     74|     expect(() => runLimits({ [name]: value })).toThrow(RangeError);
+       |                                                ^
+     75|   });
+     76|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+

@@ -1,0 +1,41 @@
+
+Running 18 tests using 3 workers
+
+[chromium] run time limit: stopped after 9999 ms
+[chromium] run time limit: stopped after 10001 ms
+[firefox] run time limit: stopped after 10007 ms
+  ✓   3 [firefox] › e2e/limits.e2e.ts:149:1 › an infinite loop is stopped by the run time limit, and the source, input and output stay (18.1s)
+  ✓   1 [chromium] › e2e/limits.e2e.ts:149:1 › an infinite loop is stopped by the run time limit, and the source, input and output stay (18.9s)
+  ✓   2 [chromium] › e2e/limits.e2e.ts:149:1 › an infinite loop is stopped by the run time limit, and the source, input and output stay (18.9s)
+[chromium] output limit {"runMs":1387,"longestMainThreadPauseMs":64}
+[chromium] output limit {"runMs":1389,"longestMainThreadPauseMs":71}
+  ✓   5 [chromium] › e2e/limits.e2e.ts:204:1 › endless output is stopped by the output limit, the page says what was kept, and stays usable (8.3s)
+  ✓   6 [chromium] › e2e/limits.e2e.ts:204:1 › endless output is stopped by the output limit, the page says what was kept, and stays usable (8.3s)
+[firefox] output limit {"runMs":1446,"longestMainThreadPauseMs":18}
+  ✓   4 [firefox] › e2e/limits.e2e.ts:204:1 › endless output is stopped by the output limit, the page says what was kept, and stays usable (9.3s)
+[chromium] memory limit: malloc gave 254 MiB, then NULL
+  ✓   7 [chromium] › e2e/limits.e2e.ts:252:1 › a program's memory stops growing at its memory limit, and malloc says so (6.5s)
+[chromium] memory limit: malloc gave 254 MiB, then NULL
+  ✓   8 [chromium] › e2e/limits.e2e.ts:252:1 › a program's memory stops growing at its memory limit, and malloc says so (6.5s)
+[firefox] memory limit: malloc gave 254 MiB, then NULL
+  ✓   9 [firefox] › e2e/limits.e2e.ts:252:1 › a program's memory stops growing at its memory limit, and malloc says so (7.6s)
+[webkit] run time limit: stopped after 10002 ms
+  ✓  11 [webkit] › e2e/limits.e2e.ts:149:1 › an infinite loop is stopped by the run time limit, and the source, input and output stay (19.0s)
+[webkit] run time limit: stopped after 10003 ms
+  ✓  12 [webkit] › e2e/limits.e2e.ts:149:1 › an infinite loop is stopped by the run time limit, and the source, input and output stay (19.7s)
+[firefox] run time limit: stopped after 10020 ms
+  ✓  10 [firefox] › e2e/limits.e2e.ts:149:1 › an infinite loop is stopped by the run time limit, and the source, input and output stay (21.9s)
+[webkit] output limit {"runMs":2022,"longestMainThreadPauseMs":43}
+  ✓  13 [webkit] › e2e/limits.e2e.ts:204:1 › endless output is stopped by the output limit, the page says what was kept, and stays usable (8.9s)
+[webkit] output limit {"runMs":1452,"longestMainThreadPauseMs":40}
+  ✓  14 [webkit] › e2e/limits.e2e.ts:204:1 › endless output is stopped by the output limit, the page says what was kept, and stays usable (11.5s)
+[firefox] output limit {"runMs":1498,"longestMainThreadPauseMs":28}
+  ✓  15 [firefox] › e2e/limits.e2e.ts:204:1 › endless output is stopped by the output limit, the page says what was kept, and stays usable (12.4s)
+[webkit] memory limit: malloc gave 254 MiB, then NULL
+  ✓  16 [webkit] › e2e/limits.e2e.ts:252:1 › a program's memory stops growing at its memory limit, and malloc says so (7.0s)
+[webkit] memory limit: malloc gave 254 MiB, then NULL
+  ✓  17 [webkit] › e2e/limits.e2e.ts:252:1 › a program's memory stops growing at its memory limit, and malloc says so (7.0s)
+[firefox] memory limit: malloc gave 254 MiB, then NULL
+  ✓  18 [firefox] › e2e/limits.e2e.ts:252:1 › a program's memory stops growing at its memory limit, and malloc says so (6.7s)
+
+  18 passed (1.3m)

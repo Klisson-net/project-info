@@ -1,0 +1,12 @@
+
+Running 4 tests using 1 worker
+
+[chromium] run time limit: stopped after 10005 ms
+  ✓  1 [chromium] › e2e/limits.e2e.ts:148:1 › an infinite loop is stopped by the run time limit, and the source, input and output stay (17.4s)
+[chromium] output limit {"runMs":855,"longestMainThreadPauseMs":50}
+  ✓  2 [chromium] › e2e/limits.e2e.ts:203:1 › endless output is stopped by the output limit, the page says what was kept, and stays usable (5.2s)
+[chromium] memory limit: malloc gave 254 MiB, then NULL
+  ✓  3 [chromium] › e2e/limits.e2e.ts:251:1 › a program's memory stops growing at its memory limit, and malloc says so (4.5s)
+  ✓  4 [chromium] › e2e/limits.e2e.ts:273:1 › a build longer than its time limit ends with its compiler worker, and the next run starts a new one (9.6s)
+
+  4 passed (45.2s)

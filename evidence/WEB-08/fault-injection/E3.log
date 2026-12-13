@@ -1,0 +1,45 @@
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › e2e/limits.e2e.ts:204:1 › endless output is stopped by the output limit, the page says what was kept, and stays usable (1.1m)
+
+
+  1) [chromium] › e2e/limits.e2e.ts:204:1 › endless output is stopped by the output limit, the page says what was kept, and stays usable 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByRole('status')
+    Expected: "Stopped the program: it wrote more than 10.0 MB of output, its output limit. Press Run to start again."
+    Received: "Finished: exit code 0"
+    Timeout:  60000ms
+
+    Call log:
+      - Expect "toHaveText" getByRole('status') with timeout 60000ms
+      - waiting for getByRole('status')
+        - locator resolved to <p role="status" class="status">Starting</p>
+        - unexpected value "Starting"
+        2 × locator resolved to <p role="status" class="status">Compiling main.c as C17</p>
+          - unexpected value "Compiling main.c as C17"
+        2 × locator resolved to <p role="status" class="status">Running</p>
+          - unexpected value "Running"
+        118 × locator resolved to <p role="status" class="status">Finished: exit code 0</p>
+            - unexpected value "Finished: exit code 0"
+
+
+      215 |   const started = Date.now();
+      216 |   await run(page, ENDLESS_OUTPUT);
+    > 217 |   await expect(status(page)).toHaveText(OUTPUT_LIMIT, { timeout: 60_000 });
+          |                              ^
+      218 |   const pause = await longestPause(page);
+      219 |   const summary = { runMs: Date.now() - started, longestMainThreadPauseMs: Math.round(pause) };
+      220 |   await testInfo.attach("output limit", {
+        at /home/user/website_ide/apps/ide/e2e/limits.e2e.ts:217:30
+
+    Error Context: test-results/limits.e2e.ts-endless-outp-4cca4-t-was-kept-and-stays-usable-chromium/error-context.md
+
+  1 failed
+    [chromium] › e2e/limits.e2e.ts:204:1 › endless output is stopped by the output limit, the page says what was kept, and stays usable 
+Error: ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL
+
+  × "pnpm recursive exec" failed in /home/user/website_ide/apps/ide
+

@@ -1,0 +1,74 @@
+
+ RUN  v5.1.2 /home/user/website_ide
+
+ ❯ |@klisson/browser-runtime| test/streams.test.ts (26 tests | 2 failed) 23ms
+   ❯ OutputCapture: the output limit (WEB-08) (7)
+     × lets a program write exactly up to the limit; the next byte stops it, and nothing changes 4ms
+     × counts both streams together against the one limit 1ms
+ ❯ |@klisson/browser-runtime| test/run.test.ts (31 tests | 1 failed) 4613ms
+   ❯ runProgram: the output limit (WEB-08) (5)
+     × counts both streams together 92ms
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 54 passed (57)
+   Start at  07:26:44
+   Duration  4.80s (tests 97%, transform 2%, import 1%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |@klisson/browser-runtime| test/run.test.ts > runProgram: the output limit (WEB-08) > counts both streams together
+AssertionError: expected { …(2) } to deeply equal { …(2) }
+
+- Expected
++ Received
+
+  {
+    "stderr": {
+-     "kept": 8,
+-     "written": 8,
++     "kept": 20,
++     "written": 20,
+    },
+    "stdout": {
+-     "kept": 12,
+-     "written": 12,
++     "kept": 20,
++     "written": 20,
+    },
+  }
+
+ ❯ test/run.test.ts:524:27
+    522|     expect(result).toMatchObject({ kind: "limit-exceeded", limit: "out…
+    523|     // out, err, out, err, then "out" fits whole and the next "err" no…
+    524|     expect(result.counts).toEqual({
+       |                           ^
+    525|       stdout: { written: 12, kept: 12 },
+    526|       stderr: { written: 8, kept: 8 },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |@klisson/browser-runtime| test/streams.test.ts > OutputCapture: the output limit (WEB-08) > lets a program write exactly up to the limit; the next byte stops it, and nothing changes
+AssertionError: expected function to throw an error, but it didn't
+ ❯ test/streams.test.ts:216:33
+    214|     const before = capture.counts;
+    215|
+    216|     expect(() => write(1, "e")).toThrow(OutputLimitExceeded);
+       |                                 ^
+    217|     // A write refused whole leaves the counts and the listener alone.
+    218|     expect(capture.counts).toBe(before);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |@klisson/browser-runtime| test/streams.test.ts > OutputCapture: the output limit (WEB-08) > counts both streams together against the one limit
+AssertionError: expected function to throw an error, but it didn't
+ ❯ test/streams.test.ts:229:36
+    227|     write(1, "1234");
+    228|     write(2, "5678");
+    229|     expect(() => write(1, "9abc")).toThrow(OutputLimitExceeded);
+       |                                    ^
+    230|
+    231|     expect(capture.counts).toEqual({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+

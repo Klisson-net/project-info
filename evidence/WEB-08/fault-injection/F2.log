@@ -1,0 +1,38 @@
+
+ RUN  v5.1.2 /home/user/website_ide
+
+ ❯ |@klisson/browser-runtime| test/client.test.ts (46 tests | 1 failed) 340ms
+   ❯ BrowserRuntime: limits (WEB-08) (15)
+     × starts the build clock only when clang starts: loading and starting the toolchain do not count 5ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 45 passed (46)
+   Start at  07:26:35
+   Duration  514ms (tests 85%, transform 9%, import 5%, worker 1%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime: limits (WEB-08) > starts the build clock only when clang starts: loading and starting the toolchain do not count
+AssertionError: expected { kind: 'limit-exceeded', …(2) } to be undefined
+
+- Expected:
+undefined
+
++ Received:
+{
+  "kind": "limit-exceeded",
+  "limit": "build-time",
+  "ms": 1000,
+}
+
+ ❯ test/client.test.ts:697:25
+    695|     send({ kind: "stage", runId: 1, stage: "starting" });
+    696|     await vi.advanceTimersByTimeAsync(10_000);
+    697|     expect(run.outcome).toBeUndefined();
+       |                         ^
+    698|
+    699|     send({ kind: "stage", runId: 1, stage: "compiling" });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

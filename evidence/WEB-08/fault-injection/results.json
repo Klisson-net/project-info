@@ -1,0 +1,307 @@
+{
+  "unit": [
+    {
+      "id": "F1",
+      "fault": "The run time clock never starts",
+      "file": "packages/browser-runtime/src/client.ts",
+      "exit": 1,
+      "tests": "2 failed | 44 passed (46)",
+      "failing": [
+        "test/client.test.ts > BrowserRuntime: limits (WEB-08) > gives a program 10 seconds by default",
+        "test/client.test.ts > BrowserRuntime: limits (WEB-08) > stops a program that runs longer than its time limit, keeping its output and the compiler"
+      ],
+      "seconds": 0.9
+    },
+    {
+      "id": "F2",
+      "fault": "The build clock starts with the download, not at compiling",
+      "file": "packages/browser-runtime/src/client.ts",
+      "exit": 1,
+      "tests": "1 failed | 45 passed (46)",
+      "failing": [
+        "test/client.test.ts > BrowserRuntime: limits (WEB-08) > starts the build clock only when clang starts: loading and starting the toolchain do not count"
+      ],
+      "seconds": 0.9
+    },
+    {
+      "id": "F3",
+      "fault": "The build clock starts when the compiler starts, not at compiling",
+      "file": "packages/browser-runtime/src/client.ts",
+      "exit": 1,
+      "tests": "1 failed | 45 passed (46)",
+      "failing": [
+        "test/client.test.ts > BrowserRuntime: limits (WEB-08) > starts the build clock only when clang starts: loading and starting the toolchain do not count"
+      ],
+      "seconds": 0.9
+    },
+    {
+      "id": "F4",
+      "fault": "A finished phase leaves its timer running",
+      "file": "packages/browser-runtime/src/client.ts",
+      "exit": 1,
+      "tests": "2 failed | 44 passed (46)",
+      "failing": [
+        "test/client.test.ts > BrowserRuntime: limits (WEB-08) > leaves no clock running once a run ends",
+        "test/client.test.ts > BrowserRuntime: limits (WEB-08) > lets Stop end a run before its time limit, and the limit never fires afterwards"
+      ],
+      "seconds": 1.0
+    },
+    {
+      "id": "F5",
+      "fault": "A time limit settles the run without terminating the worker",
+      "file": "packages/browser-runtime/src/client.ts",
+      "exit": 1,
+      "tests": "1 failed | 45 passed (46)",
+      "failing": [
+        "test/client.test.ts > BrowserRuntime: limits (WEB-08) > stops clang when the build takes longer than its time limit; the next run starts a new compiler"
+      ],
+      "seconds": 0.9
+    },
+    {
+      "id": "F6",
+      "fault": "The output limit lets one byte too many through",
+      "file": "packages/browser-runtime/src/streams.ts",
+      "exit": 1,
+      "tests": "11 failed | 46 passed (57)",
+      "failing": [
+        "test/run.test.ts > runProgram: the output limit (WEB-08) > counts both streams together",
+        "test/run.test.ts > runProgram: the output limit (WEB-08) > stops a program that writes for ever once it has written as much as the limit allows",
+        "test/run.test.ts > runProgram: the output limit (WEB-08) > stops a program writing for ever by default, after 10 MB, keeping the first 1 MiB",
+        "test/run.test.ts > runProgram: the output limit (WEB-08) > stops a single huge write in its middle",
+        "test/streams.test.ts > OutputCapture: the output limit (WEB-08) > counts both streams together against the one limit",
+        "test/streams.test.ts > OutputCapture: the output limit (WEB-08) > lets a program write exactly up to the limit; the next byte stops it, and nothing changes",
+        "test/streams.test.ts > OutputCapture: the output limit (WEB-08) > says which limit was exceeded",
+        "test/streams.test.ts > OutputCapture: the output limit (WEB-08) > still keeps only each stream's own limit of what it took",
+        "test/streams.test.ts > OutputCapture: the output limit (WEB-08) > stops at the first byte with a limit of 0, and never on an empty write",
+        "test/streams.test.ts > OutputCapture: the output limit (WEB-08) > takes the part of the write within the limit, then stops the program",
+        "test/streams.test.ts > StreamFd: copying a write only as far as it is kept (WEB-08) > copies nothing of a write past the output limit"
+      ],
+      "seconds": 5.1
+    },
+    {
+      "id": "F7",
+      "fault": "The output limit counts each stream on its own",
+      "file": "packages/browser-runtime/src/streams.ts",
+      "exit": 1,
+      "tests": "3 failed | 54 passed (57)",
+      "failing": [
+        "test/run.test.ts > runProgram: the output limit (WEB-08) > counts both streams together",
+        "test/streams.test.ts > OutputCapture: the output limit (WEB-08) > counts both streams together against the one limit",
+        "test/streams.test.ts > OutputCapture: the output limit (WEB-08) > lets a program write exactly up to the limit; the next byte stops it, and nothing changes"
+      ],
+      "seconds": 5.2
+    },
+    {
+      "id": "F8",
+      "fault": "A write is copied whole, then cut to what is kept",
+      "file": "packages/browser-runtime/src/streams.ts",
+      "exit": 1,
+      "tests": "2 failed | 24 passed (26)",
+      "failing": [
+        "test/streams.test.ts > StreamFd: copying a write only as far as it is kept (WEB-08) > copies no more of a write than the stream keeps, whatever its length",
+        "test/streams.test.ts > StreamFd: copying a write only as far as it is kept (WEB-08) > copies nothing of a write past the output limit"
+      ],
+      "seconds": 0.6
+    },
+    {
+      "id": "F9",
+      "fault": "Reaching the output limit is reported as a normal exit",
+      "file": "packages/browser-runtime/src/run.ts",
+      "exit": 1,
+      "tests": "4 failed | 27 passed (31)",
+      "failing": [
+        "test/run.test.ts > runProgram: the output limit (WEB-08) > counts both streams together",
+        "test/run.test.ts > runProgram: the output limit (WEB-08) > stops a program that writes for ever once it has written as much as the limit allows",
+        "test/run.test.ts > runProgram: the output limit (WEB-08) > stops a program writing for ever by default, after 10 MB, keeping the first 1 MiB",
+        "test/run.test.ts > runProgram: the output limit (WEB-08) > stops a single huge write in its middle"
+      ],
+      "seconds": 5.1
+    },
+    {
+      "id": "F10",
+      "fault": "The program's memory gets twice the limit as its maximum",
+      "file": "packages/browser-runtime/src/memory.ts",
+      "exit": 1,
+      "tests": "5 failed | 44 passed (49)",
+      "failing": [
+        "test/memory.test.ts > programMemory > keeps the program's own maximum when it is smaller than the limit",
+        "test/memory.test.ts > programMemory > starts a program that needs exactly the limit, with no room to grow",
+        "test/memory.test.ts > programMemory > starts the memory at the pages the program needs and lets it grow to the limit, no further",
+        "test/run.test.ts > runProgram: the memory limit (WEB-08) > allows 256 MiB by default",
+        "test/run.test.ts > runProgram: the memory limit (WEB-08) > makes malloc return NULL at the limit, and the program goes on"
+      ],
+      "seconds": 5.4
+    },
+    {
+      "id": "F11",
+      "fault": "No check that the program fits its memory limit to start",
+      "file": "packages/browser-runtime/src/memory.ts",
+      "exit": 1,
+      "tests": "2 failed | 47 passed (49)",
+      "failing": [
+        "test/memory.test.ts > programMemory > reports how much a program needs to start when that is more than the limit",
+        "test/run.test.ts > runProgram: the memory limit (WEB-08) > refuses to start a program whose stack and static data need more than the limit"
+      ],
+      "seconds": 5.4
+    },
+    {
+      "id": "F12",
+      "fault": "A module whose memory cannot be limited runs anyway (fails open)",
+      "file": "packages/browser-runtime/src/memory.ts",
+      "exit": 1,
+      "tests": "2 failed | 47 passed (49)",
+      "failing": [
+        "test/memory.test.ts > programMemory > refuses a program whose memory could not be limited",
+        "test/run.test.ts > runProgram: the memory limit (WEB-08) > refuses a program that defines its own memory, which could not be limited"
+      ],
+      "seconds": 5.4
+    },
+    {
+      "id": "F13",
+      "fault": "The build no longer imports its memory",
+      "file": "packages/browser-runtime/src/profile.ts",
+      "exit": 1,
+      "tests": "28 failed | 5 passed (33)",
+      "failing": [
+        "test/profile.test.ts > C17 build arguments > compile strict ISO C17 for the bundle's target and link with the stack first and an imported memory",
+        "test/run.test.ts > runProgram > gives the program its name, no environment and, by default, an empty standard input",
+        "test/run.test.ts > runProgram > keeps standard output and error apart, in the order the program wrote them",
+        "test/run.test.ts > runProgram > reports abort() as a runtime failure and keeps the output written before it",
+        "test/run.test.ts > runProgram > reports an integer division by zero as a runtime failure",
+        "test/run.test.ts > runProgram > reports the exit code from main's return value and from exit()",
+        "test/run.test.ts > runProgram > returns output bytes exactly as written, UTF-8 included",
+        "test/run.test.ts > runProgram > stops a stack overflow with a trap instead of overwriting the program's data",
+        "test/run.test.ts > runProgram: bounded output (WEB-07) > bounds standard error separately",
+        "test/run.test.ts > runProgram: bounded output (WEB-07) > keeps no more than the default 1 MiB of each stream",
+        "test/run.test.ts > runProgram: bounded output (WEB-07) > keeps the first bytes of a stream up to its limit and counts the rest",
+        "test/run.test.ts > runProgram: bounded output (WEB-07) > keeps the output written before a trap, within the limit",
+        "test/run.test.ts > runProgram: bounded output (WEB-07) > reports each write as it happens, in order, with the counts so far",
+        "test/run.test.ts > runProgram: standard input (WEB-07) > answers sequential scanf calls from the same input",
+        "test/run.test.ts > runProgram: standard input (WEB-07) > gives the program its input byte for byte, then end of file",
+        "test/run.test.ts > runProgram: standard input (WEB-07) > lets the program only read its input: writing fails with EBADF, seeking with ESPIPE",
+        "test/run.test.ts > runProgram: standard input (WEB-07) > reads input larger than libc's buffer whole",
+        "test/run.test.ts > runProgram: the memory limit (WEB-08) > allows 256 MiB by default",
+        "test/run.test.ts > runProgram: the memory limit (WEB-08) > gives the program a memory it imports, sized to what it needs to start",
+        "test/run.test.ts > runProgram: the memory limit (WEB-08) > makes malloc return NULL at the limit, and the program goes on",
+        "test/run.test.ts > runProgram: the memory limit (WEB-08) > refuses to start a program whose stack and static data need more than the limit",
+        "test/run.test.ts > runProgram: the output limit (WEB-08) > counts both streams together",
+        "test/run.test.ts > runProgram: the output limit (WEB-08) > lets a program that writes exactly the limit finish normally",
+        "test/run.test.ts > runProgram: the output limit (WEB-08) > stops a program that writes for ever once it has written as much as the limit allows",
+        "test/run.test.ts > runProgram: the output limit (WEB-08) > stops a program writing for ever by default, after 10 MB, keeping the first 1 MiB",
+        "test/run.test.ts > runProgram: the output limit (WEB-08) > stops a single huge write in its middle",
+        "test/run.test.ts > the hello-world fixture (WEB-05) > builds and runs as expected.json says",
+        "test/run.test.ts > the standard input sample (WEB-07) > reads its input and writes separated streams as expected.json says"
+      ],
+      "seconds": 4.3
+    },
+    {
+      "id": "F14",
+      "fault": "Limits above the maximum are accepted",
+      "file": "packages/browser-runtime/src/limits.ts",
+      "exit": 1,
+      "tests": "6 failed | 59 passed (65)",
+      "failing": [
+        "test/client.test.ts > BrowserRuntime: limits (WEB-08) > refuses the invalid limits { runTime: 600001 } before starting any worker",
+        "test/client.test.ts > BrowserRuntime: standard input and output (WEB-07) > refuses an invalid limit (67108865) before starting any worker",
+        "test/limits.test.ts > runLimits > refuses buildTime = 600001",
+        "test/limits.test.ts > runLimits > refuses memory = 4295032832",
+        "test/limits.test.ts > runLimits > refuses output = 1073741825",
+        "test/limits.test.ts > runLimits > refuses stdin = 67108865"
+      ],
+      "seconds": 0.9
+    },
+    {
+      "id": "F15",
+      "fault": "The IDE gives the run time limit in the wrong unit",
+      "file": "apps/ide/src/run-view.ts",
+      "exit": 1,
+      "tests": "1 failed | 28 passed (29)",
+      "failing": [
+        "src/run-view.test.ts > limits (WEB-08) > says which limit ended a run, with the limit, and that the source is still there"
+      ],
+      "seconds": 0.7
+    }
+  ],
+  "browser": [
+    {
+      "id": "E1",
+      "fault": "The run time clock never starts (F1)",
+      "file": "packages/browser-runtime/src/client.ts",
+      "exit": 1,
+      "result": [
+        "1 failed"
+      ],
+      "first_error": [
+        "Error: expect(locator).toHaveText(expected) failed"
+      ],
+      "seconds": 36.3,
+      "failing": [
+        "[chromium] › e2e/limits.e2e.ts:149:1 › an infinite loop is stopped by the run time limit, and the source, input and output stay"
+      ],
+      "expected_vs_received": [
+        "Expected: \"Stopped the program: it ran for more than 10 seconds, its time limit. Press Run to start again.\"",
+        "Received: \"Running\""
+      ]
+    },
+    {
+      "id": "E2",
+      "fault": "The build clock never starts",
+      "file": "packages/browser-runtime/src/client.ts",
+      "exit": 1,
+      "result": [
+        "1 failed"
+      ],
+      "first_error": [
+        "Error: expect(locator).toHaveText(expected) failed"
+      ],
+      "seconds": 12.7,
+      "failing": [
+        "[chromium] › e2e/limits.e2e.ts:274:1 › a build longer than its time limit ends with its compiler worker, and the next run starts a new one"
+      ],
+      "expected_vs_received": [
+        "Expected: \"Stopped compiling main.c: it took more than 60 seconds, the build time limit. Press Run to start again.\"",
+        "Received: \"Compiling main.c as C17\""
+      ]
+    },
+    {
+      "id": "E3",
+      "fault": "Reaching the output limit is reported as a normal exit (F9)",
+      "file": "packages/browser-runtime/src/run.ts",
+      "exit": 1,
+      "result": [
+        "1 failed"
+      ],
+      "first_error": [
+        "Error: expect(locator).toHaveText(expected) failed"
+      ],
+      "seconds": 66.4,
+      "failing": [
+        "[chromium] › e2e/limits.e2e.ts:204:1 › endless output is stopped by the output limit, the page says what was kept, and stays usable"
+      ],
+      "expected_vs_received": [
+        "Expected: \"Stopped the program: it wrote more than 10.0 MB of output, its output limit. Press Run to start again.\"",
+        "Received: \"Finished: exit code 0\""
+      ]
+    },
+    {
+      "id": "E4",
+      "fault": "The program's memory gets twice the limit as its maximum (F10)",
+      "file": "packages/browser-runtime/src/memory.ts",
+      "exit": 1,
+      "result": [
+        "1 failed"
+      ],
+      "first_error": [
+        "Error: expect(received).toBeLessThan(expected)"
+      ],
+      "seconds": 6.3,
+      "failing": [
+        "[chromium] › e2e/limits.e2e.ts:252:1 › a program's memory stops growing at its memory limit, and malloc says so"
+      ],
+      "expected_vs_received": [
+        "Expected: < 256",
+        "Received:   510"
+      ]
+    }
+  ]
+}

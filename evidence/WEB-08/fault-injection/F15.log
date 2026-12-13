@@ -1,0 +1,31 @@
+
+ RUN  v5.1.2 /home/user/website_ide
+
+ ❯ |@klisson/ide| src/run-view.test.ts (29 tests | 1 failed) 146ms
+   ❯ limits (WEB-08) (4)
+     × says which limit ended a run, with the limit, and that the source is still there 9ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 28 passed (29)
+   Start at  07:27:16
+   Duration  354ms (tests 58%, transform 25%, import 15%, worker 1%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |@klisson/ide| src/run-view.test.ts > limits (WEB-08) > says which limit ended a run, with the limit, and that the source is still there
+AssertionError: expected 'Stopped the program: it ran for more …' to be 'Stopped the program: it ran for more …' // Object.is equality
+
+Expected: "Stopped the program: it ran for more than 10 seconds, its time limit. Press Run to start again."
+Received: "Stopped the program: it ran for more than 10 milliseconds, its time limit. Press Run to start again."
+
+ ❯ src/run-view.test.ts:254:7
+    252|     expect(
+    253|       done({ kind: "limit-exceeded", limit: "run-time", ms: 10_000, di…
+    254|     ).toBe(
+       |       ^
+    255|       "Stopped the program: it ran for more than 10 seconds, its time …
+    256|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

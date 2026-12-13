@@ -1,0 +1,39 @@
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › e2e/limits.e2e.ts:149:1 › an infinite loop is stopped by the run time limit, and the source, input and output stay (34.6s)
+
+
+  1) [chromium] › e2e/limits.e2e.ts:149:1 › an infinite loop is stopped by the run time limit, and the source, input and output stay 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByRole('status')
+    Expected: "Stopped the program: it ran for more than 10 seconds, its time limit. Press Run to start again."
+    Received: "Running"
+    Timeout:  30000ms
+
+    Call log:
+      - Expect "toHaveText" getByRole('status') with timeout 30000ms
+      - waiting for getByRole('status')
+        64 × locator resolved to <p role="status" class="status">Running</p>
+           - unexpected value "Running"
+
+
+      166 |
+      167 |   // Nobody presses Stop: the limit ends the program.
+    > 168 |   await expect(status(page)).toHaveText(RUN_TIME_LIMIT, { timeout: 30_000 });
+          |                              ^
+      169 |   const ranMs = (await statusTime(page, RUN_TIME_LIMIT)) - (await statusTime(page, "Running"));
+      170 |   await testInfo.attach("run time limit", {
+      171 |     body: JSON.stringify({ limitMs: DEFAULT_RUN_LIMITS.runTime, ranMs: Math.round(ranMs) }),
+        at /home/user/website_ide/apps/ide/e2e/limits.e2e.ts:168:30
+
+    Error Context: test-results/limits.e2e.ts-an-infinite--473db-ource-input-and-output-stay-chromium/error-context.md
+
+  1 failed
+    [chromium] › e2e/limits.e2e.ts:149:1 › an infinite loop is stopped by the run time limit, and the source, input and output stay 
+Error: ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL
+
+  × "pnpm recursive exec" failed in /home/user/website_ide/apps/ide
+

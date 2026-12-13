@@ -1,0 +1,34 @@
+
+ RUN  v5.1.2 /home/user/website_ide
+
+ ❯ |@klisson/browser-runtime| test/client.test.ts (46 tests | 1 failed) 345ms
+   ❯ BrowserRuntime: limits (WEB-08) (15)
+     × stops clang when the build takes longer than its time limit; the next run starts a new compiler 7ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 45 passed (46)
+   Start at  07:26:38
+   Duration  528ms (tests 83%, transform 10%, import 5%, worker 1%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime: limits (WEB-08) > stops clang when the build takes longer than its time limit; the next run starts a new compiler
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/client.test.ts:672:38
+    670|
+    671|     expect(run.outcome).toEqual({ kind: "limit-exceeded", limit: "buil…
+    672|     expect(compilers[0]?.terminated).toBe(true);
+       |                                      ^
+    673|     expect(compilers[0]?.onmessage).toBeNull();
+    674|     expect(runners).toHaveLength(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

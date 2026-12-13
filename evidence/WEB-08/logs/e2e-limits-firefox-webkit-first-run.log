@@ -1,0 +1,19 @@
+
+Running 8 tests using 1 worker
+
+[firefox] run time limit: stopped after 10007 ms
+  ✓  1 [firefox] › e2e/limits.e2e.ts:148:1 › an infinite loop is stopped by the run time limit, and the source, input and output stay (17.0s)
+[firefox] output limit {"runMs":1402,"longestMainThreadPauseMs":11}
+  ✓  2 [firefox] › e2e/limits.e2e.ts:203:1 › endless output is stopped by the output limit, the page says what was kept, and stays usable (6.6s)
+[firefox] memory limit: malloc gave 254 MiB, then NULL
+  ✓  3 [firefox] › e2e/limits.e2e.ts:251:1 › a program's memory stops growing at its memory limit, and malloc says so (5.3s)
+  ✓  4 [firefox] › e2e/limits.e2e.ts:273:1 › a build longer than its time limit ends with its compiler worker, and the next run starts a new one (8.1s)
+[webkit] run time limit: stopped after 10313 ms
+  ✓  5 [webkit] › e2e/limits.e2e.ts:148:1 › an infinite loop is stopped by the run time limit, and the source, input and output stay (18.5s)
+[webkit] output limit {"runMs":864,"longestMainThreadPauseMs":30}
+  ✓  6 [webkit] › e2e/limits.e2e.ts:203:1 › endless output is stopped by the output limit, the page says what was kept, and stays usable (5.9s)
+[webkit] memory limit: malloc gave 254 MiB, then NULL
+  ✓  7 [webkit] › e2e/limits.e2e.ts:251:1 › a program's memory stops growing at its memory limit, and malloc says so (5.2s)
+  ✓  8 [webkit] › e2e/limits.e2e.ts:273:1 › a build longer than its time limit ends with its compiler worker, and the next run starts a new one (9.9s)
+
+  8 passed (1.5m)

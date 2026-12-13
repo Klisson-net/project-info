@@ -1,0 +1,36 @@
+
+Running 1 test using 1 worker
+
+[chromium] memory limit: malloc gave 510 MiB, then NULL
+  ✘  1 [chromium] › e2e/limits.e2e.ts:252:1 › a program's memory stops growing at its memory limit, and malloc says so (4.6s)
+
+
+  1) [chromium] › e2e/limits.e2e.ts:252:1 › a program's memory stops growing at its memory limit, and malloc says so 
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 256
+    Received:   510
+
+      267 |   // 256 MiB in all, less the program's stack, its data and malloc's own records.
+      268 |   expect(mebibytes).toBeGreaterThanOrEqual(250);
+    > 269 |   expect(mebibytes).toBeLessThan(256);
+          |                     ^
+      270 |   await expect(editor(page)).toHaveValue(GREEDY);
+      271 |   expect(errors).toEqual([]);
+      272 | });
+        at /home/user/website_ide/apps/ide/e2e/limits.e2e.ts:269:21
+
+    attachment #1: memory limit (text/plain) ───────────────────────────────────────────────────────
+    malloc gave 510 MiB, then NULL
+    
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/limits.e2e.ts-a-program-s--73b78-ry-limit-and-malloc-says-so-chromium/error-context.md
+
+  1 failed
+    [chromium] › e2e/limits.e2e.ts:252:1 › a program's memory stops growing at its memory limit, and malloc says so 
+Error: ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL
+
+  × "pnpm recursive exec" failed in /home/user/website_ide/apps/ide
+

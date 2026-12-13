@@ -1,0 +1,81 @@
+
+ RUN  v5.1.2 /home/user/website_ide
+
+ ❯ |@klisson/browser-runtime| test/memory.test.ts (18 tests | 3 failed) 13ms
+   ❯ programMemory (5)
+     × starts the memory at the pages the program needs and lets it grow to the limit, no further 3ms
+     × keeps the program's own maximum when it is smaller than the limit 1ms
+     × starts a program that needs exactly the limit, with no room to grow 0ms
+ ❯ |@klisson/browser-runtime| test/run.test.ts (31 tests | 2 failed) 4795ms
+   ❯ runProgram: the memory limit (WEB-08) (6)
+     × makes malloc return NULL at the limit, and the program goes on 171ms
+     × allows 256 MiB by default 84ms
+
+ Test Files  2 failed (2)
+      Tests  5 failed | 44 passed (49)
+   Start at  07:26:55
+   Duration  4.97s (tests 97%, transform 2%, import 1%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |@klisson/browser-runtime| test/memory.test.ts > programMemory > starts the memory at the pages the program needs and lets it grow to the limit, no further
+AssertionError: expected function to throw an error, but it didn't
+ ❯ test/memory.test.ts:144:34
+    142|     expect(memory.buffer.byteLength).toBe(32 * WASM_PAGE);
+    143|     // At the limit, growing fails: inside the program, memory.grow re…
+    144|     expect(() => memory.grow(1)).toThrow(RangeError);
+       |                                  ^
+    145|   });
+    146|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |@klisson/browser-runtime| test/memory.test.ts > programMemory > keeps the program's own maximum when it is smaller than the limit
+AssertionError: expected function to throw an error, but it didn't
+ ❯ test/memory.test.ts:152:41
+    150|
+    151|     expect(result.memory.grow(3)).toBe(1);
+    152|     expect(() => result.memory.grow(1)).toThrow(RangeError);
+       |                                         ^
+    153|   });
+    154|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |@klisson/browser-runtime| test/memory.test.ts > programMemory > starts a program that needs exactly the limit, with no room to grow
+AssertionError: expected function to throw an error, but it didn't
+ ❯ test/memory.test.ts:160:41
+    158|
+    159|     expect(result.memory.buffer.byteLength).toBe(8 * WASM_PAGE);
+    160|     expect(() => result.memory.grow(1)).toThrow(RangeError);
+       |                                         ^
+    161|   });
+    162|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |@klisson/browser-runtime| test/run.test.ts > runProgram: the memory limit (WEB-08) > makes malloc return NULL at the limit, and the program goes on
+AssertionError: expected 30 to be less than 16
+ ❯ test/run.test.ts:405:19
+    403|
+    404|     expect(small).toBeGreaterThanOrEqual(13);
+    405|     expect(small).toBeLessThan(16);
+       |                   ^
+    406|     expect(larger).toBeGreaterThanOrEqual(61);
+    407|     expect(larger).toBeLessThan(64);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |@klisson/browser-runtime| test/run.test.ts > runProgram: the memory limit (WEB-08) > allows 256 MiB by default
+AssertionError: expected 510 to be less than 256
+ ❯ test/run.test.ts:414:20
+    412|
+    413|     expect(blocks).toBeGreaterThanOrEqual(250);
+    414|     expect(blocks).toBeLessThan(256);
+       |                    ^
+    415|   });
+    416|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+

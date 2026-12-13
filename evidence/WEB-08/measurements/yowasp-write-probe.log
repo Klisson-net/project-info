@@ -1,0 +1,4 @@
+# node probe.mjs (bundle.js WriteStream.write instrumented to count calls; see README)
+# 2026-12-13T0720Z node v26.14.0
+1 MiB array: 385 ms, 461 file writes, 1049290 bytes written, 0.23 GiB copied; most common write sizes [[4096,256],[1,168],[5,16],[3,4]]
+4 MiB array: 776 ms, 1231 file writes, 4195020 bytes written, 2.42 GiB copied; most common write sizes [[4096,1024],[1,170],[5,16],[3,4]]

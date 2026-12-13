@@ -1,0 +1,84 @@
+
+ RUN  v5.1.2 /home/user/website_ide
+
+ ❯ |@klisson/browser-runtime| test/client.test.ts (46 tests | 2 failed) 343ms
+   ❯ BrowserRuntime: limits (WEB-08) (15)
+     × stops a program that runs longer than its time limit, keeping its output and the compiler 9ms
+     × gives a program 10 seconds by default 4ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 44 passed (46)
+   Start at  07:26:34
+   Duration  519ms (tests 84%, transform 10%, import 5%, worker 1%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime: limits (WEB-08) > stops a program that runs longer than its time limit, keeping its output and the compiler
+AssertionError: expected undefined to deeply equal { kind: 'limit-exceeded', …(5) }
+
+- Expected:
+{
+  "counts": {
+    "stderr": {
+      "kept": 0,
+      "written": 0,
+    },
+    "stdout": {
+      "kept": 3,
+      "written": 3,
+    },
+  },
+  "diagnostics": "a warning
+",
+  "kind": "limit-exceeded",
+  "limit": "run-time",
+  "ms": 2000,
+  "output": [
+    {
+      "bytes": Uint8Array [
+        104,
+        105,
+        10,
+      ],
+      "stream": "stdout",
+    },
+  ],
+}
+
++ Received:
+undefined
+
+ ❯ test/client.test.ts:632:25
+    630|     await vi.advanceTimersByTimeAsync(1);
+    631|
+    632|     expect(run.outcome).toEqual({
+       |                         ^
+    633|       kind: "limit-exceeded",
+    634|       limit: "run-time",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime: limits (WEB-08) > gives a program 10 seconds by default
+AssertionError: expected undefined to match object { kind: 'limit-exceeded', …(2) }
+
+- Expected:
+{
+  "kind": "limit-exceeded",
+  "limit": "run-time",
+  "ms": 10000,
+}
+
++ Received:
+undefined
+
+ ❯ test/client.test.ts:655:25
+    653|     await vi.advanceTimersByTimeAsync(1);
+    654|
+    655|     expect(run.outcome).toMatchObject({ kind: "limit-exceeded", limit:…
+       |                         ^
+    656|   });
+    657|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

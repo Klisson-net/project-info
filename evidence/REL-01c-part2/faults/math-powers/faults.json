@@ -1,0 +1,135 @@
+[
+ {
+  "name": "the long double result's last addition rounds its low part to nearest, not to odd (P(add) for P(add_odd))",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "  PAIR v = P(add_odd)(u, P(mul)(u, P(expm1)(P(mul)(r, P(ln2)))));",
+  "new": "  PAIR v = P(add)(u, P(mul)(u, P(expm1)(P(mul)(r, P(ln2)))));",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "name": "no fallback: double and float results rounded from the double computation even when its error bounds round differently",
+  "file": "units/math-exp-log-pow/src/power.c",
+  "old": "    return ROUNDS(to_double, r, &out) ? out : (double)__klisson_c23_##name##_odd(x, n);",
+  "new": "    return ROUNDS(to_double, r, &out) ? out : out;",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "name": "the error bound of the double computation is 0, so its results are always taken",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "#define POWER_ERROR(t) (KERNEL_FABS(t) * 0x1p-76 + 0x1p-89)",
+  "new": "#define POWER_ERROR(t) ((void)(t), 0x1p-1000)",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "name": "no exact path: representable and halfway results computed like the others",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "  if (M == 1 || c < 1 || c > 120) return false; /* see the top of this file */",
+  "new": "  if (M == 1 || c < 1 || c > 0) return false; /* see the top of this file */",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "name": "the long double logarithm's x^3/3 with 1/3 rounded to long double (LOG_THIRD without its low part)",
+  "file": "units/math-exp-log-pow/src/powerl.c",
+  "old": "  ((pair){0x1.5555555555555555555555555555p-2L, 0x1.5555555555555555555555555555p-116L})",
+  "new": "  ((pair){0x1.5555555555555555555555555555p-2L, 0})",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "name": "pown gives a negative result for a negative x whatever the parity of n",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "  T sign = (n & 1) != 0 && signbit(x) ? -1 : 1;",
+  "new": "  T sign = signbit(x) ? -1 : 1;",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "name": "rootn of a negative x and an even n is not a NaN",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "  if (x < 0 && (n & 1) == 0) return P(exact)((T)NAN);\n  if (x == 0 || isinf(x)) return P(zero_or_infinity)(x, n);\n  if (n == 1) return P(exact)(x);\n  if (n == -1) return P(exact)(1 / x);\n  if (n == 2)",
+  "new": "  if (x == 0 || isinf(x)) return P(zero_or_infinity)(x, n);\n  if (n == 1) return P(exact)(x);\n  if (n == -1) return P(exact)(1 / x);\n  if (n == 2)",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "name": "powr of a negative x computed from |x| instead of a NaN",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "  if (x < 0) return P(exact)((T)NAN);\n  if (x == 0 || isinf(x)) {",
+  "new": "  if (x < 0) x = -x;\n  if (x == 0 || isinf(x)) {",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "name": "compoundn's domain ends at -2 instead of -1",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "  if (x < -1) return P(exact)((T)NAN);\n  if (n == 0) return P(exact)(1);",
+  "new": "  if (x < -2) return P(exact)((T)NAN);\n  if (n == 0) return P(exact)(1);",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "name": "no guard for the largest y in powr (t is computed and overflows in the pair product)",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "  if (KERNEL_FABS(y) > POWER_HUGE) return P(exact)((x < 1) == (y > 0) ? 0 : (T)INFINITY);",
+  "new": "  if (0 && KERNEL_FABS(y) > POWER_HUGE) return P(exact)((x < 1) == (y > 0) ? 0 : (T)INFINITY);",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "name": "an integer exponent converted to T in one piece (rounded beyond 2^53 for double)",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "  long long low = n % 0x100000000;",
+  "new": "  long long low = 0;",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "name": "rsqrt without its Newton step: 1/sqrt(m) rounded twice",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "  return (P(result)){P(fast_sum)(y0, y0 * (d / 2 + d * d * (T)0.375)), -e / 2, 0};",
+  "new": "  (void)d;\n  return (P(result)){{y0, 0}, -e / 2, 0};",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "name": "the low parts of t dropped from the reduced argument r",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "  PAIR r = P(sum)(d.hi, d.lo + (A.lo + B.lo));",
+  "new": "  PAIR r = P(sum)(d.hi, d.lo);",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "name": "powr's exact path without square roots (POWER_ROOTS 0 for double and float)",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "#define POWER_ROOTS 5",
+  "new": "#define POWER_ROOTS 0",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "name": "rootn's y0/n through 1/n, which is not exact when y0/n is an integer",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "  return P(general)(P(div)((PAIR){y0, 0}, N), P(div)(s, N), x < 0 ? -1 : 1);",
+  "new": "  return P(general)(P(mul)((PAIR){y0, 0}, P(div)((PAIR){1, 0}, N)), P(div)(s, N), x < 0 ? -1 : 1);",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "name": "overflow from 2^(MAX_EXP - 1) instead of 2^(MAX_EXP + 1)",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "  if (t > POWER_MAX_EXP + 1) return P(exact)(sign * (T)INFINITY);",
+  "new": "  if (t > POWER_MAX_EXP - 1) return P(exact)(sign * (T)INFINITY);",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "name": "underflow to 0 from 2^(MIN_EXP - MANT_DIG + 1) instead of 2^(MIN_EXP - MANT_DIG - 3)",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "  if (t < POWER_MIN_EXP - POWER_MANT_DIG - 3) return P(exact)(sign * 0);",
+  "new": "  if (t < POWER_MIN_EXP - POWER_MANT_DIG + 1) return P(exact)(sign * 0);",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "name": "compoundn's 1 + x rounded instead of an exact pair",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "  PAIR a = P(sum)(1, x);",
+  "new": "  PAIR a = {1 + x, 0};",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "name": "the integer part of t not kept apart: A = y y0 added to B before the reduction (the method before the split)",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "  PAIR d = P(sum)(A.hi - n / 4096, B.hi);\n  PAIR r = P(sum)(d.hi, d.lo + (A.lo + B.lo));",
+  "new": "  PAIR whole = P(add)(A, B);\n  PAIR r = P(sum)(whole.hi - n / 4096, whole.lo);",
+  "unit": "math-exp-log-pow"
+ }
+]

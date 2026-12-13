@@ -1,0 +1,25 @@
+Reference: MPFR 4.2.1, built with Ubuntu clang version 18.1.3 (1ubuntu1)
+ok exp10: 2762 cases, max error 0.5 ulp (bound 0.501), 2762 correctly rounded
+ok exp10f: 2762 cases, max error 0.5 ulp (bound 0.501), 2762 correctly rounded
+ok exp10l: 2762 cases, max error 0.5 ulp (bound 0.501), 2762 correctly rounded
+ok exp10m1: 2762 cases, max error 0.5 ulp (bound 0.501), 2762 correctly rounded
+ok exp10m1f: 2762 cases, max error 0.5 ulp (bound 0.501), 2762 correctly rounded
+ok exp10m1l: 2762 cases, max error 0.5 ulp (bound 0.501), 2762 correctly rounded
+ok exp2m1: 3274 cases, max error 0.5 ulp (bound 0.501), 3274 correctly rounded
+ok exp2m1f: 3274 cases, max error 0.5 ulp (bound 0.501), 3274 correctly rounded
+ok exp2m1l: 3274 cases, max error 0.5 ulp (bound 0.501), 3274 correctly rounded
+ok log10p1: 2762 cases, max error 0.4998 ulp (bound 0.501), 2762 correctly rounded
+ok log10p1f: 2762 cases, max error 0.4999 ulp (bound 0.501), 2762 correctly rounded
+ok log10p1l: 2762 cases, max error 0.4999 ulp (bound 0.501), 2762 correctly rounded
+ok log2p1: 2762 cases, max error 0.5 ulp (bound 0.501), 2762 correctly rounded
+ok log2p1f: 2762 cases, max error 0.4997 ulp (bound 0.501), 2762 correctly rounded
+ok log2p1l: 2762 cases, max error 0.4999 ulp (bound 0.501), 2762 correctly rounded
+ok logp1: 2762 cases, max error 0.6268 ulp (bound 1), 2744 correctly rounded
+ok logp1f: 2762 cases, max error 0.5971 ulp (bound 1), 2751 correctly rounded
+ok logp1l: 2762 cases, max error 0.5 ulp (bound 0.501), 2762 correctly rounded
+51252 cases in 1 units, 10.4 s.
+All accuracy checks passed.
+
+real	0m10.631s
+user	0m16.339s
+sys	0m1.423s

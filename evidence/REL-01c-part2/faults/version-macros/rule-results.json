@@ -1,0 +1,44 @@
+[
+ {
+  "fault": "requiredGaps counts optional items",
+  "exit": 1,
+  "tests": "2 failed | 15 passed (17)",
+  "failed": [
+   "inventory > finds what a header still lacks, leaving out its version macro and optional items",
+   "units > define a header's version macro only when the header has everything C23 requires"
+  ]
+ },
+ {
+  "fault": "requiredGaps ignores the header",
+  "exit": 1,
+  "tests": "2 failed | 15 passed (17)",
+  "failed": [
+   "inventory > finds what a header still lacks, leaving out its version macro and optional items",
+   "units > define a header's version macro only when the header has everything C23 requires"
+  ]
+ },
+ {
+  "fault": "requiredGaps counts the version macro itself",
+  "exit": 1,
+  "tests": "1 failed | 16 passed (17)",
+  "failed": [
+   "inventory > finds what a header still lacks, leaving out its version macro and optional items"
+  ]
+ },
+ {
+  "fault": "isVersionMacro misses the trailing underscores",
+  "exit": 1,
+  "tests": "1 failed | 16 passed (17)",
+  "failed": [
+   "inventory > finds what a header still lacks, leaving out its version macro and optional items"
+  ]
+ },
+ {
+  "fault": "the five Annex F functions no longer marked optional",
+  "exit": 1,
+  "tests": "1 failed | 16 passed (17)",
+  "failed": [
+   "units > define a header's version macro only when the header has everything C23 requires"
+  ]
+ }
+]

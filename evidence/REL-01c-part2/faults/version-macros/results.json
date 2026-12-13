@@ -1,0 +1,54 @@
+[
+ {
+  "fault": "math-version: no macro",
+  "B": "build error: main.c:23:2: error: \"__STDC_VERSION_MATH_H__ must be 202311L\" 23 | #error \"__STDC_VERSION_MATH_H__ must be 202311L\" | ^ 1 error generated.",
+  "C": "no crosscheck"
+ },
+ {
+  "fault": "math-version: 202311, without the L",
+  "B": "5 lines differ, 1 FAIL lines",
+  "B_first": "FAIL __STDC_VERSION_MATH_H__ expands to 202311",
+  "C": "no crosscheck"
+ },
+ {
+  "fault": "math-version: (202311L), in parentheses",
+  "B": "5 lines differ, 1 FAIL lines",
+  "B_first": "FAIL __STDC_VERSION_MATH_H__ expands to (202311L)",
+  "C": "no crosscheck"
+ },
+ {
+  "fault": "math-version: 202312L",
+  "B": "build error: main.c:23:2: error: \"__STDC_VERSION_MATH_H__ must be 202311L\" 23 | #error \"__STDC_VERSION_MATH_H__ must be 202311L\" | ^ 1 error generated.",
+  "C": "no crosscheck"
+ },
+ {
+  "fault": "math-iseqsig loses its iseqsig macro",
+  "B": "build error: main.c:34:2: error: \"a comparison macro (7.12.17) is missing\" 34 | #error \"a comparison macro (7.12.17) is missing\" | ^ 1 error generated.",
+  "C": "no crosscheck"
+ },
+ {
+  "fault": "math-exp-log-pow loses its rsqrtl declaration",
+  "B": "build error: main.c:74:5: error: use of undeclared identifier 'rsqrtl' 74 | FDL(rsqrt) FDL(sqrt) | ^~~~~~~~~~ main.c:61:40: note: expanded from macro 'FDL' 61 | #define FDL(name) F(name) F(name##f) F(name##l) | ^~~~~~~ <scratch space>:138:1: note: expan",
+  "C": "no crosscheck"
+ },
+ {
+  "fault": "math-rounding loses FP_INT_UPWARD",
+  "overlay": "does not build: file:///home/user/website_ide/packages/c23-compat/scripts/overlay.ts:153 throw new Error(`units/${unit.id}/src/${name} does not compile:\\n${result.output}`); ^ Error: units/math-rounding/src/rounding.c does not compile: In file included fro"
+ },
+ {
+  "fault": "tgmath-version: no macro",
+  "B": "build error: main.c:17:2: error: \"__STDC_VERSION_TGMATH_H__ must be 202311L\" 17 | #error \"__STDC_VERSION_TGMATH_H__ must be 202311L\" | ^ 1 error generated.",
+  "C": "no crosscheck"
+ },
+ {
+  "fault": "tgmath-version: 202311, without the L",
+  "B": "4 lines differ, 1 FAIL lines",
+  "B_first": "FAIL __STDC_VERSION_TGMATH_H__ expands to 202311",
+  "C": "no crosscheck"
+ },
+ {
+  "fault": "tgmath-c23 loses its rsqrt macro",
+  "B": "build error: main.c:56:2: error: \"a type-generic macro of 7.27 paragraph 9 (rootn to ufromfp) is missing\" 56 | #error \"a type-generic macro of 7.27 paragraph 9 (rootn to ufromfp) is missing\" | ^ 1 error generated.",
+  "C": "no crosscheck"
+ }
+]

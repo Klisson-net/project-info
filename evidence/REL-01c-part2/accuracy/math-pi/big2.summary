@@ -1,0 +1,21 @@
+acospi    n=45036 max=0.5 notCR=0 | acospi -0x1.48bcb7ac74ff5p-25 = 0x1.00000068a3ea5p-1 0.5 1
+acospif   n=45036 max=0.5 notCR=0 | acospif 0x1.5fdb86p-22 = 0x1.fffffap-2 0.5 1
+acospil   n=45036 max=1.309 notCR=10839 | acospil -0x1.82f2a61c067616a45ea386c8c63bp-1 = 0x1.8ba36a38c1ef15ffa3ade074e7d6p-1 1.309 0
+asinpi    n=45036 max=0.5 notCR=0 | asinpi 0x1.7e2df384fd389p-14 = 0x1.e69b260fb59b9p-16 0.5 1
+asinpif   n=45036 max=0.5 notCR=0 | asinpif -0x1.4e5652p-44 = -0x1.a9b0fap-46 0.5 1
+asinpil   n=45036 max=1.648 notCR=10920 | asinpil 0x1.01155e06e87fc651f99e2d26592cp-1 = 0x1.56ed68fa402b66deca4aafb91ad4p-3 1.648 0
+atan2pi   n=42216 max=0.5 notCR=0 | atan2pi 0x1.5fdc8a4053559p-28 -0x1.bee8f63c6d375p-3 = 0x1.ffffffbfd7e53p-1 0.5 1
+atan2pif  n=42216 max=0.5 notCR=0 | atan2pif 0x1.ebb32ap+13 0x1.ea10d2p+23 = 0x1.47094p-12 0.5 1
+atan2pil  n=42216 max=1.743 notCR=10542 | atan2pil 0x1.1388fd1dde5de0742c848d7443ffp+47 -0x1.f9ba1e813392ca99621bf4aa1e0cp+45 = 0x1.461c73c3437a37d46a383e5c2714p-1 1.743 0
+atanpi    n=45036 max=0.5 notCR=0 | atanpi 0x1.3ffb1e141c269p-37 = 0x1.97699120b6fd4p-39 0.5 1
+atanpif   n=45036 max=0.5 notCR=0 | atanpif -0x1.d07598p+11 = -0x1.ffe98cp-2 0.5 1
+atanpil   n=45036 max=1.247 notCR=9950 | atanpil 0x1.63fbe9120dd00ded2b16a313f199p-1 = 0x1.8c0ff5bc316b026055b6b96bbf65p-3 1.247 0
+cospi     n=45036 max=0.5 notCR=1 | cospi -0x1.99eda23e3611ep-3 = 0x1.9e10ab11d2111p-1 0.5 0
+cospif    n=45036 max=0.5 notCR=0 | cospif -0x1.11512ap-11 = 0x1.ffffd2p-1 0.5 1
+cospil    n=45036 max=0.5 notCR=0 | cospil 0x1.4e721e616d93e20e92cc2057bb65p+60 = -0x1.ec0b95cb8cbe0e0f1079b1630218p-1 0.5 1
+sinpi     n=45036 max=0.5 notCR=0 | sinpi -0x1.f34791cd40beap-20 = -0x1.88221d12cfe29p-18 0.5 1
+sinpif    n=45036 max=0.5 notCR=0 | sinpif -0x1.9877e6p-3 = -0x1.2c39fep-1 0.5 1
+sinpil    n=45036 max=0.5 notCR=0 | sinpil -0x1.f94bb2b7ec64cd60654973e3bad7p-11 = -0x1.8cdb928f377fbe2b03b8a14e7668p-9 0.5 1
+tanpi     n=45036 max=0.5 notCR=0 | tanpi 0x1.be6a70748889dp-1 = -0x1.b3dd2e762c916p-2 0.5 1
+tanpif    n=45036 max=0.5 notCR=0 | tanpif 0x1.0d4986p-49 = 0x1.a6fedp-48 0.5 1
+tanpil    n=45036 max=0.5 notCR=0 | tanpil -0x1.dc7350b0f0e2516abd6a4344fd2ap-43 = -0x1.76340c04995d61f9ec413ad05a6cp-41 0.5 1

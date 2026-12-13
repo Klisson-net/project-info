@@ -1,0 +1,44 @@
+[
+ {
+  "name": "the error bound of the double computation is 0, so its results are always taken",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "#define POWER_ERROR(t) (KERNEL_FABS(t) * 0x1p-76 + 0x1p-89)",
+  "new": "#define POWER_ERROR(t) ((void)(t), 0x1p-1000)",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "name": "the long double logarithm's x^3/3 with 1/3 rounded to long double (LOG_THIRD without its low part)",
+  "file": "units/math-exp-log-pow/src/powerl.c",
+  "old": "  ((pair){0x1.5555555555555555555555555555p-2L, 0x1.5555555555555555555555555555p-116L})",
+  "new": "  ((pair){0x1.5555555555555555555555555555p-2L, 0})",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "name": "rsqrt without its Newton step: 1/sqrt(m) rounded twice",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "  return (P(result)){P(fast_sum)(y0, y0 * (d / 2 + d * d * (T)0.375)), -e / 2, 0};",
+  "new": "  (void)d;\n  return (P(result)){{y0, 0}, -e / 2, 0};",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "name": "rootn's y0/n through 1/n, which is not exact when y0/n is an integer",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "  return P(general)(P(div)((PAIR){y0, 0}, N), P(div)(s, N), x < 0 ? -1 : 1);",
+  "new": "  return P(general)(P(mul)((PAIR){y0, 0}, P(div)((PAIR){1, 0}, N)), P(div)(s, N), x < 0 ? -1 : 1);",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "name": "the integer part of t not kept apart: A = y y0 added to B before the reduction (the method before the split)",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "  PAIR d = P(sum)(A.hi - n / 4096, B.hi);\n  PAIR r = P(sum)(d.hi, d.lo + (A.lo + B.lo));",
+  "new": "  PAIR whole = P(add)(A, B);\n  PAIR r = P(sum)(whole.hi - n / 4096, whole.lo);",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "name": "powr's exact path without square roots, for every type (k stays 0)",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "  for (int k = 0; k <= POWER_ROOTS; k++) {",
+  "new": "  for (int k = 0; k <= 0; k++) {",
+  "unit": "math-exp-log-pow"
+ }
+]

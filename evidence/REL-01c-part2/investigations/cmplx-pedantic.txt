@@ -1,0 +1,37 @@
+# cmplx.c built for wasm32-wasip1 with the pinned @yowasp/clang 21.1.4-3 (scratch runner, which always passes -pedantic-errors, as check step 5 does), no overlay.
+# Source:
+#include <complex.h>
+#include <stdio.h>
+int main(void) {
+  double complex z = CMPLX(1.0, 2.0);
+  float complex f = CMPLXF(0.5f, 1.0f);
+  printf("%g %g\n", creal(z) + crealf(f), cimag(z));
+  return 0;
+}
+== -std=c11 -pedantic-errors
+main.c:4:22: error: complex initialization specifying real and imaginary components is an extension [-Werror,-Wcomplex-component-init]
+    4 |   double complex z = CMPLX(1.0, 2.0);
+      |                      ^~~~~~~~~~~~~~~
+/usr/include/wasm32-wasip1/complex.h:135:21: note: expanded from macro 'CMPLX'
+  135 | #define CMPLX(x, y) __CMPLX(x, y, double)
+      |                     ^~~~~~~~~~~~~~~~~~~~~
+/usr/include/wasm32-wasip1/complex.h:131:40: note: expanded from macro '__CMPLX'
+  131 | #define __CMPLX(x, y, t) (+(_Complex t){ (t)(x), (t)(y) })
+== -std=c17 -pedantic-errors
+main.c:4:22: error: complex initialization specifying real and imaginary components is an extension [-Werror,-Wcomplex-component-init]
+    4 |   double complex z = CMPLX(1.0, 2.0);
+      |                      ^~~~~~~~~~~~~~~
+/usr/include/wasm32-wasip1/complex.h:135:21: note: expanded from macro 'CMPLX'
+  135 | #define CMPLX(x, y) __CMPLX(x, y, double)
+      |                     ^~~~~~~~~~~~~~~~~~~~~
+/usr/include/wasm32-wasip1/complex.h:131:40: note: expanded from macro '__CMPLX'
+  131 | #define __CMPLX(x, y, t) (+(_Complex t){ (t)(x), (t)(y) })
+== -std=c23 -pedantic-errors
+main.c:4:22: error: complex initialization specifying real and imaginary components is an extension [-Werror,-Wcomplex-component-init]
+    4 |   double complex z = CMPLX(1.0, 2.0);
+      |                      ^~~~~~~~~~~~~~~
+/usr/include/wasm32-wasip1/complex.h:135:21: note: expanded from macro 'CMPLX'
+  135 | #define CMPLX(x, y) __CMPLX(x, y, double)
+      |                     ^~~~~~~~~~~~~~~~~~~~~
+/usr/include/wasm32-wasip1/complex.h:131:40: note: expanded from macro '__CMPLX'
+  131 | #define __CMPLX(x, y, t) (+(_Complex t){ (t)(x), (t)(y) })

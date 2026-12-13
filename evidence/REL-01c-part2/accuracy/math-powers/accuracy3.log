@@ -1,0 +1,40 @@
+Reference: MPFR 4.2.1, built with Ubuntu clang version 18.1.3 (1ubuntu1)
+ok exp10: 2762 cases, max error 0.5 ulp (bound 0.501), 2762 correctly rounded
+ok exp10f: 2762 cases, max error 0.5 ulp (bound 0.501), 2762 correctly rounded
+ok exp10l: 2762 cases, max error 0.5 ulp (bound 0.501), 2762 correctly rounded
+ok exp10m1: 2762 cases, max error 0.5 ulp (bound 0.501), 2762 correctly rounded
+ok exp10m1f: 2762 cases, max error 0.5 ulp (bound 0.501), 2762 correctly rounded
+ok exp10m1l: 2762 cases, max error 0.5 ulp (bound 0.501), 2762 correctly rounded
+ok exp2m1: 3274 cases, max error 0.5 ulp (bound 0.501), 3274 correctly rounded
+ok exp2m1f: 3274 cases, max error 0.5 ulp (bound 0.501), 3274 correctly rounded
+ok exp2m1l: 3274 cases, max error 0.5 ulp (bound 0.501), 3274 correctly rounded
+ok log10p1: 2762 cases, max error 0.4998 ulp (bound 0.501), 2762 correctly rounded
+ok log10p1f: 2762 cases, max error 0.4999 ulp (bound 0.501), 2762 correctly rounded
+ok log10p1l: 2762 cases, max error 0.4999 ulp (bound 0.501), 2762 correctly rounded
+ok log2p1: 2762 cases, max error 0.5 ulp (bound 0.501), 2762 correctly rounded
+ok log2p1f: 2762 cases, max error 0.4997 ulp (bound 0.501), 2762 correctly rounded
+ok log2p1l: 2762 cases, max error 0.4999 ulp (bound 0.501), 2762 correctly rounded
+ok logp1: 2762 cases, max error 0.6268 ulp (bound 1), 2744 correctly rounded
+ok logp1f: 2762 cases, max error 0.5971 ulp (bound 1), 2751 correctly rounded
+ok logp1l: 2762 cases, max error 0.5 ulp (bound 0.501), 2762 correctly rounded
+ok compoundn: 2240 cases, max error 0.5 ulp (bound 0.501), 2240 correctly rounded
+ok compoundnf: 2240 cases, max error 0.5 ulp (bound 0.501), 2240 correctly rounded
+ok compoundnl: 2240 cases, max error 0.5 ulp (bound 0.501), 2240 correctly rounded
+ok pown: 2240 cases, max error 0.5 ulp (bound 0.501), 2240 correctly rounded
+ok pownf: 2240 cases, max error 0.5 ulp (bound 0.501), 2240 correctly rounded
+ok pownl: 2240 cases, max error 0.5 ulp (bound 0.501), 2240 correctly rounded
+ok powr: 2200 cases, max error 0.5 ulp (bound 0.501), 2200 correctly rounded
+ok powrf: 2200 cases, max error 0.5 ulp (bound 0.501), 2200 correctly rounded
+ok powrl: 2200 cases, max error 0.5 ulp (bound 0.501), 2200 correctly rounded
+ok rootn: 2240 cases, max error 0.5 ulp (bound 0.501), 2240 correctly rounded
+ok rootnf: 2240 cases, max error 0.5 ulp (bound 0.501), 2240 correctly rounded
+ok rootnl: 2240 cases, max error 0.5 ulp (bound 0.501), 2240 correctly rounded
+ok rsqrt: 620 cases, max error 0.4974 ulp (bound 0.501), 620 correctly rounded
+ok rsqrtf: 620 cases, max error 0.4985 ulp (bound 0.501), 620 correctly rounded
+ok rsqrtl: 620 cases, max error 0.4997 ulp (bound 0.501), 620 correctly rounded
+79872 cases in 1 units, 15.8 s.
+All accuracy checks passed.
+
+real	0m20.606s
+user	0m17.627s
+sys	0m1.589s

@@ -1,0 +1,53 @@
+roundeven(f)                                     float        0x1p+1
+roundeven(d)                                     double       -0x1.8p+1
+roundeven(l)                                     long double  0x0p+0
+roundeven(i)                                     double       0x1.cp+2
+nextup(f)                                        float        0x1.400002p+1
+nextup(d)                                        double       -0x1.9ffffffffffffp+1
+nextup(i)                                        double       0x1.c000000000001p+2
+nextdown(f)                                      float        0x1.3ffffep+1
+nextdown(d)                                      double       -0x1.a000000000001p+1
+nextdown(i)                                      double       0x1.bffffffffffffp+2
+exp10(f)                                         float        0x1.3c3a4ep+8
+exp10(d)                                         double       0x1.26d42cce9b24cp-11
+exp10(i)                                         double       0x1.312dp+23
+llogb(0x1p16000L)                                16000
+llogb(f), llogb(d), llogb(i)                     1 1 2
+fromfp(f, FP_INT_UPWARD, 8)                      0x1.8p+1
+fromfp(d, FP_INT_DOWNWARD, 8)                    -0x1p+2
+ufromfp(f, FP_INT_TONEAREST, 8)                  0x1p+1
+fromfpx(d, FP_INT_TOWARDZERO, 8)                 -0x1.8p+1
+ufromfpx(l, FP_INT_TONEARESTFROMZERO, 8)         0x0p+0
+fromfp(i, FP_INT_UPWARD, 8)                      0x1.cp+2
+fmaximum(f, f)                                   float        0x1.4p+1
+fmaximum(f, d)                                   double       0x1.4p+1
+fmaximum(f, l)                                   long double  0x1.4p+1
+fmaximum(f, i)                                   double       0x1.cp+2
+fmaximum(i, i)                                   double       0x1.cp+2
+fmaximum(l, i)                                   long double  0x1.cp+2
+fminimum(d, i)                                   double       -0x1.ap+1
+fminimum(f, 1)                                   double       0x1p+0
+fmaximum_mag(f, d)                               double       -0x1.ap+1
+fminimum_mag(f, d)                               double       0x1.4p+1
+fmaximum_num(f, i)                               double       0x1.cp+2
+fminimum_num(i, f)                               double       0x1.4p+1
+fmaximum_mag_num(d, l)                           long double  -0x1.ap+1
+fminimum_mag_num(f, f)                           float        0x1.4p+1
+fadd(1.0L, 0x1p-24L + 0x1p-60L)                  float        0x1.000002p+0
+fadd(1.0, 0x1p-24)                               float        0x1p+0
+fadd(f, i)                                       float        0x1.3p+3
+fsub(1.0L, -0x1p-24L - 0x1p-60L)                 float        0x1.000002p+0
+fmul(1.0L + 0x1p-24L + 0x1p-60L, 1)              float        0x1.000002p+0
+fdiv(1.0L + 0x1p-24L + 0x1p-60L, 1)              float        0x1.000002p+0
+ffma(1.0L, 0x1p-24L + 0x1p-60L, 1.0f)            float        0x1.000002p+0
+fsqrt(0x1.000002000001p0L + 0x1p-60L)            float        0x1.000002p+0
+fsqrt(f)                                         float        0x1.94c584p+0
+dadd(1.0L, 0x1p-53L + 0x1p-63L)                  double       0x1.0000000000001p+0
+dadd(1.0, 0x1p-53)                               double       0x1p+0
+dadd(f, i)                                       double       0x1.3p+3
+dsub(1.0L, -0x1p-53L - 0x1p-63L)                 double       0x1.0000000000001p+0
+dmul(1.0L + 0x1p-53L + 0x1p-63L, 1)              double       0x1.0000000000001p+0
+ddiv(1.0L + 0x1p-53L + 0x1p-63L, 1)              double       0x1.0000000000001p+0
+dfma(1.0L, 0x1p-53L + 0x1p-63L, 1.0f)            double       0x1.0000000000001p+0
+dsqrt(d * d)                                     double       0x1.ap+1
+dsqrt(i)                                         double       0x1.52a7fa9d2f8eap+1

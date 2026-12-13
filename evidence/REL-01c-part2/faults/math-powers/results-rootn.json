@@ -1,0 +1,16 @@
+[
+ {
+  "fault": "rootn's y0/n through 1/n, which is not exact when y0/n is an integer",
+  "B": "0 lines differ, 0 FAIL lines",
+  "B_first": "",
+  "C": "no crosscheck",
+  "K": "passes"
+ },
+ {
+  "fault": "rootn's t computed as before the split: (1/n) log2(|x|), one pair",
+  "B": "10 lines differ, 2 FAIL lines",
+  "B_first": "FAIL line 503: rootnl(0x1.0000000000000000000000000009p+16374, 6) = 0x1.0000000000000000000000000002p+2729, expected 0x1.0000000000000000000000000001p+2729",
+  "C": "no crosscheck",
+  "K": "passes"
+ }
+]

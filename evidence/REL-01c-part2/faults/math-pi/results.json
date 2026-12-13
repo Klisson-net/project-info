@@ -1,0 +1,155 @@
+[
+ {
+  "fault": "quadrant taken modulo 2 instead of 4",
+  "B": "471 lines differ, 465 FAIL lines",
+  "B_first": "FAIL line 297: cospi, float 0x1p+0: 0x1p+0, expected -0x1p+0",
+  "C": "no crosscheck",
+  "K": [
+   "FAIL units/math-pi: sinpi: error 18010000000000000 ulp exceeds the bound of 0.501 (sinpi -0x1.bf70de37c9147p+1 = -0x1.fff3a8bbe401dp-1)",
+   "FAIL units/math-pi: sinpif: error 33550000 ulp exceeds the bound of 0.501 (sinpif -0x1.32e026p+10 = -0x1.fffc86p-1)",
+   "FAIL units/math-pi: cospi: error 18010000000000000 ulp exceeds the bound of 0.501 (cospi 0x1.0000000000001p+0 = 0x1p+0)"
+  ]
+ },
+ {
+  "fault": "cospi(n + 1/2) returns -0 when n mod 4 is 3",
+  "B": "18 lines differ, 12 FAIL lines",
+  "B_first": "FAIL line 297: cospi, float 0x1.8p+0: -0x0p+0, expected 0x0p+0",
+  "C": "no crosscheck",
+  "K": [
+   "FAIL units/math-pi: cospi: error \u221e ulp exceeds the bound of 0.501 (cospi 0x1.8p+0 = -0x0p+0)",
+   "FAIL units/math-pi: cospif: error \u221e ulp exceeds the bound of 0.501 (cospif 0x1.8p+0 = -0x0p+0)",
+   "FAIL units/math-pi: cospil: error \u221e ulp exceeds the bound of 0.501 (cospil 0x1.8p+0 = -0x0p+0)"
+  ]
+ },
+ {
+  "fault": "sinpi(-n) returns +0",
+  "B": "236 lines differ, 230 FAIL lines",
+  "B_first": "FAIL line 297: sinpi, float -0x0p+0: 0x0p+0, expected -0x0p+0",
+  "C": "no crosscheck",
+  "K": [
+   "FAIL units/math-pi: sinpi: error \u221e ulp exceeds the bound of 0.501 (sinpi -0x0p+0 = 0x0p+0)",
+   "FAIL units/math-pi: sinpif: error \u221e ulp exceeds the bound of 0.501 (sinpif -0x0p+0 = 0x0p+0)",
+   "FAIL units/math-pi: sinpil: error \u221e ulp exceeds the bound of 0.501 (sinpil -0x0p+0 = 0x0p+0)"
+  ]
+ },
+ {
+  "fault": "tanpi(n + 1/2) returns +inf for odd n",
+  "B": "18 lines differ, 12 FAIL lines",
+  "B_first": "FAIL line 297: tanpi, float 0x1.8p+0: inf, expected -inf",
+  "C": "no crosscheck",
+  "K": [
+   "FAIL units/math-pi: tanpi: error \u221e ulp exceeds the bound of 0.501 (tanpi 0x1.8p+0 = inf)",
+   "FAIL units/math-pi: tanpif: error \u221e ulp exceeds the bound of 0.501 (tanpif 0x1.8p+0 = inf)",
+   "FAIL units/math-pi: tanpil: error \u221e ulp exceeds the bound of 0.501 (tanpil 0x1.8p+0 = inf)"
+  ]
+ },
+ {
+  "fault": "sine series divides t^5 by 4! instead of 5!",
+  "B": "66 lines differ, 60 FAIL lines",
+  "B_first": "FAIL line 297: sinpi, float 0x1p-2: 0x1.6f2396p-1, expected 0x1.6a09e6p-1",
+  "C": "no crosscheck",
+  "K": [
+   "FAIL units/math-pi: sinpi: error 89730000000000 ulp exceeds the bound of 0.501 (sinpi 0x1p-2 = 0x1.6f239581d1278p-1)",
+   "FAIL units/math-pi: sinpif: error 167100 ulp exceeds the bound of 0.501 (sinpif 0x1p-2 = 0x1.6f2396p-1)",
+   "FAIL units/math-pi: cospi: error 83130000000000 ulp exceeds the bound of 0.501 (cospi -0x1.420c640f86733p+20 = 0x1.6a6d63d9d00a4p-1)"
+  ]
+ },
+ {
+  "fault": "cosine series: first tail coefficient with the wrong sign (double)",
+  "B": "34 lines differ, 28 FAIL lines",
+  "B_first": "FAIL line 297: cospi, float 0x1p-2: 0x1.6a5f5cp-1, expected 0x1.6a09e6p-1",
+  "C": "no crosscheck",
+  "K": [
+   "FAIL units/math-pi: sinpi: error 5608000000000 ulp exceeds the bound of 0.501 (sinpi -0x1.2f3e42fa03eb6p+29 = 0x1.6c870ff3540f4p-1)",
+   "FAIL units/math-pi: sinpif: error 10400 ulp exceeds the bound of 0.501 (sinpif -0x1.3bf77ep+4 = 0x1.6cb5fep-1)",
+   "FAIL units/math-pi: cospi: error 5873000000000 ulp exceeds the bound of 0.501 (cospi 0x1p-2 = 0x1.6a5f5b59ecafdp-1)"
+  ]
+ },
+ {
+  "fault": "pi held in one part (PI_LO dropped)",
+  "B": "1935 lines differ, 1929 FAIL lines",
+  "B_first": "FAIL line 298: sinpi, double 0x1p-2: 0x1.6a09e667f3bccp-1, expected 0x1.6a09e667f3bcdp-1",
+  "C": "no crosscheck",
+  "K": [
+   "FAIL units/math-pi: sinpi: error 0.8301 ulp exceeds the bound of 0.501 (sinpi 0x1.42f012e70c42bp-8 = 0x1.fb3fcd988a814p-7)",
+   "FAIL units/math-pi: cospi: error 0.8043 ulp exceeds the bound of 0.501 (cospi 0x1.5865abaab1395p+35 = 0x1.eaf77f6a0d67dp-4)",
+   "FAIL units/math-pi: tanpi: error 0.9308 ulp exceeds the bound of 0.501 (tanpi -0x1.f1103e15f8de7p-3 = -0x1.e90f302d402e6p-1)"
+  ]
+ },
+ {
+  "fault": "sinpi without its scaled path for tiny arguments",
+  "B": "839 lines differ, 833 FAIL lines",
+  "B_first": "FAIL line 298: sinpi, double -0x1.ac08a064ad738p-1024: -0x1.502d47fedffd5p-1022, expected -0x1.502d47fedffd6p-1022",
+  "C": "no crosscheck",
+  "K": [
+   "FAIL units/math-pi: sinpi: error 1.005 ulp exceeds the bound of 0.501 (sinpi 0x1.87d11d41f5dep-1024 = 0x1.33bb73d9b949ap-1022)",
+   "FAIL units/math-pi: sinpil: error 0.8315 ulp exceeds the bound of 0.501 (sinpil -0x1.2596e5c04cd8ae0699db6ed7521ep-16382 = -0x1.cd2b51efc41cbc3509e948eda3f6p-16381)",
+   "FAIL sinpi: 2436 cases, max error 1.005 ulp (bound 0.501), 2424 correctly rounded"
+  ]
+ },
+ {
+  "fault": "subnormal results rounded from hi alone (scale without the halfway fix)",
+  "B": "206 lines differ, 200 FAIL lines",
+  "B_first": "FAIL line 298: sinpi, double -0x1.40487905b70a8p-1025: -0x1.f719799a45898p-1024, expected -0x1.f719799a4589cp-1024",
+  "C": "no crosscheck",
+  "K": [
+   "FAIL units/math-pi: sinpi: error 0.5948 ulp exceeds the bound of 0.501 (sinpi -0x1.3ddb97022668p-1025 = -0x1.f34a31c9aca18p-1024)",
+   "FAIL units/math-pi: sinpil: error 0.6478 ulp exceeds the bound of 0.501 (sinpil -0x1.2ce3595918001aa2901cb8684d5p-16384 = -0x1.d8a246e2b292a9bf21c1e3caca78p-16383)",
+   "FAIL units/math-pi: tanpil: error 0.6781 ulp exceeds the bound of 0.501 (tanpil -0x1.e05dbb8b0d29358950b66c047c08p-16385 = -0x1.794757fe3630df5188aaeafbc95p-16383)"
+  ]
+ },
+ {
+  "fault": "sinpif rounds the double pair to nearest, then to float",
+  "B": "0 lines differ, 0 FAIL lines",
+  "B_first": "",
+  "C": "no crosscheck",
+  "K": "passes"
+ },
+ {
+  "fault": "1/pi held in one part",
+  "B": "0 lines differ, 0 FAIL lines",
+  "B_first": "",
+  "C": "no crosscheck",
+  "K": "passes"
+ },
+ {
+  "fault": "asinpi without its scaled path for tiny arguments",
+  "B": "1394 lines differ, 1388 FAIL lines",
+  "B_first": "FAIL line 299: atanpi, long double 0x1.db3057a320eb64a9a7d5da140026p-16383: 0x1.2e83bd70f565376cc03924756adcp-16384, expected 0x1.2e83bd70f565376cc03924756ad8p-16384",
+  "C": "no crosscheck",
+  "K": "passes"
+ },
+ {
+  "fault": "atan2pi(+-0, x < 0) returns +-0",
+  "B": "21 lines differ, 15 FAIL lines",
+  "B_first": "FAIL line 297: atan2pif(0x0p+0, -0x0p+0) = 0x0p+0, expected 0x1p+0",
+  "C": "no crosscheck",
+  "K": [
+   "FAIL units/math-pi: atan2pi: error 4504000000000000 ulp exceeds the bound of 0.501 (atan2pi 0x0p+0 -inf = 0x0p+0)",
+   "FAIL units/math-pi: atan2pif: error 8389000 ulp exceeds the bound of 0.501 (atan2pif 0x0p+0 -inf = 0x0p+0)",
+   "FAIL units/math-pi: atan2pil: error 5.192e+33 ulp exceeds the bound of 2 (atan2pil 0x0p+0 -inf = 0x0p+0)"
+  ]
+ },
+ {
+  "fault": "atan2pi(y, -y) returns 1/4 instead of 3/4",
+  "B": "15 lines differ, 9 FAIL lines",
+  "B_first": "FAIL line 297: atan2pif(0x1.8p+1, -0x1.8p+1) = 0x1p-2, expected 0x1.8p-1",
+  "C": "no crosscheck",
+  "K": [
+   "FAIL units/math-pi: atan2pi: error 4504000000000000 ulp exceeds the bound of 0.501 (atan2pi -0x1p-2 -0x1p-2 = -0x1p-2)",
+   "FAIL units/math-pi: atan2pif: error 8389000 ulp exceeds the bound of 0.501 (atan2pif -0x1p-2 -0x1p-2 = -0x1p-2)",
+   "FAIL units/math-pi: atan2pil: error 5.192e+33 ulp exceeds the bound of 2 (atan2pil -0x1p-2 -0x1p-2 = -0x1p-2)"
+  ]
+ },
+ {
+  "fault": "atan2pi scaled path off by one in the exponent",
+  "B": "11071 lines differ, 11065 FAIL lines",
+  "B_first": "FAIL line 297: atan2pi(x, 1) vs atanpi, float 0x1.138p-140: 0x1.5fp-141, expected 0x1.5ep-142",
+  "C": "no crosscheck",
+  "K": [
+   "FAIL units/math-pi: atan2pi: error 8947000000000000 ulp exceeds the bound of 0.501 (atan2pi -0x1.294d216413b1p-1022 0x1.7d15667d40021p-55 = -0x1.fc93aefba0a0cp-969)",
+   "FAIL units/math-pi: atan2pif: error 10670000 ulp exceeds the bound of 0.501 (atan2pif 0x1.4p-147 0x1.40547ap-23 = 0x1.459d12p-125)",
+   "FAIL units/math-pi: atan2pil: error 1.027e+34 ulp exceeds the bound of 2 (atan2pil -0x1.c37d9369d9426d93ac2764945d71p-13066 0x1.22b22045132550e5883c03b2bcc3p+53 = -0x1.fa3e7ca1c69620f7b2e358ccf843p-13120)"
+  ]
+ }
+]

@@ -1,0 +1,16 @@
+[
+ {
+  "unit": "tgmath-c23",
+  "file": "units/tgmath-c23/extends/tgmath.h",
+  "name": "fromfpx calls fromfp",
+  "old": "#define fromfpx(__x, __r, __w) __klisson_tg_1(fromfpx, __x, (__r), (__w))",
+  "new": "#define fromfpx(__x, __r, __w) __klisson_tg_1(fromfp, __x, (__r), (__w))"
+ },
+ {
+  "unit": "tgmath-c23",
+  "file": "units/tgmath-c23/extends/tgmath.h",
+  "name": "ufromfpx calls ufromfp",
+  "old": "#define ufromfpx(__x, __r, __w) __klisson_tg_1(ufromfpx, __x, (__r), (__w))",
+  "new": "#define ufromfpx(__x, __r, __w) __klisson_tg_1(ufromfp, __x, (__r), (__w))"
+ }
+]

@@ -1,0 +1,42 @@
+[
+ {
+  "fault": "no fix: Clang's own conj",
+  "B": "49 lines differ, 44 FAIL lines",
+  "B_first": "FAIL conj(float)(0x0p+0)",
+  "C": "no crosscheck",
+  "J": "0 of 1 same-*.c print differently"
+ },
+ {
+  "fault": "every argument converted to _Complex double",
+  "B": "build error: main.c:15:15: error: static assertion failed due to requirement '_Generic((__tg_conj((_Complex double)((float)(1.F)))), _Complex float: 4, _Complex double: 5, _Complex long double: 6, default: 0) == 4' 15 | static_assert(TYPE(conj(1.0f)) ==",
+  "C": "no crosscheck",
+  "J": "0 of 1 same-*.c print differently"
+ },
+ {
+  "fault": "every argument converted to _Complex long double",
+  "B": "build error: main.c:15:15: error: static assertion failed due to requirement '_Generic((__tg_conj((_Complex long double)((float)(1.F)))), _Complex float: 4, _Complex double: 5, _Complex long double: 6, default: 0) == 4' 15 | static_assert(TYPE(conj(1.0f",
+  "C": "no crosscheck",
+  "J": "0 of 1 same-*.c print differently"
+ },
+ {
+  "fault": "argument evaluated twice",
+  "B": "74 lines differ, 69 FAIL lines",
+  "B_first": "FAIL conj(float)(inf)",
+  "C": "no crosscheck",
+  "J": "1 of 1 same-*.c print differently: ['same-complex-arguments.c (32 lines differ)']"
+ },
+ {
+  "fault": "a complex argument loses its imaginary part",
+  "B": "135 lines differ, 130 FAIL lines",
+  "B_first": "FAIL conj(_Complex float)(0x0p+0)",
+  "C": "no crosscheck",
+  "J": "1 of 1 same-*.c print differently: ['same-complex-arguments.c (72 lines differ)']"
+ },
+ {
+  "fault": "the argument keeps its own type, so the real overload is used",
+  "B": "49 lines differ, 44 FAIL lines",
+  "B_first": "FAIL conj(float)(0x0p+0)",
+  "C": "no crosscheck",
+  "J": "0 of 1 same-*.c print differently"
+ }
+]

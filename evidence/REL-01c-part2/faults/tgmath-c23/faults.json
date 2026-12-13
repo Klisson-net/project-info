@@ -1,0 +1,100 @@
+[
+ {
+  "unit": "tgmath-c23",
+  "file": "units/tgmath-c23/extends/tgmath.h",
+  "name": "integer arguments count as float",
+  "old": "      default: (double)0)",
+  "new": "      default: (float)0)"
+ },
+ {
+  "unit": "tgmath-c23",
+  "file": "units/tgmath-c23/extends/tgmath.h",
+  "name": "the type of two generic arguments from the first only",
+  "old": "__klisson_tg_function(__f, __klisson_tg(__x) + __klisson_tg(__y))(__klisson_tg_arg(__x),",
+  "new": "__klisson_tg_function(__f, __klisson_tg(__x))(__klisson_tg_arg(__x),"
+ },
+ {
+  "unit": "tgmath-c23",
+  "file": "units/tgmath-c23/extends/tgmath.h",
+  "name": "two generic arguments passed in the wrong order",
+  "old": "  __klisson_tg_function(__f, __klisson_tg(__x) + __klisson_tg(__y))(__klisson_tg_arg(__x),         \\\n                                                                    __klisson_tg_arg(__y))",
+  "new": "  __klisson_tg_function(__f, __klisson_tg(__x) + __klisson_tg(__y))(__klisson_tg_arg(__y),         \\\n                                                                    __klisson_tg_arg(__x))"
+ },
+ {
+  "unit": "tgmath-c23",
+  "file": "units/tgmath-c23/extends/tgmath.h",
+  "name": "long double selects the double function",
+  "old": "  _Generic((__t), float: __f##f, double: __f, long double: __f##l)",
+  "new": "  _Generic((__t), float: __f##f, double: __f, long double: __f)"
+ },
+ {
+  "unit": "tgmath-c23",
+  "file": "units/tgmath-c23/extends/tgmath.h",
+  "name": "the f narrowing macros never call the l function",
+  "old": "#define __klisson_tg_f(__f, __t) _Generic((__t), float: __f, double: __f, long double: __f##l)",
+  "new": "#define __klisson_tg_f(__f, __t) _Generic((__t), float: __f, double: __f, long double: __f)"
+ },
+ {
+  "unit": "tgmath-c23",
+  "file": "units/tgmath-c23/extends/tgmath.h",
+  "name": "dadd converts its arguments to double first",
+  "old": "#define dadd(__x, __y) __klisson_tg_n2(__klisson_tg_d, dadd, __x, __y)",
+  "new": "#define dadd(__x, __y) __klisson_tg_n2(__klisson_tg_d, dadd, (double)(__x), (double)(__y))"
+ },
+ {
+  "unit": "tgmath-c23",
+  "file": "units/tgmath-c23/extends/tgmath.h",
+  "name": "arguments passed without the explicit conversion",
+  "old": "#define __klisson_tg_arg(__x) ((typeof(__klisson_tg_real(__x)))(__x))",
+  "new": "#define __klisson_tg_arg(__x) (__x)"
+ },
+ {
+  "unit": "tgmath-c23",
+  "file": "units/tgmath-c23/extends/tgmath.h",
+  "name": "complex arguments accepted",
+  "old": "      _Complex float: (struct __klisson_tgmath_needs_real_arguments *)0,                           \\\n      _Complex double: (struct __klisson_tgmath_needs_real_arguments *)0,                          \\\n      _Complex long double: (struct __klisson_tgmath_needs_real_arguments *)0,                     \\\n",
+  "new": ""
+ },
+ {
+  "unit": "tgmath-c23",
+  "file": "units/tgmath-c23/extends/tgmath.h",
+  "name": "the d narrowing selection with a default association",
+  "old": "#define __klisson_tg_d(__f, __t) _Generic((__t), float: __f##l, double: __f##l, long double: __f##l)",
+  "new": "#define __klisson_tg_d(__f, __t) _Generic((__t), default: __f##l)"
+ },
+ {
+  "unit": "tgmath-c23",
+  "file": "units/tgmath-c23/extends/tgmath.h",
+  "name": "fromfp passes width and direction swapped",
+  "old": "#define fromfp(__x, __r, __w) __klisson_tg_1(fromfp, __x, (__r), (__w))",
+  "new": "#define fromfp(__x, __r, __w) __klisson_tg_1(fromfp, __x, (__w), (__r))"
+ },
+ {
+  "unit": "tgmath-c23",
+  "file": "units/tgmath-c23/extends/tgmath.h",
+  "name": "fmaximum_mag calls fmaximum_mag_num",
+  "old": "#define fmaximum_mag(__x, __y) __klisson_tg_2(fmaximum_mag, __x, __y)",
+  "new": "#define fmaximum_mag(__x, __y) __klisson_tg_2(fmaximum_mag_num, __x, __y)"
+ },
+ {
+  "unit": "tgmath-c23",
+  "file": "units/tgmath-c23/extends/tgmath.h",
+  "name": "sinpi calls cospi",
+  "old": "#define sinpi(__x) __klisson_tg_1(sinpi, __x)",
+  "new": "#define sinpi(__x) __klisson_tg_1(cospi, __x)"
+ },
+ {
+  "unit": "tgmath-c23",
+  "file": "units/tgmath-c23/extends/tgmath.h",
+  "name": "one generic argument evaluated twice",
+  "old": "  __klisson_tg_function(__f, __klisson_tg(__x))(__klisson_tg_arg(__x) __VA_OPT__(, ) __VA_ARGS__)",
+  "new": "  ((void)(__x), __klisson_tg_function(__f, __klisson_tg(__x))(__klisson_tg_arg(__x) __VA_OPT__(, ) __VA_ARGS__))"
+ },
+ {
+  "unit": "tgmath-c23",
+  "file": "units/tgmath-c23/extends/tgmath.h",
+  "name": "fromfpx calls fromfp",
+  "old": "#define fromfpx(__x, __r, __w) __klisson_tg_1(fromfpx, __x, (__r), (__w))",
+  "new": "#define fromfpx(__x, __r, __w) __klisson_tg_1(fromfp, __x, (__r), (__w))"
+ }
+]

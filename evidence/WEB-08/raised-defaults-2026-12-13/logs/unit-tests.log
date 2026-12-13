@@ -1,0 +1,321 @@
+
+ RUN  v5.1.2 /home/user/website_ide
+
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime > builds in the compiler worker, runs in a new runner worker, then ends that runner 4ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime > keeps the compiler worker for the next run, and uses a new runner each time 2ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime > runs nothing when the build fails 1ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime > reports a toolchain download failure, and the next run asks the same worker again 1ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime > ignores messages that belong to an earlier run 0ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime > refuses a second run while one is in progress 2ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime > passes on a program's runtime failure with the build's diagnostics 1ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime > replaces a compiler worker that failed 1ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime > reports a runner worker that failed, and ends it 1ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime > ends the compiler worker on dispose 0ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime > removes a finished run's handlers from the kept compiler worker 0ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime: stopping a run > stops a toolchain download by ending the compiler worker; the next run starts a new one 52ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime: stopping a run > stops a build while clang compiles by ending the compiler worker 51ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime: stopping a run > stops a program that never ends by ending its runner, and keeps the compiler 51ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime: stopping a run > resolves at once when stopped, without waiting for the worker 0ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime: stopping a run > starts no worker when the signal is already aborted 1ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime: stopping a run > starts no runner when the run is stopped as the build ends 0ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime: stopping a run > ignores a message the stopped worker sends afterwards 51ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime: stopping a run > does nothing when the signal is aborted after the run ended 1ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime: stopping a run > lets a new run start as soon as the stopped one has resolved 51ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime: stopping a run > stops the current run on dispose and ends both workers 55ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime: standard input and output (WEB-07) > sends the standard input and the limits to the runner 0ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime: standard input and output (WEB-07) > refuses an input longer than its limit before starting any worker 1ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime: standard input and output (WEB-07) > refuses an invalid limit (-1) before starting any worker 0ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime: standard input and output (WEB-07) > refuses an invalid limit (1.5) before starting any worker 0ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime: standard input and output (WEB-07) > refuses an invalid limit (NaN) before starting any worker 0ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime: standard input and output (WEB-07) > refuses an invalid limit (67108865) before starting any worker 0ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime: standard input and output (WEB-07) > passes output on as it arrives, and gathers it in order in the outcome 0ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime: standard input and output (WEB-07) > keeps the output that arrived before a program was stopped 0ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime: standard input and output (WEB-07) > takes the final counts from the program's end, which includes writes past a limit 0ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime: standard input and output (WEB-07) > ignores output from an earlier run 0ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime: limits (WEB-08) > stops a program that runs longer than its time limit, keeping its output and the compiler 31ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime: limits (WEB-08) > gives a program 30 seconds by default 1ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime: limits (WEB-08) > stops clang when the build takes longer than its time limit; the next run starts a new compiler 13ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime: limits (WEB-08) > starts the build clock only when clang starts: loading and starting the toolchain do not count 1ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime: limits (WEB-08) > measures the build and the program separately 1ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime: limits (WEB-08) > leaves no clock running once a run ends 1ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime: limits (WEB-08) > lets Stop end a run before its time limit, and the limit never fires afterwards 0ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime: limits (WEB-08) > sends the output and memory limits to the runner, which applies them 0ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime: limits (WEB-08) > passes on the runner's output limit with the build's warnings and the output that arrived 9ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime: limits (WEB-08) > passes on a program too large to start within its memory limit 0ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime: limits (WEB-08) > refuses the invalid limits { buildTime: 0 } before starting any worker 0ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime: limits (WEB-08) > refuses the invalid limits { runTime: 1.5 } before starting any worker 0ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime: limits (WEB-08) > refuses the invalid limits { runTime: 600001 } before starting any worker 0ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime: limits (WEB-08) > refuses the invalid limits { memory: 1000 } before starting any worker 0ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime: limits (WEB-08) > refuses the invalid limits { output: -1 } before starting any worker 0ms
+ ✓ |@klisson/browser-runtime| test/forward.test.ts > OutputForwarder > posts each write at once, so output is not held back by a program that then runs on 2ms
+ ✓ |@klisson/browser-runtime| test/forward.test.ts > OutputForwarder > groups writes after the immediate posts, posting once the interval has passed 0ms
+ ✓ |@klisson/browser-runtime| test/forward.test.ts > OutputForwarder > posts a group early once enough bytes are waiting 0ms
+ ✓ |@klisson/browser-runtime| test/forward.test.ts > OutputForwarder > posts the counts of writes past the limit no more often than the interval 0ms
+ ✓ |@klisson/browser-runtime| test/forward.test.ts > OutputForwarder > flushes what is waiting, and nothing when nothing is 0ms
+ ✓ |@klisson/browser-runtime| test/forward.test.ts > OutputForwarder > keeps every chunk, in order, across immediate and grouped posts 0ms
+ ✓ |@klisson/browser-runtime| test/forward.test.ts > chunksForPage > leaves counts-only and immediate messages alone 0ms
+ ✓ |@klisson/browser-runtime| test/forward.test.ts > chunksForPage > compacts thousands of short lines into one buffer before posting 11ms
+ ✓ |@klisson/browser-runtime| test/forward.test.ts > chunksForPage > preserves raw bytes, subarray bounds and every stream change 1ms
+ ✓ |@klisson/browser-runtime| test/streams.test.ts > streamLimits > defaults to 1 MiB for each stream 6ms
+ ✓ |@klisson/browser-runtime| test/streams.test.ts > streamLimits > overrides only the limits given, and the result cannot be changed 1ms
+ ✓ |@klisson/browser-runtime| test/streams.test.ts > streamLimits > refuses -1 0ms
+ ✓ |@klisson/browser-runtime| test/streams.test.ts > streamLimits > refuses 0.5 0ms
+ ✓ |@klisson/browser-runtime| test/streams.test.ts > streamLimits > refuses NaN 0ms
+ ✓ |@klisson/browser-runtime| test/streams.test.ts > streamLimits > refuses Infinity 0ms
+ ✓ |@klisson/browser-runtime| test/streams.test.ts > streamLimits > refuses 67108865 0ms
+ ✓ |@klisson/browser-runtime| test/streams.test.ts > streamLimits > refuses 10 0ms
+ ✓ |@klisson/browser-runtime| test/streams.test.ts > OutputCapture > keeps both streams apart, in the order written 6ms
+ ✓ |@klisson/browser-runtime| test/streams.test.ts > OutputCapture > cuts the write that crosses the limit, then counts and drops the rest 1ms
+ ✓ |@klisson/browser-runtime| test/streams.test.ts > OutputCapture > keeps nothing with a limit of 0, but still counts 0ms
+ ✓ |@klisson/browser-runtime| test/streams.test.ts > OutputCapture > ignores empty writes 0ms
+ ✓ |@klisson/browser-runtime| test/streams.test.ts > OutputCapture > presents each stream as a write-only character device 0ms
+ ✓ |@klisson/browser-runtime| test/streams.test.ts > InputFd > returns as many bytes as asked for, then end of file 2ms
+ ✓ |@klisson/browser-runtime| test/streams.test.ts > InputFd > hands out copies, so the program cannot change the input it was given 0ms
+ ✓ |@klisson/browser-runtime| test/streams.test.ts > InputFd > can only be read: a read-only character device that refuses writes and seeks 0ms
+ ✓ |@klisson/browser-runtime| test/streams.test.ts > OutputCapture: the output limit (WEB-08) > takes the part of the write within the limit, then stops the program 0ms
+ ✓ |@klisson/browser-runtime| test/streams.test.ts > OutputCapture: the output limit (WEB-08) > says which limit was exceeded 1ms
+ ✓ |@klisson/browser-runtime| test/streams.test.ts > OutputCapture: the output limit (WEB-08) > lets a program write exactly up to the limit; the next byte stops it, and nothing changes 1ms
+ ✓ |@klisson/browser-runtime| test/streams.test.ts > OutputCapture: the output limit (WEB-08) > counts both streams together against the one limit 0ms
+ ✓ |@klisson/browser-runtime| test/streams.test.ts > OutputCapture: the output limit (WEB-08) > still keeps only each stream's own limit of what it took 0ms
+ ✓ |@klisson/browser-runtime| test/streams.test.ts > OutputCapture: the output limit (WEB-08) > stops at the first byte with a limit of 0, and never on an empty write 0ms
+ ✓ |@klisson/browser-runtime| test/streams.test.ts > OutputCapture: the output limit (WEB-08) > has no output limit unless one is given, as in WEB-07 1ms
+ ✓ |@klisson/browser-runtime| test/streams.test.ts > StreamFd: copying a write only as far as it is kept (WEB-08) > copies no more of a write than the stream keeps, whatever its length 1ms
+ ✓ |@klisson/browser-runtime| test/streams.test.ts > StreamFd: copying a write only as far as it is kept (WEB-08) > copies nothing of a write past the output limit 0ms
+ ✓ |@klisson/browser-runtime| test/streams.test.ts > StreamFd: copying a write only as far as it is kept (WEB-08) > refuses a write to standard input without copying it 0ms
+ ✓ |@klisson/browser-runtime| test/build.test.ts > buildC17 > builds the hello-world fixture into a WebAssembly program, with no diagnostics 444ms
+ ✓ |@klisson/browser-runtime| test/limits.test.ts > runLimits > defaults to 120 s to build, 30 s to run, 512 MiB of memory and 50 MB of output 3ms
+ ✓ |@klisson/browser-runtime| test/limits.test.ts > runLimits > overrides only the limits given, and the result cannot be changed 1ms
+ ✓ |@klisson/browser-runtime| test/limits.test.ts > runLimits > allows each limit up to its maximum 0ms
+ ✓ |@klisson/browser-runtime| test/limits.test.ts > runLimits > allows the smallest limits: no output, one page of memory, one millisecond 0ms
+ ✓ |@klisson/browser-runtime| test/limits.test.ts > runLimits > ignores names that are not limits 0ms
+ ✓ |@klisson/browser-runtime| test/limits.test.ts > runLimits > refuses buildTime = 0 0ms
+ ✓ |@klisson/browser-runtime| test/limits.test.ts > runLimits > refuses buildTime = 600001 0ms
+ ✓ |@klisson/browser-runtime| test/limits.test.ts > runLimits > refuses runTime = -1 0ms
+ ✓ |@klisson/browser-runtime| test/limits.test.ts > runLimits > refuses runTime = 2.5 0ms
+ ✓ |@klisson/browser-runtime| test/limits.test.ts > runLimits > refuses runTime = Infinity 0ms
+ ✓ |@klisson/browser-runtime| test/limits.test.ts > runLimits > refuses runTime = NaN 0ms
+ ✓ |@klisson/browser-runtime| test/limits.test.ts > runLimits > refuses memory = 0 0ms
+ ✓ |@klisson/browser-runtime| test/limits.test.ts > runLimits > refuses memory = 65537 0ms
+ ✓ |@klisson/browser-runtime| test/limits.test.ts > runLimits > refuses memory = 4295032832 0ms
+ ✓ |@klisson/browser-runtime| test/limits.test.ts > runLimits > refuses output = -1 0ms
+ ✓ |@klisson/browser-runtime| test/limits.test.ts > runLimits > refuses output = 1073741825 0ms
+ ✓ |@klisson/browser-runtime| test/limits.test.ts > runLimits > refuses stdin = 67108865 0ms
+ ✓ |@klisson/browser-runtime| test/limits.test.ts > runLimits > refuses output = 10 0ms
+ ✓ |@klisson/browser-runtime| test/limits.test.ts > runLimits > says which limit is wrong and what it may be 1ms
+ ✓ |@klisson/browser-runtime| test/run.test.ts > the hello-world fixture (WEB-05) > builds and runs as expected.json says 428ms
+ ✓ |@klisson/browser-runtime| test/memory.test.ts > readMemoryImport > reads the pages a program needs to start, and its own maximum if it sets one 4ms
+ ✓ |@klisson/browser-runtime| test/memory.test.ts > readMemoryImport > skips custom sections and every other kind of import 1ms
+ ✓ |@klisson/browser-runtime| test/memory.test.ts > readMemoryImport > refuses a module with no memory, whose memory could not be limited 1ms
+ ✓ |@klisson/browser-runtime| test/memory.test.ts > readMemoryImport > refuses a module with a memory of its own, whose memory could not be limited 0ms
+ ✓ |@klisson/browser-runtime| test/memory.test.ts > readMemoryImport > refuses a module with two memories, whose memory could not be limited 0ms
+ ✓ |@klisson/browser-runtime| test/memory.test.ts > readMemoryImport > refuses a module with a memory under another name, whose memory could not be limited 0ms
+ ✓ |@klisson/browser-runtime| test/memory.test.ts > readMemoryImport > refuses a module with a shared memory, whose memory could not be limited 0ms
+ ✓ |@klisson/browser-runtime| test/memory.test.ts > readMemoryImport > refuses a module with a 64-bit memory, whose memory could not be limited 0ms
+ ✓ |@klisson/browser-runtime| test/memory.test.ts > readMemoryImport > refuses a module with more than 4 GiB to start, whose memory could not be limited 0ms
+ ✓ |@klisson/browser-runtime| test/memory.test.ts > readMemoryImport > refuses a malformed module: cut short 0ms
+ ✓ |@klisson/browser-runtime| test/memory.test.ts > readMemoryImport > refuses a malformed module: a section longer than the module 0ms
+ ✓ |@klisson/browser-runtime| test/memory.test.ts > readMemoryImport > refuses a malformed module: a number that never ends 0ms
+ ✓ |@klisson/browser-runtime| test/memory.test.ts > readMemoryImport > refuses a malformed module: an unknown kind of import 0ms
+ ✓ |@klisson/browser-runtime| test/memory.test.ts > programMemory > starts the memory at the pages the program needs and lets it grow to the limit, no further 0ms
+ ✓ |@klisson/browser-runtime| test/memory.test.ts > programMemory > keeps the program's own maximum when it is smaller than the limit 0ms
+ ✓ |@klisson/browser-runtime| test/memory.test.ts > programMemory > starts a program that needs exactly the limit, with no room to grow 0ms
+ ✓ |@klisson/browser-runtime| test/memory.test.ts > programMemory > reports how much a program needs to start when that is more than the limit 0ms
+ ✓ |@klisson/browser-runtime| test/memory.test.ts > programMemory > refuses a program whose memory could not be limited 0ms
+ ✓ |@klisson/browser-runtime| test/run.test.ts > runProgram > reports the exit code from main's return value and from exit() 225ms
+ ✓ |@klisson/browser-runtime| test/build.test.ts > buildC17 > reports a compile error with its file, line and column, and produces no program 71ms
+ ✓ |@klisson/browser-runtime| test/build.test.ts > buildC17 > keeps warnings when the build succeeds 120ms
+ ✓ |@klisson/browser-runtime| test/build.test.ts > buildC17 > reports a link error 141ms
+ ✓ |@klisson/browser-runtime| test/protocol.test.ts > programEnded > drops the output of a exited result and keeps everything else 2ms
+ ✓ |@klisson/browser-runtime| test/protocol.test.ts > programEnded > drops the output of a runtime-failure result and keeps everything else 0ms
+ ✓ |@klisson/browser-runtime| test/protocol.test.ts > programEnded > drops the output of a limit-exceeded result and keeps everything else 0ms
+ ✓ |@klisson/browser-runtime| test/protocol.test.ts > programEnded > drops the output of a limit-exceeded result and keeps everything else 0ms
+ ✓ |@klisson/browser-runtime| test/run.test.ts > runProgram > keeps standard output and error apart, in the order the program wrote them 159ms
+ ✓ |@klisson/browser-runtime| test/run.test.ts > runProgram > returns output bytes exactly as written, UTF-8 included 98ms
+ ✓ |@klisson/browser-runtime| test/profile.test.ts > C17 build arguments > compile strict ISO C17 for the bundle's target and link with the stack first and an imported memory 3ms
+ ✓ |@klisson/browser-runtime| test/profile.test.ts > C17 build arguments > return a new array each time, so a caller cannot change the profile 1ms
+ ✓ |@klisson/browser-runtime| test/build.test.ts > buildC17 > compiles as strict ISO C17, not as a GNU dialect or a later standard 214ms
+ ✓ |@klisson/browser-runtime| test/build.test.ts > buildC17 > passes the source bytes unchanged: CRLF line endings and UTF-8 in a string 126ms
+ ✓ |@klisson/browser-runtime| test/build.test.ts > wrapClang > turns the toolchain's Exit into a failed result with the output so far 1ms
+ ✓ |@klisson/browser-runtime| test/build.test.ts > wrapClang > lets any other error through 1ms
+ ✓ |@klisson/browser-runtime| test/build.test.ts > wrapClang > decodes UTF-8 split across output chunks 1ms
+ ✓ |@klisson/browser-runtime| test/build.test.ts > wrapClang > asks for files as bytes, never as decoded text 0ms
+ ✓ |@klisson/browser-runtime| test/build.test.ts > a build that reports success without a program > is an error, not a failed build 0ms
+ ✓ |@klisson/browser-runtime| test/run.test.ts > runProgram > gives the program its name, no environment and, by default, an empty standard input 172ms
+ ✓ |@klisson/c23-compat| test/units.test.ts > inventory > has unique item IDs 2ms
+ ✓ |@klisson/c23-compat| test/units.test.ts > inventory > gives every gap a unit, a planned task or a note 1ms
+ ✓ |@klisson/c23-compat| test/units.test.ts > units > provide only inventory items that the C library lacks, each once 3ms
+ ✓ |@klisson/c23-compat| test/units.test.ts > units > each have a test and something to add 1ms
+ ✓ |@klisson/c23-compat| test/units.test.ts > units > mark every C file as MIT-0 1ms
+ ✓ |@klisson/c23-compat| test/units.test.ts > units > each have a cross-check against another C library, or a reason why not 0ms
+ ✓ |@klisson/c23-compat| test/units.test.ts > units > redirect every function they replace, under its __klisson_c23_ name, in a header they extend 5ms
+ ✓ |@klisson/c23-compat| test/units.test.ts > units > list identifiers that are not reserved, since reserved ones need no listing 1ms
+ ✓ |@klisson/c23-compat| test/units.test.ts > names > expands braces in unit.json identifiers 1ms
+ ✓ |@klisson/c23-compat| test/units.test.ts > names > knows which identifiers are reserved in every context (7.1.3) 0ms
+ ✓ |@klisson/c23-compat| test/units.test.ts > names > finds the identifiers a macro could replace, skipping comments, strings and ## operands 1ms
+ ✓ |@klisson/c23-compat| test/units.test.ts > overlay headers > wrap an extended header and include each unit's additions in unit order 0ms
+ ✓ |@klisson/c23-compat| test/units.test.ts > overlay headers > only add declarations for C23 and later 0ms
+ ✓ |@klisson/c23-compat| test/units.test.ts > overlay headers > refuse a header that two units both create, or that one creates and another extends 1ms
+ ✓ |@klisson/core| test/fixtures.test.ts > fixture c17-multifile > round-trips without changing any path or byte 6ms
+ ✓ |@klisson/core| test/fixtures.test.ts > fixture c17-multifile > lists every file in the fixture folder exactly once 1ms
+ ✓ |@klisson/core| test/fixtures.test.ts > fixture cpp17-multifile > round-trips without changing any path or byte 1ms
+ ✓ |@klisson/core| test/fixtures.test.ts > fixture cpp17-multifile > lists every file in the fixture folder exactly once 0ms
+ ✓ |@klisson/core| test/fixtures.test.ts > fixture bytes that a checkout or editor could alter > keeps CRLF line endings in the C translation unit 0ms
+ ✓ |@klisson/core| test/fixtures.test.ts > fixture bytes that a checkout or editor could alter > keeps the UTF-8 byte-order mark and non-ASCII text in the C++ main file 0ms
+ ✓ |@klisson/core| test/fixtures.test.ts > fixture bytes that a checkout or editor could alter > keeps the C++ header without a final newline 0ms
+ ✓ |@klisson/core| test/fixtures.test.ts > fixture bytes that a checkout or editor could alter > keeps non-ASCII UTF-8 in the C main file 0ms
+ ✓ |@klisson/browser-runtime| test/run.test.ts > runProgram > reports abort() as a runtime failure and keeps the output written before it 123ms
+ ✓ |@klisson/browser-runtime| test/run.test.ts > runProgram > reports an integer division by zero as a runtime failure 95ms
+ ✓ |@klisson/core| test/manifest.test.ts > parseProjectManifest > reads IDs and paths in manifest order 4ms
+ ✓ |@klisson/core| test/manifest.test.ts > parseProjectManifest > reports text that is not JSON 1ms
+ ✓ |@klisson/core| test/manifest.test.ts > parseProjectManifest > reports a manifest that is an array 0ms
+ ✓ |@klisson/core| test/manifest.test.ts > parseProjectManifest > reports a manifest that is a string 0ms
+ ✓ |@klisson/core| test/manifest.test.ts > parseProjectManifest > reports a manifest that is null 0ms
+ ✓ |@klisson/core| test/manifest.test.ts > parseProjectManifest > stops at a foreign format without reporting its other fields 0ms
+ ✓ |@klisson/core| test/manifest.test.ts > parseProjectManifest > refuses a newer version and names the declared version 1ms
+ ✓ |@klisson/core| test/manifest.test.ts > parseProjectManifest > refuses a version string and names the declared version 0ms
+ ✓ |@klisson/core| test/manifest.test.ts > parseProjectManifest > refuses no version and names the declared version 1ms
+ ✓ |@klisson/core| test/manifest.test.ts > parseProjectManifest > rejects unknown fields instead of dropping them on the next save 1ms
+ ✓ |@klisson/core| test/manifest.test.ts > parseProjectManifest > rejects a __proto__ key as an unknown field 0ms
+ ✓ |@klisson/core| test/manifest.test.ts > parseProjectManifest > reports every invalid ID and path together 0ms
+ ✓ |@klisson/core| test/manifest.test.ts > parseProjectManifest > reports a files field that is not an array 0ms
+ ✓ |@klisson/core| test/manifest.test.ts > parseProjectManifest > reports duplicate file IDs and duplicate paths 0ms
+ ✓ |@klisson/core| test/manifest.test.ts > parseProjectManifest > compares paths exactly, without case folding or Unicode normalization 0ms
+ ✓ |@klisson/core| test/manifest.test.ts > assembleProject > attaches each file's bytes under its stable ID 1ms
+ ✓ |@klisson/core| test/manifest.test.ts > assembleProject > reports every file whose contents are missing 0ms
+ ✓ |@klisson/core| test/manifest.test.ts > serializeProjectManifest > writes fixed field order, project file order, two-space indentation and a final newline 0ms
+ ✓ |@klisson/core| test/manifest.test.ts > serializeProjectManifest > round-trips non-ASCII and decomposed paths unchanged 0ms
+ ✓ |@klisson/core| test/manifest.test.ts > serializeProjectManifest > refuses a project that would produce an unreadable manifest 0ms
+ ✓ |@klisson/browser-runtime| test/run.test.ts > runProgram > stops a stack overflow with a trap instead of overwriting the program's data 95ms
+ ✓ |@klisson/core| test/ids.test.ts > project and file IDs > encode 128 random bits as lowercase hexadecimal after a kind prefix 2ms
+ ✓ |@klisson/core| test/ids.test.ts > project and file IDs > accept the platform's Web Crypto as the random source 3ms
+ ✓ |@klisson/core| test/ids.test.ts > project and file IDs > keep project and file IDs distinct 0ms
+ ✓ |@klisson/core| test/ids.test.ts > project and file IDs > reject a file ID with uppercase hexadecimal 0ms
+ ✓ |@klisson/core| test/ids.test.ts > project and file IDs > reject a file ID with too short 0ms
+ ✓ |@klisson/core| test/ids.test.ts > project and file IDs > reject a file ID with too long 0ms
+ ✓ |@klisson/core| test/ids.test.ts > project and file IDs > reject a file ID with no prefix 0ms
+ ✓ |@klisson/core| test/ids.test.ts > project and file IDs > reject a file ID with surrounding whitespace 0ms
+ ✓ |@klisson/core| test/ids.test.ts > project and file IDs > reject a file ID with a trailing newline 0ms
+ ✓ |@klisson/core| test/ids.test.ts > project and file IDs > reject a file ID with not a string 0ms
+ ✓ |@klisson/browser-runtime| test/run.test.ts > runProgram > offers nothing but WASI and the memory: a module importing anything else cannot start 10ms
+ ✓ |@klisson/browser-runtime| test/run.test.ts > runProgram > reports bytes that are not WebAssembly as a runtime failure 0ms
+ ✓ |@klisson/ide| src/App.test.tsx > App > names the workspace and says that nothing is saved yet 2ms
+ ✓ |@klisson/ide| src/App.test.tsx > App > opens with a hello-world main.c, a Run button, an unavailable Stop and a ready status 0ms
+ ✓ |@klisson/ide| src/App.test.tsx > App > has an empty standard input box with a label and a hint 0ms
+ ✓ |@klisson/ide| src/App.test.tsx > App > keeps compiler messages apart from the program's output 0ms
+ ✓ |@klisson/browser-runtime| test/run.test.ts > the standard input sample (WEB-07) > reads its input and writes separated streams as expected.json says 190ms
+ ✓ |@klisson/ide| src/run-view.test.ts > statusText > says what each stage of a run is doing 2ms
+ ✓ |@klisson/ide| src/run-view.test.ts > statusText > does not change while the download progresses, so it is announced once 0ms
+ ✓ |@klisson/ide| src/run-view.test.ts > statusText > says how each kind of run ended 0ms
+ ✓ |@klisson/ide| src/run-view.test.ts > statusText > says why the compiler could not be loaded, and when trying again may help 4ms
+ ✓ |@klisson/ide| src/run-view.test.ts > statusText > says at which stage a run was stopped, and that Run starts again 0ms
+ ✓ |@klisson/ide| src/run-view.test.ts > download progress > is shown only while the toolchain loads and its size is known 3ms
+ ✓ |@klisson/ide| src/run-view.test.ts > outputSegments > keeps the order of the two streams and joins consecutive writes to one stream 1ms
+ ✓ |@klisson/ide| src/run-view.test.ts > outputSegments > keeps a UTF-8 character whole when a write splits it, and marks invalid bytes 0ms
+ ✓ |@klisson/ide| src/run-view.test.ts > outputSegments while the program runs > leaves out a character whose last bytes have not arrived yet, instead of marking it invalid 1ms
+ ✓ |@klisson/ide| src/run-view.test.ts > standard input and cut streams (WEB-07) > says when the standard input is over its limit and what to do 0ms
+ ✓ |@klisson/ide| src/run-view.test.ts > standard input and cut streams (WEB-07) > gives sizes in bytes, kB or MB 0ms
+ ✓ |@klisson/ide| src/run-view.test.ts > standard input and cut streams (WEB-07) > says nothing when no stream was cut 0ms
+ ✓ |@klisson/ide| src/run-view.test.ts > standard input and cut streams (WEB-07) > names each cut stream, with what was kept and what was not 0ms
+ ✓ |@klisson/ide| src/run-view.test.ts > limits (WEB-08) > says which limit ended a run, with the limit, and that the source is still there 1ms
+ ✓ |@klisson/ide| src/run-view.test.ts > limits (WEB-08) > says how much memory a program needs to start when that is over its limit 0ms
+ ✓ |@klisson/ide| src/run-view.test.ts > limits (WEB-08) > gives time limits in seconds, or in milliseconds below one second 0ms
+ ✓ |@klisson/ide| src/run-view.test.ts > limits (WEB-08) > gives memory sizes in mebibytes, as memory limits are powers of two 0ms
+ ✓ |@klisson/ide| src/run-view.test.ts > outputBlocks > keeps the flood fixture below 512 blocks without losing a character 16ms
+ ✓ |@klisson/ide| src/run-view.test.ts > outputBlocks > keeps a short output in one block 0ms
+ ✓ |@klisson/ide| src/run-view.test.ts > outputBlocks > ends each block after a whole line, with at most maxLines lines 0ms
+ ✓ |@klisson/ide| src/run-view.test.ts > outputBlocks > ends a block before a line that would make it longer than maxChars 0ms
+ ✓ |@klisson/ide| src/run-view.test.ts > outputBlocks > moves a line that does not fit, even one written in several pieces, to the next block 0ms
+ ✓ |@klisson/ide| src/run-view.test.ts > outputBlocks > cuts only a line longer than maxChars, and never inside a surrogate pair 0ms
+ ✓ |@klisson/ide| src/run-view.test.ts > outputBlocks > moves a whole surrogate pair to the next block when a stream changes 0ms
+ ✓ |@klisson/ide| src/run-view.test.ts > outputBlocks > keeps stream changes inside a block and across blocks 0ms
+ ✓ |@klisson/ide| src/run-view.test.ts > outputBlocks > changes no text, whatever the sizes (generated outputs) 146ms
+ ✓ |@klisson/ide| src/run-view.test.ts > OutputText > reuses the panel snapshot until decoded text changes 1ms
+ ✓ |@klisson/ide| src/run-view.test.ts > OutputText > gives the same segments a piece at a time as outputSegments gives at once 0ms
+ ✓ |@klisson/ide| src/run-view.test.ts > OutputText > hands out snapshots that later output does not change 0ms
+ ✓ |@klisson/browser-runtime| test/run.test.ts > runProgram: standard input (WEB-07) > gives the program its input byte for byte, then end of file 137ms
+ ✓ |@klisson/browser-runtime| test/run.test.ts > runProgram: standard input (WEB-07) > answers sequential scanf calls from the same input 108ms
+ ✓ |@klisson/toolchain| test/verify.test.ts > sha256Hex > matches Node's SHA-256 3ms
+ ✓ |@klisson/toolchain| test/verify.test.ts > loadVerifiedBundle > returns every file of a bundle that matches its pin 38ms
+ ✓ |@klisson/toolchain| test/verify.test.ts > loadVerifiedBundle > rejects a manifest that is not the pinned one, before downloading files 3ms
+ ✓ |@klisson/toolchain| test/verify.test.ts > loadVerifiedBundle > rejects a pinned manifest that is not valid 2ms
+ ✓ |@klisson/toolchain| test/verify.test.ts > loadVerifiedBundle > rejects a pinned manifest that is not JSON 2ms
+ ✓ |@klisson/toolchain| test/verify.test.ts > loadVerifiedBundle > rejects a manifest that describes another bundle 1ms
+ ✓ |@klisson/toolchain| test/verify.test.ts > loadVerifiedBundle > rejects a file whose content changed, without retrying 3ms
+ ✓ |@klisson/toolchain| test/verify.test.ts > loadVerifiedBundle > rejects truncated files after retrying, and oversized files at once 10ms
+ ✓ |@klisson/toolchain| test/verify.test.ts > loadVerifiedBundle > reports missing files as permanent and network failures as retryable 5ms
+ ✓ |@klisson/toolchain| test/verify.test.ts > BundleDownload > reports progress from the manifest to the last byte 5ms
+ ✓ |@klisson/toolchain| test/verify.test.ts > BundleDownload > retries an interrupted file by itself and reports the attempt 11ms
+ ✓ |@klisson/toolchain| test/cache.test.ts > BundleDownload with a store > stores the manifest and every verified file under the bundle ID 37ms
+ ✓ |@klisson/toolchain| test/cache.test.ts > BundleDownload with a store > loads a stored bundle without downloading anything 5ms
+ ✓ |@klisson/toolchain| test/cache.test.ts > BundleDownload with a store > downloads again only the stored files that changed, and replaces them 4ms
+ ✓ |@klisson/toolchain| test/cache.test.ts > BundleDownload with a store > ignores a stored manifest that is not the pinned one 4ms
+ ✓ |@klisson/toolchain| test/cache.test.ts > BundleDownload with a store > reads a stored file no further than the manifest's size for it 3ms
+ ✓ |@klisson/toolchain| test/cache.test.ts > BundleDownload with a store > downloads as usual when the store fails or its copy breaks while read 4ms
+ ✓ |@klisson/toolchain| test/cache.test.ts > BundleDownload with a store > never stores a manifest or a file that failed verification 2ms
+ ✓ |@klisson/toolchain| test/cache.test.ts > BundleDownload with a store > keeps a good stored copy when cancelled while reading it 3ms
+ ✓ |@klisson/toolchain| test/cache.test.ts > BundleDownload with a store > keeps bundles apart by ID 3ms
+ ✓ |@klisson/toolchain| test/cache.test.ts > cacheStorageStore > keeps files in its own cache, under reserved URLs per bundle ID and file 2ms
+ ✓ |@klisson/toolchain| test/cache.test.ts > cacheStorageStore > escapes bundle IDs and file names in its keys 0ms
+ ✓ |@klisson/toolchain| test/cache.test.ts > cacheStorageStore > fails without Cache Storage, and the loader then simply downloads 2ms
+ ✓ |@klisson/browser-runtime| test/run.test.ts > runProgram: standard input (WEB-07) > reads input larger than libc's buffer whole 108ms
+ ✓ |@klisson/toolchain| test/verify.test.ts > BundleDownload > waits longer before each automatic retry 122ms
+ ✓ |@klisson/toolchain| test/verify.test.ts > BundleDownload > can be cancelled, and a later load downloads only what is missing 54ms
+ ✓ |@klisson/toolchain| test/verify.test.ts > BundleDownload > stops waiting for a retry when cancelled 1ms
+ ✓ |@klisson/toolchain| test/verify.test.ts > BundleDownload > does not start when already cancelled, nor twice at once 11ms
+ ✓ |@klisson/browser-runtime| test/run.test.ts > runProgram: standard input (WEB-07) > lets the program only read its input: writing fails with EBADF, seeking with ESPIPE 103ms
+ ✓ |@klisson/toolchain| test/sysroot.test.ts > C sysroot > leaves out only the C++ standard library 36ms
+ ✓ |@klisson/toolchain| test/sysroot.test.ts > C sysroot > keeps the C library, the C runtime and the compiler's own headers 0ms
+ ✓ |@klisson/toolchain| test/sysroot.test.ts > C sysroot > copies every kept entry unchanged and in upstream order 33ms
+ ✓ |@klisson/browser-runtime| test/run.test.ts > runProgram: bounded output (WEB-07) > keeps the first bytes of a stream up to its limit and counts the rest 125ms
+ ✓ |@klisson/toolchain| test/activate.test.ts > createToolchainFetch > serves compiler modules and the sysroot under the names the toolchain uses 27ms
+ ✓ |@klisson/toolchain| test/activate.test.ts > createToolchainFetch > refuses every other request 2ms
+ ✓ |@klisson/toolchain| test/activate.test.ts > overlayFiles > returns the overlay's files after checking each one 3ms
+ ✓ |@klisson/toolchain| test/activate.test.ts > overlayFiles > refuses an archive with changed, extra or missing files 1ms
+ ✓ |@klisson/browser-runtime| test/run.test.ts > runProgram: bounded output (WEB-07) > bounds standard error separately 116ms
+ ✓ |@klisson/toolchain| test/serve.test.ts > pinnedBundleFiles > lists the manifest and the files it names 5ms
+ ✓ |@klisson/toolchain| test/serve.test.ts > pinnedBundleFiles > refuses a bundle whose manifest is not the pinned one 3ms
+ ✓ |@klisson/toolchain| test/serve.test.ts > pinnedBundleFiles > explains how to build a missing bundle 1ms
+ ✓ |@klisson/toolchain| test/serve.test.ts > serveBundleFiles (dev server) > serves a bundle file with its type and length 3ms
+ ✓ |@klisson/toolchain| test/serve.test.ts > serveBundleFiles (dev server) > answers 404 for anything the manifest does not list 2ms
+ ✓ |@klisson/toolchain| test/serve.test.ts > serveBundleFiles (dev server) > answers 404 with the reason when the built bundle is not the pinned one 3ms
+ ✓ |@klisson/toolchain| test/serve.test.ts > serveBundleFiles (dev server) > passes every other request on 1ms
+ ✓ |@klisson/toolchain| test/serve.test.ts > copyBundleFiles (build) > copies exactly the pinned bundle's files, byte for byte 2ms
+ ✓ |@klisson/toolchain| test/serve.test.ts > copyBundleFiles (build) > fails the build when the bundle is not the pinned one 1ms
+ ✓ |@klisson/toolchain| test/tar.test.ts > writeTar and readTar > round-trip files, with each directory before its contents 4ms
+ ✓ |@klisson/toolchain| test/tar.test.ts > writeTar and readTar > write the same bytes for the same files in any order 1ms
+ ✓ |@klisson/toolchain| test/tar.test.ts > writeTar and readTar > write archives that the system tar reads 6ms
+ ✓ |@klisson/toolchain| test/tar.test.ts > writeTar and readTar > joinTar rebuilds an archive from some of its entries, byte for byte 1ms
+ ✓ |@klisson/toolchain| test/tar.test.ts > writeTar and readTar > refuse unsafe paths, links, damaged headers and truncated archives 2ms
+ ✓ |@klisson/toolchain| test/tar.test.ts > writeTar and readTar > checks relative paths strictly 1ms
+ ✓ |@klisson/toolchain| test/manifest.test.ts > parseManifest > accepts a complete manifest 3ms
+ ✓ |@klisson/toolchain| test/manifest.test.ts > parseManifest > rejects other formats, versions, languages and targets 1ms
+ ✓ |@klisson/toolchain| test/manifest.test.ts > parseManifest > rejects unknown keys instead of ignoring them 0ms
+ ✓ |@klisson/toolchain| test/manifest.test.ts > parseManifest > rejects file names that are paths, and malformed sizes and digests 2ms
+ ✓ |@klisson/toolchain| test/manifest.test.ts > parseManifest > rejects incomplete or inconsistent file lists 1ms
+ ✓ |@klisson/toolchain| test/manifest.test.ts > parseManifest > rejects unsafe overlay paths 0ms
+ ✓ |@klisson/toolchain| test/packaging.test.ts > pinned bundle > was built for the installed @yowasp/clang, whose JavaScript runs it 2ms
+ ✓ |@klisson/toolchain| test/packaging.test.ts > yowaspAssets Vite plugin > points every toolchain file URL of @yowasp/clang at the verified fetch 2ms
+ ✓ |@klisson/toolchain| test/packaging.test.ts > yowaspAssets Vite plugin > fails the build when @yowasp/clang loads files differently 2ms
+ ✓ |@klisson/browser-runtime| test/run.test.ts > runProgram: bounded output (WEB-07) > keeps no more than the default 1 MiB of each stream 325ms
+ ✓ |@klisson/browser-runtime| test/run.test.ts > runProgram: bounded output (WEB-07) > reports each write as it happens, in order, with the counts so far 90ms
+ ✓ |@klisson/browser-runtime| test/run.test.ts > runProgram: bounded output (WEB-07) > keeps the output written before a trap, within the limit 110ms
+ ✓ |@klisson/browser-runtime| test/run.test.ts > runProgram: the memory limit (WEB-08) > gives the program a memory it imports, sized to what it needs to start 74ms
+ ✓ |@klisson/browser-runtime| test/run.test.ts > runProgram: the memory limit (WEB-08) > makes malloc return NULL at the limit, and the program goes on 195ms
+ ✓ |@klisson/browser-runtime| test/run.test.ts > runProgram: the memory limit (WEB-08) > allows 512 MiB by default 201ms
+ ✓ |@klisson/browser-runtime| test/run.test.ts > runProgram: the memory limit (WEB-08) > refuses to start a program whose stack and static data need more than the limit 497ms
+ ✓ |@klisson/browser-runtime| test/run.test.ts > runProgram: the memory limit (WEB-08) > rejects a memory limit that is not a whole number of pages 78ms
+ ✓ |@klisson/browser-runtime| test/run.test.ts > runProgram: the memory limit (WEB-08) > refuses a program that defines its own memory, which could not be limited 71ms
+ ✓ |@klisson/browser-runtime| test/run.test.ts > runProgram: the output limit (WEB-08) > stops a program that writes for ever once it has written as much as the limit allows 101ms
+ ✓ |@klisson/browser-runtime| test/run.test.ts > runProgram: the output limit (WEB-08) > stops a program writing for ever by default, after 50 MB, keeping the first 1 MiB 2950ms
+ ✓ |@klisson/browser-runtime| test/run.test.ts > runProgram: the output limit (WEB-08) > counts both streams together 110ms
+ ✓ |@klisson/browser-runtime| test/run.test.ts > runProgram: the output limit (WEB-08) > lets a program that writes exactly the limit finish normally 96ms
+ ✓ |@klisson/browser-runtime| test/run.test.ts > runProgram: the output limit (WEB-08) > stops a single huge write in its middle 118ms
+
+ Test Files  23 passed (23)
+      Tests  309 passed (309)
+   Start at  23:38:59
+   Duration  8.00s (tests 91%, import 6%, transform 2%, worker 1%)
+
+    Isolate  23 workers spawned · ~110ms startup each (spawn + environment, per file)
+             at least ~733ms faster with isolate: false — reuses workers across files instead of one per file
+

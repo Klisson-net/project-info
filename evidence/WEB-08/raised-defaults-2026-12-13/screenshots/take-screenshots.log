@@ -1,0 +1,29 @@
+chromium chromium 159.0.8154.6
+  run time limit reached after 30001 ms of real time
+  chromium/1-run-time-limit.png: Stopped the program: it ran for more than 30 seconds, its time limit. Press Run to start again.
+  output limit reached 2876 ms after "Running"
+  chromium/2-output-limit.png: Stopped the program: it wrote more than 50.0 MB of output, its output limit. Press Run to start again.
+  malloc gave 510 MiB, then NULL
+  chromium/3-memory-limit-malloc-null.png: Finished: exit code 0
+  run time limit reached after 30001 ms of real time
+  chromium/1-run-time-limit-dark.png: Stopped the program: it ran for more than 30 seconds, its time limit. Press Run to start again.
+  at 119 s of the page clock: Compiling main.c as C17
+  chromium/4-build-time-limit.png: Stopped compiling main.c: it took more than 120 seconds, the build time limit. Press Run to start again.
+firefox firefox 159.0
+  run time limit reached after 30006 ms of real time
+  firefox/1-run-time-limit.png: Stopped the program: it ran for more than 30 seconds, its time limit. Press Run to start again.
+  output limit reached 3675 ms after "Running"
+  firefox/2-output-limit.png: Stopped the program: it wrote more than 50.0 MB of output, its output limit. Press Run to start again.
+  malloc gave 510 MiB, then NULL
+  firefox/3-memory-limit-malloc-null.png: Finished: exit code 0
+  at 119 s of the page clock: Compiling main.c as C17
+  firefox/4-build-time-limit.png: Stopped compiling main.c: it took more than 120 seconds, the build time limit. Press Run to start again.
+webkit webkit 27.2
+  run time limit reached after 30005 ms of real time
+  webkit/1-run-time-limit.png: Stopped the program: it ran for more than 30 seconds, its time limit. Press Run to start again.
+  output limit reached 2296 ms after "Running"
+  webkit/2-output-limit.png: Stopped the program: it wrote more than 50.0 MB of output, its output limit. Press Run to start again.
+  malloc gave 510 MiB, then NULL
+  webkit/3-memory-limit-malloc-null.png: Finished: exit code 0
+  at 119 s of the page clock: Compiling main.c as C17
+  webkit/4-build-time-limit.png: Stopped compiling main.c: it took more than 120 seconds, the build time limit. Press Run to start again.

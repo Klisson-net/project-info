@@ -1,0 +1,23 @@
+
+Running 12 tests using 2 workers
+
+  ✓   1 [chromium] › e2e/limits.e2e.ts:126:1 › an infinite loop is stopped by the run time limit, and the source, input and output stay (11.4s)
+  ✓   2 [firefox] › e2e/limits.e2e.ts:126:1 › an infinite loop is stopped by the run time limit, and the source, input and output stay (10.5s)
+[chromium] output limit {"runMs":3398,"longestMainThreadPauseMs":36}
+  ✓   3 [chromium] › e2e/limits.e2e.ts:181:1 › endless output is stopped by the output limit, the page says what was kept, and stays usable (9.3s)
+[firefox] output limit {"runMs":3988,"longestMainThreadPauseMs":19}
+  ✓   4 [firefox] › e2e/limits.e2e.ts:181:1 › endless output is stopped by the output limit, the page says what was kept, and stays usable (10.9s)
+[chromium] memory limit: malloc gave 510 MiB, then NULL
+  ✓   5 [chromium] › e2e/limits.e2e.ts:229:1 › a program's memory stops growing at its memory limit, and malloc says so (5.6s)
+[firefox] memory limit: malloc gave 510 MiB, then NULL
+  ✓   6 [firefox] › e2e/limits.e2e.ts:229:1 › a program's memory stops growing at its memory limit, and malloc says so (7.0s)
+  ✓   7 [chromium] › e2e/limits.e2e.ts:251:1 › a build longer than its time limit ends with its compiler worker, and the next run starts a new one (11.2s)
+  ✓   8 [firefox] › e2e/limits.e2e.ts:251:1 › a build longer than its time limit ends with its compiler worker, and the next run starts a new one (10.2s)
+  ✓   9 [webkit] › e2e/limits.e2e.ts:126:1 › an infinite loop is stopped by the run time limit, and the source, input and output stay (8.9s)
+[webkit] output limit {"runMs":2893,"longestMainThreadPauseMs":28}
+  ✓  10 [webkit] › e2e/limits.e2e.ts:181:1 › endless output is stopped by the output limit, the page says what was kept, and stays usable (8.5s)
+[webkit] memory limit: malloc gave 510 MiB, then NULL
+  ✓  11 [webkit] › e2e/limits.e2e.ts:229:1 › a program's memory stops growing at its memory limit, and malloc says so (5.2s)
+  ✓  12 [webkit] › e2e/limits.e2e.ts:251:1 › a build longer than its time limit ends with its compiler worker, and the next run starts a new one (11.0s)
+
+  12 passed (1.5m)

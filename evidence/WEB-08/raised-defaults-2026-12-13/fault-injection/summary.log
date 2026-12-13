@@ -1,0 +1,16 @@
+== E5: the run clock never starts
+   caught (test failed, exit 1)
+     ✘  1 [chromium] › e2e/limits.e2e.ts:126:1 › an infinite loop is stopped by the run time limit, and the source, input and output stay (11.2s)
+       Error: expect(locator).toHaveText(expected) failed
+       Expected: "Stopped the program: it ran for more than 30 seconds, its time limit. Press Run to start again."
+       Received: "Running"
+     1 failed
+== E6: the run clock fires one second early
+   caught (test failed, exit 1)
+     ✘  1 [chromium] › e2e/limits.e2e.ts:126:1 › an infinite loop is stopped by the run time limit, and the source, input and output stay (10.7s)
+       Error: expect(locator).toHaveText(expected) failed
+       Expected: "Running"
+       Received: "Stopped the program: it ran for more than 30 seconds, its time limit. Press Run to start again."
+     1 failed
+source restored: sha256 b0b20e6c9b852e542b94d7270d8e2244bde299e9dbed16c2fd717fe665e17697
+clean build restored

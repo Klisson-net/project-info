@@ -1,0 +1,74 @@
+[
+  {
+    "engine": "chromium",
+    "scheme": "light",
+    "limit": "run-time 30 s (real time)",
+    "ranMs": 30001
+  },
+  {
+    "engine": "chromium",
+    "limit": "output 50 MB",
+    "runningMs": 2876
+  },
+  {
+    "engine": "chromium",
+    "limit": "memory 512 MiB",
+    "said": "malloc gave 510 MiB, then NULL"
+  },
+  {
+    "engine": "chromium",
+    "scheme": "dark",
+    "limit": "run-time 30 s (real time)",
+    "ranMs": 30001
+  },
+  {
+    "engine": "chromium",
+    "limit": "build-time 120 s (page clock)",
+    "at119s": "Compiling main.c as C17",
+    "at120s": "limit"
+  },
+  {
+    "engine": "firefox",
+    "scheme": "light",
+    "limit": "run-time 30 s (real time)",
+    "ranMs": 30006
+  },
+  {
+    "engine": "firefox",
+    "limit": "output 50 MB",
+    "runningMs": 3675
+  },
+  {
+    "engine": "firefox",
+    "limit": "memory 512 MiB",
+    "said": "malloc gave 510 MiB, then NULL"
+  },
+  {
+    "engine": "firefox",
+    "limit": "build-time 120 s (page clock)",
+    "at119s": "Compiling main.c as C17",
+    "at120s": "limit"
+  },
+  {
+    "engine": "webkit",
+    "scheme": "light",
+    "limit": "run-time 30 s (real time)",
+    "ranMs": 30005
+  },
+  {
+    "engine": "webkit",
+    "limit": "output 50 MB",
+    "runningMs": 2296
+  },
+  {
+    "engine": "webkit",
+    "limit": "memory 512 MiB",
+    "said": "malloc gave 510 MiB, then NULL"
+  },
+  {
+    "engine": "webkit",
+    "limit": "build-time 120 s (page clock)",
+    "at119s": "Compiling main.c as C17",
+    "at120s": "limit"
+  }
+]

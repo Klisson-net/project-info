@@ -1,0 +1,372 @@
+﻿2026-12-13T03:00:03.3738710Z Current runner version: '2.338.2'
+2026-12-13T03:00:03.3757120Z ##[group]Runner Image Provisioner
+2026-12-13T03:00:03.3757600Z Hosted Compute Agent
+2026-12-13T03:00:03.3757960Z Version: 20261111.635
+2026-12-13T03:00:03.3758450Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-13T03:00:03.3758960Z Build Date: 2026-11-11T01:49:01Z
+2026-12-13T03:00:03.3759380Z Worker ID: {1c0c6b53-d4be-444a-8ecc-76e19ceecc2e}
+2026-12-13T03:00:03.3759890Z Region: westus
+2026-12-13T03:00:03.3760230Z Cloud: MacCloud
+2026-12-13T03:00:03.3760580Z ##[endgroup]
+2026-12-13T03:00:03.3761430Z ##[group]Operating System
+2026-12-13T03:00:03.3761840Z macOS
+2026-12-13T03:00:03.3762250Z 26.7.3
+2026-12-13T03:00:03.3762630Z 25G342
+2026-12-13T03:00:03.3762960Z ##[endgroup]
+2026-12-13T03:00:03.3763350Z ##[group]Runner Image
+2026-12-13T03:00:03.3763810Z Image: macos-26-arm64
+2026-12-13T03:00:03.3764180Z Version: 20261207.0551.1
+2026-12-13T03:00:03.3765090Z Included Software: https://github.com/actions/runner-images/blob/macos-26-arm64/20261207.0551/images/macos/macos-26-arm64-Readme.md
+2026-12-13T03:00:03.3766120Z Image Release: https://github.com/actions/runner-images/releases/tag/macos-26-arm64%2F20261207.0551
+2026-12-13T03:00:03.3767120Z ##[endgroup]
+2026-12-13T03:00:03.3767810Z ##[group]GITHUB_TOKEN Permissions
+2026-12-13T03:00:03.3768820Z Contents: read
+2026-12-13T03:00:03.3769180Z Metadata: read
+2026-12-13T03:00:03.3769640Z ##[endgroup]
+2026-12-13T03:00:03.3771110Z Secret source: Actions
+2026-12-13T03:00:03.3771660Z Cache mode: write
+2026-12-13T03:00:03.3772080Z Prepare workflow directory
+2026-12-13T03:00:03.3973380Z Prepare all required actions
+2026-12-13T03:00:03.4016620Z Getting action download info
+2026-12-13T03:00:03.8501370Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-13T03:00:04.1877870Z Download action repository 'pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115' (SHA:73e46992e05b19abd31f2f3c20e0e7370d762115)
+2026-12-13T03:00:04.6194690Z Download action repository 'actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce' (SHA:8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce)
+2026-12-13T03:00:05.0502460Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-13T03:00:05.2243150Z Complete job name: Browser tests in WebKit on macOS
+2026-12-13T03:00:05.2813850Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-13T03:00:05.2814940Z with:
+2026-12-13T03:00:05.2815490Z   persist-credentials: false
+2026-12-13T03:00:05.2816170Z   repository: Klisson-net/website_ide
+2026-12-13T03:00:05.2822590Z   token: ***
+2026-12-13T03:00:05.2823320Z   ssh-strict: true
+2026-12-13T03:00:05.2823900Z   ssh-user: git
+2026-12-13T03:00:05.2824450Z   clean: true
+2026-12-13T03:00:05.2825030Z   sparse-checkout-cone-mode: true
+2026-12-13T03:00:05.2825720Z   fetch-depth: 1
+2026-12-13T03:00:05.2826290Z   fetch-tags: false
+2026-12-13T03:00:05.2826870Z   show-progress: true
+2026-12-13T03:00:05.2827480Z   lfs: false
+2026-12-13T03:00:05.2828020Z   submodules: false
+2026-12-13T03:00:05.2828600Z   set-safe-directory: true
+2026-12-13T03:00:05.2829270Z   allow-unsafe-pr-checkout: false
+2026-12-13T03:00:05.2830090Z ##[endgroup]
+2026-12-13T03:00:05.6837900Z Syncing repository: Klisson-net/website_ide
+2026-12-13T03:00:05.6839760Z ##[group]Getting Git version info
+2026-12-13T03:00:05.6865300Z Working directory is '/Users/runner/work/website_ide/website_ide'
+2026-12-13T03:00:05.6866930Z [command]/opt/homebrew/bin/git version
+2026-12-13T03:00:05.7080040Z git version 2.56.1
+2026-12-13T03:00:05.7091070Z ##[endgroup]
+2026-12-13T03:00:05.7096160Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/8cf2f645-5151-41d6-aa5a-85f20e363e08/.gitconfig'
+2026-12-13T03:00:05.7100360Z Temporarily overriding HOME='/Users/runner/work/_temp/8cf2f645-5151-41d6-aa5a-85f20e363e08' before making global git config changes
+2026-12-13T03:00:05.7102210Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T03:00:05.7104410Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/website_ide/website_ide
+2026-12-13T03:00:05.7220110Z Deleting the contents of '/Users/runner/work/website_ide/website_ide'
+2026-12-13T03:00:05.7222160Z ##[group]Determining repository object format
+2026-12-13T03:00:05.7223360Z Detected SHA-256 repository object format
+2026-12-13T03:00:05.7224810Z ##[endgroup]
+2026-12-13T03:00:05.7226070Z ##[group]Initializing the repository
+2026-12-13T03:00:05.7228530Z [command]/opt/homebrew/bin/git init --object-format=sha256 /Users/runner/work/website_ide/website_ide
+2026-12-13T03:00:05.7498140Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-13T03:00:05.7499680Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-13T03:00:05.7500860Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-13T03:00:05.7501940Z hint: call:
+2026-12-13T03:00:05.7502500Z hint:
+2026-12-13T03:00:05.7503270Z hint: 	git config --global init.defaultBranch <name>
+2026-12-13T03:00:05.7505000Z hint:
+2026-12-13T03:00:05.7505750Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-13T03:00:05.7507010Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-13T03:00:05.7508060Z hint:
+2026-12-13T03:00:05.7508680Z hint: 	git branch -m <name>
+2026-12-13T03:00:05.7509330Z hint:
+2026-12-13T03:00:05.7510290Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-13T03:00:05.7511670Z Initialized empty Git repository in /Users/runner/work/website_ide/website_ide/.git/
+2026-12-13T03:00:05.7518050Z [command]/opt/homebrew/bin/git remote add origin https://github.com/Klisson-net/website_ide
+2026-12-13T03:00:05.7598750Z ##[endgroup]
+2026-12-13T03:00:05.7600050Z ##[group]Disabling automatic garbage collection
+2026-12-13T03:00:05.7601420Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+2026-12-13T03:00:05.7689590Z ##[endgroup]
+2026-12-13T03:00:05.7690550Z ##[group]Setting up auth
+2026-12-13T03:00:05.7691460Z Removing SSH command configuration
+2026-12-13T03:00:05.7693000Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T03:00:05.7755890Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T03:00:05.8977330Z Removing HTTP extra header
+2026-12-13T03:00:05.8981680Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T03:00:05.9057000Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T03:00:05.9960610Z Removing includeIf entries pointing to credentials config files
+2026-12-13T03:00:05.9963690Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T03:00:06.0054420Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T03:00:06.2449450Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/_temp/git-credentials-0adfca5f-d326-4b8c-a5b8-d202668a27f7.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-13T03:00:06.2609610Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/Users/runner/work/website_ide/website_ide/.git.path /Users/runner/work/_temp/git-credentials-0adfca5f-d326-4b8c-a5b8-d202668a27f7.config
+2026-12-13T03:00:06.2613830Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/Users/runner/work/website_ide/website_ide/.git/worktrees/*.path /Users/runner/work/_temp/git-credentials-0adfca5f-d326-4b8c-a5b8-d202668a27f7.config
+2026-12-13T03:00:06.2619910Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-0adfca5f-d326-4b8c-a5b8-d202668a27f7.config
+2026-12-13T03:00:06.2625940Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-0adfca5f-d326-4b8c-a5b8-d202668a27f7.config
+2026-12-13T03:00:06.2628910Z ##[endgroup]
+2026-12-13T03:00:06.2629930Z ##[group]Fetching the repository
+2026-12-13T03:00:06.2631940Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +447836aae4149fbb86a7d8e8cc704ee014d13209450fe91e40442ebc124aa03d:refs/remotes/pull/21/merge
+2026-12-13T03:00:06.7775580Z From https://github.com/Klisson-net/website_ide
+2026-12-13T03:00:06.7777800Z  * [new ref]         447836aae4149fbb86a7d8e8cc704ee014d13209450fe91e40442ebc124aa03d -> pull/21/merge
+2026-12-13T03:00:06.7779780Z ##[endgroup]
+2026-12-13T03:00:06.7780340Z ##[group]Determining the checkout info
+2026-12-13T03:00:06.7780970Z ##[endgroup]
+2026-12-13T03:00:06.7784510Z [command]/opt/homebrew/bin/git sparse-checkout disable
+2026-12-13T03:00:06.7873920Z [command]/opt/homebrew/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-13T03:00:06.7943380Z ##[group]Checking out the ref
+2026-12-13T03:00:06.7946180Z [command]/opt/homebrew/bin/git checkout --progress --force refs/remotes/pull/21/merge
+2026-12-13T03:00:06.8647620Z HEAD is now at 447836a Merge 49d0ea767fd82f339afeae5c3069a45cc9a4482022376c534f8c73de248c64d9 into 0a0ecda40e83fd15ec4a84499534c4d5bd13c23539944733da773223843a1526
+2026-12-13T03:00:06.8961140Z ##[endgroup]
+2026-12-13T03:00:06.9275780Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-12-13T03:00:06.9366330Z 447836aae4149fbb86a7d8e8cc704ee014d13209450fe91e40442ebc124aa03d
+2026-12-13T03:00:06.9384490Z ##[group]Removing auth
+2026-12-13T03:00:06.9394540Z Removing SSH command configuration
+2026-12-13T03:00:06.9399420Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T03:00:06.9443480Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T03:00:07.0630340Z Removing HTTP extra header
+2026-12-13T03:00:07.0732890Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T03:00:07.1037040Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T03:00:07.1676620Z Removing includeIf entries pointing to credentials config files
+2026-12-13T03:00:07.1677670Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T03:00:07.1736710Z includeif.gitdir:/Users/runner/work/website_ide/website_ide/.git.path
+2026-12-13T03:00:07.1774910Z includeif.gitdir:/Users/runner/work/website_ide/website_ide/.git/worktrees/*.path
+2026-12-13T03:00:07.1779490Z includeif.gitdir:/github/workspace/.git.path
+2026-12-13T03:00:07.1804100Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-13T03:00:07.1835090Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/website_ide/website_ide/.git.path
+2026-12-13T03:00:07.1836110Z /Users/runner/work/_temp/git-credentials-0adfca5f-d326-4b8c-a5b8-d202668a27f7.config
+2026-12-13T03:00:07.1837940Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/Users/runner/work/website_ide/website_ide/.git.path \/Users\/runner\/work\/_temp\/git\-credentials\-0adfca5f\-d326\-4b8c\-a5b8\-d202668a27f7\.config
+2026-12-13T03:00:07.1893190Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/website_ide/website_ide/.git/worktrees/*.path
+2026-12-13T03:00:07.1945260Z /Users/runner/work/_temp/git-credentials-0adfca5f-d326-4b8c-a5b8-d202668a27f7.config
+2026-12-13T03:00:07.1951840Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/Users/runner/work/website_ide/website_ide/.git/worktrees/*.path \/Users\/runner\/work\/_temp\/git\-credentials\-0adfca5f\-d326\-4b8c\-a5b8\-d202668a27f7\.config
+2026-12-13T03:00:07.2016880Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-13T03:00:07.2076600Z /github/runner_temp/git-credentials-0adfca5f-d326-4b8c-a5b8-d202668a27f7.config
+2026-12-13T03:00:07.2083340Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-0adfca5f\-d326\-4b8c\-a5b8\-d202668a27f7\.config
+2026-12-13T03:00:07.2149820Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-13T03:00:07.2207260Z /github/runner_temp/git-credentials-0adfca5f-d326-4b8c-a5b8-d202668a27f7.config
+2026-12-13T03:00:07.2211220Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-0adfca5f\-d326\-4b8c\-a5b8\-d202668a27f7\.config
+2026-12-13T03:00:07.2276370Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T03:00:07.3022130Z Removing credentials config '/Users/runner/work/_temp/git-credentials-0adfca5f-d326-4b8c-a5b8-d202668a27f7.config'
+2026-12-13T03:00:07.3028040Z ##[endgroup]
+2026-12-13T03:00:07.3226480Z ##[group]Run pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+2026-12-13T03:00:07.3226860Z with:
+2026-12-13T03:00:07.3227070Z   dest: ~/setup-pnpm
+2026-12-13T03:00:07.3227270Z   run_install: null
+2026-12-13T03:00:07.3227450Z   cache: false
+2026-12-13T03:00:07.3227660Z   cache_dependency_path: pnpm-lock.yaml
+2026-12-13T03:00:07.3227930Z   package_json_file: package.json
+2026-12-13T03:00:07.3228180Z   standalone: false
+2026-12-13T03:00:07.3228380Z ##[endgroup]
+2026-12-13T03:00:07.4857600Z ##[group]Running self-installer...
+2026-12-13T03:00:09.2553670Z 
+2026-12-13T03:00:09.2674070Z added 2 packages, and audited 3 packages in 1s
+2026-12-13T03:00:09.2675010Z 
+2026-12-13T03:00:09.2995410Z found 0 vulnerabilities
+2026-12-13T03:00:09.4829580Z Checking for updates...
+2026-12-13T03:00:09.7468880Z Switching pnpm from v12.17.0 to v12.26.0...
+2026-12-13T03:00:10.5716540Z Downloading @pnpm/exe.darwin-arm64@12.26.0: 0.00 B/23.88 MB
+2026-12-13T03:00:10.8241750Z Packages are cloned from the content-addressable store to the virtual store.
+2026-12-13T03:00:10.8245730Z   Content-addressable store is at: /Users/runner/setup-pnpm/node_modules/.bin/store/v11
+2026-12-13T03:00:10.8360020Z   Virtual store is at:             node_modules/.bin/global/v11/119b-18f0b0f356133220-0/node_modules/.pnpm
+2026-12-13T03:00:11.3094710Z .../global/v11/119b-18f0b0f356133220-0   | Progress: resolved 2, reused 0, downloaded 2, added 2, done
+2026-12-13T03:00:11.4541510Z Successfully updated pnpm to v12.26.0
+2026-12-13T03:00:11.4607050Z ##[endgroup]
+2026-12-13T03:00:11.4702380Z Installation Completed!
+2026-12-13T03:00:11.4971530Z ##[group]Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+2026-12-13T03:00:11.4972250Z with:
+2026-12-13T03:00:11.4972480Z   node-version-file: .nvmrc
+2026-12-13T03:00:11.4972830Z   cache: pnpm
+2026-12-13T03:00:11.4973120Z   check-latest: false
+2026-12-13T03:00:11.4973360Z   allow-alpha: false
+2026-12-13T03:00:11.4978170Z   token: ***
+2026-12-13T03:00:11.4978870Z   package-manager-cache: true
+2026-12-13T03:00:11.4979870Z env:
+2026-12-13T03:00:11.4980850Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-13T03:00:11.4981510Z ##[endgroup]
+2026-12-13T03:00:11.7974360Z Node version file is not JSON file
+2026-12-13T03:00:11.7980440Z Node version file is not TOML file
+2026-12-13T03:00:11.7981080Z Resolved .nvmrc as 26.14.0
+2026-12-13T03:00:11.8011470Z Attempting to download 26.14.0...
+2026-12-13T03:00:12.6610870Z Acquiring 26.14.0 - arm64 from https://github.com/actions/node-versions/releases/download/26.14.0-46561881984/node-26.14.0-darwin-arm64.tar.gz
+2026-12-13T03:00:13.4838640Z Extracting ...
+2026-12-13T03:00:13.5119060Z [command]/usr/bin/tar xz --strip 1 -C /Users/runner/work/_temp/f5dba967-c1fe-4eff-b44f-77ea0f6b9537 -f /Users/runner/work/_temp/7a740397-f7df-47cb-a097-a24d3fd760e3
+2026-12-13T03:00:15.3912470Z Adding to the cache ...
+2026-12-13T03:00:18.2538490Z ##[group]Environment details
+2026-12-13T03:00:18.8098330Z node: v26.14.0
+2026-12-13T03:00:18.8107220Z npm: 11.21.3
+2026-12-13T03:00:18.8109610Z yarn: 1.22.22
+2026-12-13T03:00:18.8113280Z ##[endgroup]
+2026-12-13T03:00:18.8129710Z [command]/Users/runner/setup-pnpm/node_modules/.bin/bin/pnpm store path --silent
+2026-12-13T03:00:18.9016810Z /Users/runner/setup-pnpm/node_modules/.bin/store/v11
+2026-12-13T03:00:19.0663940Z Cache hit for: node-cache-macOS-arm64-pnpm-fa7ddbf935ce326d07d1ffa7bc44c71e82926e7e3ed88999eb83e0ab30936e0c
+2026-12-13T03:00:20.2631120Z Received 54525952 of 161670785 (33.7%), 51.8 MBs/sec
+2026-12-13T03:00:21.2806550Z Received 134217728 of 161670785 (83.0%), 63.3 MBs/sec
+2026-12-13T03:00:21.8329170Z Received 161670785 of 161670785 (100.0%), 59.9 MBs/sec
+2026-12-13T03:00:21.8460900Z Cache Size: ~154 MB (161670785 B)
+2026-12-13T03:00:21.8569120Z [command]/opt/homebrew/bin/gtar -xf /Users/runner/work/_temp/4351323b-d632-47f4-b628-2900f5d9123e/cache.tzst -P -C /Users/runner/work/website_ide/website_ide --delay-directory-restore --use-compress-program unzstd
+2026-12-13T03:00:24.9072130Z Cache restored successfully
+2026-12-13T03:00:24.9114550Z Cache restored from key: node-cache-macOS-arm64-pnpm-fa7ddbf935ce326d07d1ffa7bc44c71e82926e7e3ed88999eb83e0ab30936e0c
+2026-12-13T03:00:24.9394960Z ##[group]Run pnpm install --frozen-lockfile
+2026-12-13T03:00:24.9395480Z [36;1mpnpm install --frozen-lockfile[0m
+2026-12-13T03:00:24.9456880Z shell: /bin/bash -e {0}
+2026-12-13T03:00:24.9457290Z env:
+2026-12-13T03:00:24.9457640Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-13T03:00:24.9457960Z ##[endgroup]
+2026-12-13T03:00:25.3644460Z Progress: resolved 1, reused 0, downloaded 0, added 0
+2026-12-13T03:00:26.6613650Z Progress: resolved 184, reused 184, downloaded 0, added 184, done
+2026-12-13T03:00:26.6614880Z Packages: +184 (100% reused)
+2026-12-13T03:00:26.6620120Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+2026-12-13T03:00:26.6997340Z 
+2026-12-13T03:00:26.6999460Z ✓ Lockfile passes supply-chain policies
+2026-12-13T03:00:26.7000570Z · Lockfile is up to date, resolution step is skipped
+2026-12-13T03:00:26.7000940Z 
+2026-12-13T03:00:26.7001440Z Done in 1.6s using pnpm v12.26.0
+2026-12-13T03:00:26.7144480Z ##[group]Run pnpm build
+2026-12-13T03:00:26.7144810Z [36;1mpnpm build[0m
+2026-12-13T03:00:26.7185720Z shell: /bin/bash -e {0}
+2026-12-13T03:00:26.7186030Z env:
+2026-12-13T03:00:26.7186420Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-13T03:00:26.7186910Z ##[endgroup]
+2026-12-13T03:00:26.8207370Z $ pnpm --recursive build
+2026-12-13T03:00:26.9538320Z $ node scripts/build.ts
+2026-12-13T03:00:36.4338480Z Wrote 42 files and manifest.json to dist/ (clang version 21.1.4 (https://github.com/YoWASP/llvm-project c37f6c36d202f1454181a98a68fda9fb44b45671)).
+2026-12-13T03:00:36.4911260Z $ node scripts/bundle.ts && vite build --config check/vite.config.ts
+2026-12-13T03:00:36.8534630Z Bundle c-yowasp-clang-21.1.4-3-94b5b02c2e4b (manifest SHA-256 c0f1019eebfe95b09c7e61d2612a1b4ff78f17f436bfd2b37964b2a0bb608894)
+2026-12-13T03:00:39.5531080Z   llvm.core.wasm     72.7 MB  gzip  22.1 MB
+2026-12-13T03:00:39.5632920Z   llvm.core2.wasm     0.0 MB  gzip   0.0 MB
+2026-12-13T03:00:39.5749830Z   llvm.core3.wasm     0.0 MB  gzip   0.0 MB
+2026-12-13T03:00:39.5775330Z   llvm.core4.wasm     0.0 MB  gzip   0.0 MB
+2026-12-13T03:00:39.8571030Z   sysroot-c.tar      11.0 MB  gzip   1.4 MB
+2026-12-13T03:00:39.8681650Z   c23-compat.tar      0.3 MB  gzip   0.1 MB
+2026-12-13T03:00:39.8693830Z   NOTICES.txt         0.1 MB  gzip   0.0 MB
+2026-12-13T03:00:39.8697640Z   C sysroot: 539 of 2462 upstream entries; 1923 C++-only entries left out
+2026-12-13T03:00:39.8698210Z   Total gzip 23.6 MB (budget 30.0 MB)
+2026-12-13T03:00:40.1891070Z [36mvite v8.4.1 [32mbuilding client environment for production...[36m[39m
+2026-12-13T03:00:40.1972050Z transforming...
+2026-12-13T03:00:40.2314150Z [33m[plugin rolldown:vite-resolve] Module "node:fs/promises" has been externalized for browser compatibility, imported by "/Users/runner/work/website_ide/website_ide/node_modules/.pnpm/@yowasp+clang@21.1.4-3/node_modules/@yowasp/clang/gen/bundle.js". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.[39m
+2026-12-13T03:00:40.2479720Z ✓ 4 modules transformed.
+2026-12-13T03:00:40.3161240Z rendering chunks...
+2026-12-13T03:00:40.3205360Z computing gzip size...
+2026-12-13T03:00:40.3219590Z dist/check/assets/__vite-browser-external-yD1Qrnfe.js    0.10 kB
+2026-12-13T03:00:40.3308410Z dist/check/index.html                                    1.49 kB │ gzip: 0.71 kB
+2026-12-13T03:00:40.3309700Z dist/check/assets/worker-DxKg0F3t.js                    30.10 kB
+2026-12-13T03:00:40.3310470Z dist/check/assets/bundle-C1ZPyQim.js                   109.67 kB
+2026-12-13T03:00:40.3311350Z dist/check/assets/index-BMeXj9nC.js                      2.47 kB │ gzip: 1.18 kB
+2026-12-13T03:00:40.3311720Z 
+2026-12-13T03:00:40.3314640Z [32m✓ built in 132ms[39m
+2026-12-13T03:00:40.3575560Z $ vite build
+2026-12-13T03:00:40.5549270Z [36mvite v8.4.1 [32mbuilding client environment for production...[36m[39m
+2026-12-13T03:00:40.5619030Z transforming...
+2026-12-13T03:00:40.6005290Z [33m[plugin rolldown:vite-resolve] Module "node:fs/promises" has been externalized for browser compatibility, imported by "/Users/runner/work/website_ide/website_ide/node_modules/.pnpm/@yowasp+clang@21.1.4-3/node_modules/@yowasp/clang/gen/bundle.js". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.[39m
+2026-12-13T03:00:40.6243750Z ✓ 35 modules transformed.
+2026-12-13T03:00:40.6625950Z rendering chunks...
+2026-12-13T03:00:40.7493810Z computing gzip size...
+2026-12-13T03:00:40.7525340Z dist/assets/__vite-browser-external-yD1Qrnfe.js    0.10 kB
+2026-12-13T03:00:40.7526480Z dist/index.html                                    0.86 kB │ gzip:  0.47 kB
+2026-12-13T03:00:40.7527310Z dist/assets/compiler-worker-Be1Yysw0.js           12.18 kB
+2026-12-13T03:00:40.7527950Z dist/assets/runner-worker-CwyFkogM.js             16.11 kB
+2026-12-13T03:00:40.7528580Z dist/assets/bundle-C1ZPyQim.js                   109.67 kB
+2026-12-13T03:00:40.7531030Z dist/assets/index-D0HApVHv.css                     1.56 kB │ gzip:  0.72 kB
+2026-12-13T03:00:40.7531980Z dist/assets/index-csEN0IVE.js                    231.21 kB │ gzip: 72.90 kB
+2026-12-13T03:00:40.7532370Z 
+2026-12-13T03:00:40.7532720Z [32m✓ built in 197ms[39m
+2026-12-13T03:00:40.7828400Z ##[group]Run pnpm --filter @klisson/ide exec playwright install webkit
+2026-12-13T03:00:40.7829110Z [36;1mpnpm --filter @klisson/ide exec playwright install webkit[0m
+2026-12-13T03:00:40.7869960Z shell: /bin/bash -e {0}
+2026-12-13T03:00:40.7870250Z env:
+2026-12-13T03:00:40.7870500Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-13T03:00:40.7870850Z ##[endgroup]
+2026-12-13T03:00:41.3121820Z Downloading WebKit 27.2 (playwright webkit v2388) from https://cdn.playwright.dev/dbazure/download/playwright/builds/webkit/2388/webkit-mac-26-arm64.zip
+2026-12-13T03:00:41.7683570Z |                                                                                |   0% of 81.8 MiB
+2026-12-13T03:00:41.9713220Z |■■■■■■■■                                                                        |  10% of 81.8 MiB
+2026-12-13T03:00:42.0154370Z |■■■■■■■■■■■■■■■■                                                                |  20% of 81.8 MiB
+2026-12-13T03:00:42.0730160Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 81.8 MiB
+2026-12-13T03:00:42.1038800Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 81.8 MiB
+2026-12-13T03:00:42.1661870Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 81.8 MiB
+2026-12-13T03:00:42.2139220Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 81.8 MiB
+2026-12-13T03:00:42.2550110Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 81.8 MiB
+2026-12-13T03:00:42.2933660Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 81.8 MiB
+2026-12-13T03:00:42.3453070Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 81.8 MiB
+2026-12-13T03:00:42.3877320Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 81.8 MiB
+2026-12-13T03:00:48.0186320Z WebKit 27.2 (playwright webkit v2388) downloaded to /Users/runner/Library/Caches/ms-playwright/webkit-2388
+2026-12-13T03:00:48.0191650Z Downloading FFmpeg (playwright ffmpeg v1013) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1013/ffmpeg-mac-arm64.zip
+2026-12-13T03:00:48.3965180Z |                                                                                |   0% of 1.4 MiB
+2026-12-13T03:00:48.4182520Z |■■■■■■■■                                                                        |  10% of 1.4 MiB
+2026-12-13T03:00:48.4307340Z |■■■■■■■■■■■■■■■■                                                                |  20% of 1.4 MiB
+2026-12-13T03:00:48.4408550Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 1.4 MiB
+2026-12-13T03:00:48.4511000Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  41% of 1.4 MiB
+2026-12-13T03:00:48.4611940Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 1.4 MiB
+2026-12-13T03:00:48.4713580Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 1.4 MiB
+2026-12-13T03:00:48.4815100Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 1.4 MiB
+2026-12-13T03:00:48.4916820Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 1.4 MiB
+2026-12-13T03:00:48.4939700Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 1.4 MiB
+2026-12-13T03:00:48.4941440Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 1.4 MiB
+2026-12-13T03:00:48.4957120Z FFmpeg (playwright ffmpeg v1013) downloaded to /Users/runner/Library/Caches/ms-playwright/ffmpeg-1013
+2026-12-13T03:00:48.5962900Z ##[group]Run pnpm test:e2e --project=webkit
+2026-12-13T03:00:48.5963330Z [36;1mpnpm test:e2e --project=webkit[0m
+2026-12-13T03:00:48.6028800Z shell: /bin/bash -e {0}
+2026-12-13T03:00:48.6029410Z env:
+2026-12-13T03:00:48.6029830Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-13T03:00:48.6229610Z ##[endgroup]
+2026-12-13T03:00:48.7139510Z $ pnpm --recursive --workspace-concurrency=1 --no-bail test:e2e --project=webkit
+2026-12-13T03:00:48.7831270Z ##[group]@klisson/toolchain : test:e2e packages/toolchain
+2026-12-13T03:00:48.7831940Z $ playwright test --project=webkit
+2026-12-13T03:00:50.5508440Z 
+2026-12-13T03:00:50.5510790Z Running 10 tests using 1 worker
+2026-12-13T03:00:50.5511410Z 
+2026-12-13T03:00:59.1935180Z   ✓   1 [webkit] › e2e/bundle.e2e.ts:138:1 › a clean browser downloads and verifies the pinned C bundle, then builds C with it (7.0s)
+2026-12-13T03:01:02.9365640Z   ✓   2 [webkit] › e2e/bundle.e2e.ts:187:1 › a corrupted file is rejected and the compiler never starts (3.7s)
+2026-12-13T03:01:07.1989920Z   ✓   3 [webkit] › e2e/bundle.e2e.ts:209:1 › a truncated file is retried, then rejected (4.2s)
+2026-12-13T03:01:07.6443910Z   ✓   4 [webkit] › e2e/bundle.e2e.ts:221:1 › a changed manifest is rejected before any file is downloaded (429ms)
+2026-12-13T03:01:07.9894270Z   ✓   5 [webkit] › e2e/bundle.e2e.ts:232:1 › a missing bundle is reported as a download failure (334ms)
+2026-12-13T03:01:13.9705800Z   ✓   6 [webkit] › e2e/bundle.e2e.ts:243:1 › a cancelled download keeps the draft, activates nothing, and resumes on Try again (6.0s)
+2026-12-13T03:01:18.9651890Z   ✓   7 [webkit] › e2e/bundle.e2e.ts:276:1 › a connection failure is retried automatically (4.9s)
+2026-12-13T03:01:24.1768520Z   ✓   8 [webkit] › e2e/bundle.e2e.ts:290:1 › after repeated failures, Try again downloads only the missing file (5.2s)
+2026-12-13T03:01:32.1802970Z   ✓   9 [webkit] › e2e/bundle.e2e.ts:314:1 › a second visit takes the verified bundle from the browser cache and downloads nothing (7.9s)
+2026-12-13T03:01:41.1276320Z   ✓  10 [webkit] › e2e/bundle.e2e.ts:338:1 › damaged files in the browser cache are rejected and downloaded again (8.9s)
+2026-12-13T03:01:41.2517030Z 
+2026-12-13T03:01:41.2618420Z   10 passed (51.9s)
+2026-12-13T03:01:41.4116010Z ##[endgroup]
+2026-12-13T03:01:41.4158970Z ##[group]@klisson/ide : test:e2e apps/ide
+2026-12-13T03:01:41.4180680Z $ playwright test --project=webkit
+2026-12-13T03:01:43.4105640Z 
+2026-12-13T03:01:43.4244860Z Running 14 tests using 1 worker
+2026-12-13T03:01:43.4347890Z 
+2026-12-13T03:01:48.9755770Z [webkit] {"what":"the compiler downloads, starts and compiles","keys":75,"medianKeyMs":4,"slowestKeyMs":15,"longestMainThreadPauseMs":7}
+2026-12-13T03:01:49.0513690Z   ✓   1 [webkit] › e2e/responsive.e2e.ts:158:1 › the editor stays usable while the compiler downloads, starts and compiles (4.8s)
+2026-12-13T03:01:55.4526680Z [webkit] {"what":"a program runs","keys":41,"medianKeyMs":5,"slowestKeyMs":11,"longestMainThreadPauseMs":6}
+2026-12-13T03:01:55.6875350Z   ✓   2 [webkit] › e2e/responsive.e2e.ts:181:1 › the editor stays usable while a program runs, and Stop ends the program and its worker (6.6s)
+2026-12-13T03:02:00.5385620Z [webkit] {"what":"clang compiles a large file","keys":19,"medianKeyMs":5,"slowestKeyMs":15,"longestMainThreadPauseMs":6}
+2026-12-13T03:02:02.1016480Z   ✓   3 [webkit] › e2e/responsive.e2e.ts:229:1 › Stop during a long build ends the compiler worker, and the next run starts a new one (6.4s)
+2026-12-13T03:02:08.9635570Z   ✓   4 [webkit] › e2e/responsive.e2e.ts:264:1 › Stop during the compiler download ends the compiler worker, and Run starts again (6.8s)
+2026-12-13T03:02:12.8296710Z   ✓   5 [webkit] › e2e/run.e2e.ts:75:1 › the hello-world fixture compiles and runs in a browser that has never loaded the compiler (3.8s)
+2026-12-13T03:02:17.3539010Z   ✓   6 [webkit] › e2e/run.e2e.ts:154:1 › later runs reuse the compiler and show how each run ended (4.5s)
+2026-12-13T03:02:21.6225950Z   ✓   7 [webkit] › e2e/run.e2e.ts:216:1 › a failed compiler download is reported, keeps the draft, and Run tries again (4.2s)
+2026-12-13T03:02:28.3997820Z   ✓   8 [webkit] › e2e/run.e2e.ts:250:1 › a second visit runs with the compiler saved in this browser and downloads nothing (6.8s)
+2026-12-13T03:02:28.7905320Z   ✓   9 [webkit] › e2e/smoke.e2e.ts:3:1 › the production build opens the IDE page without errors (366ms)
+2026-12-13T03:02:32.8641560Z   ✓  10 [webkit] › e2e/streams.e2e.ts:59:1 › the standard input sample reads the input typed in the page and shows both streams apart (4.0s)
+2026-12-13T03:02:37.1354400Z   ✓  11 [webkit] › e2e/streams.e2e.ts:94:1 › each output stream is kept up to its limit and the page says what was cut (4.2s)
+2026-12-13T03:02:42.1240410Z   ✓  12 [webkit] › e2e/streams.e2e.ts:118:1 › output appears while the program runs and stays after Stop (5.0s)
+2026-12-13T03:02:48.7311870Z   ✓  13 [webkit] › e2e/streams.e2e.ts:153:1 › an input over its limit is refused before anything starts (6.6s)
+2026-12-13T03:02:54.4654530Z [webkit] flood {"runMs":931,"longestMainThreadPauseMs":43}
+2026-12-13T03:02:54.5364580Z   ✓  14 [webkit] › e2e/streams.e2e.ts:176:1 › the page stays usable while a program floods its output (5.8s)
+2026-12-13T03:02:54.6287110Z 
+2026-12-13T03:02:54.6400140Z   14 passed (1.2m)
+2026-12-13T03:02:54.6828640Z ##[endgroup]
+2026-12-13T03:02:54.7691780Z Post job cleanup.
+2026-12-13T03:02:55.3357280Z Cache hit occurred on the primary key node-cache-macOS-arm64-pnpm-fa7ddbf935ce326d07d1ffa7bc44c71e82926e7e3ed88999eb83e0ab30936e0c, not saving cache.
+2026-12-13T03:02:55.3460370Z Post job cleanup.
+2026-12-13T03:02:55.5239490Z Pruning is unnecessary.
+2026-12-13T03:02:55.5385820Z Post job cleanup.
+2026-12-13T03:02:55.6446980Z [command]/opt/homebrew/bin/git version
+2026-12-13T03:02:55.6663890Z git version 2.56.1
+2026-12-13T03:02:55.6683590Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/bdfd5012-89f2-41ba-88cd-af3995576717/.gitconfig'
+2026-12-13T03:02:55.6691910Z Temporarily overriding HOME='/Users/runner/work/_temp/bdfd5012-89f2-41ba-88cd-af3995576717' before making global git config changes
+2026-12-13T03:02:55.6692860Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T03:02:55.6696200Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/website_ide/website_ide
+2026-12-13T03:02:55.6817010Z Removing SSH command configuration
+2026-12-13T03:02:55.6822250Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T03:02:55.6895640Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T03:02:55.8508840Z Removing HTTP extra header
+2026-12-13T03:02:55.8513560Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T03:02:55.8586120Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T03:02:55.9534820Z Removing includeIf entries pointing to credentials config files
+2026-12-13T03:02:55.9540350Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T03:02:55.9605320Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T03:02:56.1005900Z Cleaning up orphan processes

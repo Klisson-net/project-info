@@ -1,0 +1,72 @@
+[
+ {
+  "unit": "math-version",
+  "file": "units/math-version/extends/math.h",
+  "name": "math-version: no macro",
+  "old": "#define __STDC_VERSION_MATH_H__ 202311L\n",
+  "new": ""
+ },
+ {
+  "unit": "math-version",
+  "file": "units/math-version/extends/math.h",
+  "name": "math-version: 202311, without the L",
+  "old": "__STDC_VERSION_MATH_H__ 202311L",
+  "new": "__STDC_VERSION_MATH_H__ 202311"
+ },
+ {
+  "unit": "math-version",
+  "file": "units/math-version/extends/math.h",
+  "name": "math-version: (202311L), in parentheses",
+  "old": "__STDC_VERSION_MATH_H__ 202311L",
+  "new": "__STDC_VERSION_MATH_H__ (202311L)"
+ },
+ {
+  "unit": "math-version",
+  "file": "units/math-version/extends/math.h",
+  "name": "math-version: 202312L",
+  "old": "__STDC_VERSION_MATH_H__ 202311L",
+  "new": "__STDC_VERSION_MATH_H__ 202312L"
+ },
+ {
+  "unit": "math-version",
+  "file": "units/math-iseqsig/extends/math.h",
+  "name": "math-iseqsig loses its iseqsig macro",
+  "old": "#define iseqsig(__x, __y)                                                                          \\\n  ((void)sizeof(__builtin_isfpclass((__x), 0) + __builtin_isfpclass((__y), 0)),                    \\\n   _Generic((__x) + (__y), float: __klisson_iseqsig_f, double: __klisson_iseqsig_d,                \\\n            default: __klisson_iseqsig_l)((__x), (__y)))\n",
+  "new": ""
+ },
+ {
+  "unit": "math-version",
+  "file": "units/math-exp-log-pow/extends/math.h",
+  "name": "math-exp-log-pow loses its rsqrtl declaration",
+  "old": "long double rsqrtl(long double);\n",
+  "new": ""
+ },
+ {
+  "unit": "math-version",
+  "file": "units/math-rounding/extends/math.h",
+  "name": "math-rounding loses FP_INT_UPWARD",
+  "old": "#define FP_INT_UPWARD 0\n",
+  "new": ""
+ },
+ {
+  "unit": "tgmath-version",
+  "file": "units/tgmath-version/extends/tgmath.h",
+  "name": "tgmath-version: no macro",
+  "old": "#define __STDC_VERSION_TGMATH_H__ 202311L\n",
+  "new": ""
+ },
+ {
+  "unit": "tgmath-version",
+  "file": "units/tgmath-version/extends/tgmath.h",
+  "name": "tgmath-version: 202311, without the L",
+  "old": "__STDC_VERSION_TGMATH_H__ 202311L",
+  "new": "__STDC_VERSION_TGMATH_H__ 202311"
+ },
+ {
+  "unit": "tgmath-version",
+  "file": "units/tgmath-c23/extends/tgmath.h",
+  "name": "tgmath-c23 loses its rsqrt macro",
+  "old": "#define rsqrt(__x) __klisson_tg_1(rsqrt, __x)\n",
+  "new": ""
+ }
+]

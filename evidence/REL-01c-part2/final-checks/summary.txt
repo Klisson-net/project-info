@@ -1,0 +1,8 @@
+format exit 0 (2 s)
+lint exit 0 (9 s)
+typecheck exit 0 (4 s)
+test exit 0 (3 s)
+bundle-verify exit 0 (4 s)
+crosscheck exit 0 (32 s)
+accuracy exit 0 (16 s)
+done

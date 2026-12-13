@@ -1,0 +1,2 @@
+$ node scripts/build.ts
+Wrote 42 files and manifest.json to dist/ (clang version 21.1.4 (https://github.com/YoWASP/llvm-project c37f6c36d202f1454181a98a68fda9fb44b45671)).

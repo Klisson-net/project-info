@@ -1,0 +1,1 @@
+exp10f [0x80000000, 0xbfffffff]: 1073741824 checked, 25 through MPFR, 0 wrong

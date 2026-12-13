@@ -1,0 +1,7 @@
+[
+ {
+  "fault": "math-ieee-bits loses its iszero macro",
+  "B": "build error: main.c:30:2: error: \"a classification macro (7.12.3) is missing\" 30 | #error \"a classification macro (7.12.3) is missing\" | ^ 1 error generated.",
+  "C": "no crosscheck"
+ }
+]

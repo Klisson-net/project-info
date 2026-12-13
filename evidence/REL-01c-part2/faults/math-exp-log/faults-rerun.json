@@ -1,0 +1,30 @@
+[
+ {
+  "name": "the logarithm series with 1/6 for 1/5 (double)",
+  "file": "units/math-exp-log-pow/src/explog.c",
+  "old": "static const double LOG_TAIL[] = {1.0 / 3, -1.0 / 4, 1.0 / 5,",
+  "new": "static const double LOG_TAIL[] = {1.0 / 3, -1.0 / 4, 1.0 / 6,",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "name": "the double exponential series stops at z^5/5! instead of z^6/6!",
+  "file": "units/math-exp-log-pow/src/explog.c",
+  "old": "static const double EXP_TAIL[] = {1.0 / 6, 1.0 / 24, 1.0 / 120, 1.0 / 720};",
+  "new": "static const double EXP_TAIL[] = {1.0 / 6, 1.0 / 24, 1.0 / 120};",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "name": "subnormal results rounded from the high part alone",
+  "file": "units/math-exp-log-pow/src/pair.h",
+  "old": "  if (d == half && a.lo > 0) return r + PAIR_TRUE_MIN;\n  if (d == -half && a.lo < 0) return r - PAIR_TRUE_MIN;\n",
+  "new": "  (void)d, (void)half;\n",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "name": "the x.hi x.lo term dropped from the logarithm series",
+  "file": "units/math-exp-log-pow/src/kernel.h",
+  "old": "PAIR half_square = P(fast_sum)(-square.hi / 2, (-square.lo / 2 - x.hi * x.lo) + tail);",
+  "new": "PAIR half_square = P(fast_sum)(-square.hi / 2, (-square.lo / 2) + tail);",
+  "unit": "math-exp-log-pow"
+ }
+]

@@ -1,0 +1,1 @@
+{"fault": "a NaN sets errno to EDOM (18) for double", "B": "3 lines differ, 1 FAIL lines", "B_first": "FAIL line 209: iseqsig(NAN, 1) = 0, errno 18, math_errhandling 2", "C": "0 of 1044 lines differ", "G": "0 of 2 rejected calls compile"}

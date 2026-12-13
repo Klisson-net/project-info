@@ -1,0 +1,13 @@
+93a38ea 2026-12-09 1755 UTC feat(REL-01c): measure the accuracy of the math functions against MPFR
+c6e7fb0 2026-12-09 1815 UTC feat(REL-01c): add the narrowing operations fadd, dmull and the rest
+2a7aaa3 2026-12-09 1849 UTC feat(REL-01c): add sinpi, cospi, tanpi and the other π functions
+30b628b 2026-12-10 0027 UTC feat(REL-01c): add exp2m1, exp10m1, log2p1, log10p1, logp1 and a correctly rounded exp10
+27b56f0 2026-12-10 0447 UTC feat(REL-01c): add compoundn, pown, powr, rootn and rsqrt, correctly rounded
+8a81e86 2026-12-10 0509 UTC docs(REL-01c): put the REL-01b twelfth-fault note back under its table
+1b5821e 2026-12-10 0514 UTC feat(REL-01c): add iseqsig
+d2f939c 2026-12-10 0547 UTC feat(REL-01c): add the <tgmath.h> macros for the C23 <math.h> functions
+24dbfb5 2026-12-13 0227 UTC fix(REL-01c): make <tgmath.h> conj of a real number return x - 0i
+a595a43 2026-12-13 0241 UTC feat(REL-01c): accept bit-precise integers in the C17 <tgmath.h> macros
+77cee46 2026-12-13 0242 UTC docs(REL-01c): say which units have no cross-check against glibc, and why
+49d0ea7 2026-12-13 0259 UTC feat(REL-01c): define __STDC_VERSION_MATH_H__ and __STDC_VERSION_TGMATH_H__
+ad295ea 2026-12-13 0306 UTC docs(REL-01c): name the long double hyperbolic functions in the precision limit

@@ -1,0 +1,14 @@
+[
+ {"unit": "tgmath-conj-real", "file": "units/tgmath-conj-real/extends/tgmath.h", "name": "no fix: Clang's own conj",
+  "old": "#define __tg_conj(__x) __tg_conj((__typeof__((__x) + (_Complex float)0))(__x))\n", "new": "\n"},
+ {"unit": "tgmath-conj-real", "file": "units/tgmath-conj-real/extends/tgmath.h", "name": "every argument converted to _Complex double",
+  "old": "__tg_conj((__typeof__((__x) + (_Complex float)0))(__x))", "new": "__tg_conj((_Complex double)(__x))"},
+ {"unit": "tgmath-conj-real", "file": "units/tgmath-conj-real/extends/tgmath.h", "name": "every argument converted to _Complex long double",
+  "old": "(__typeof__((__x) + (_Complex float)0))", "new": "(__typeof__((__x) + (_Complex long double)0))"},
+ {"unit": "tgmath-conj-real", "file": "units/tgmath-conj-real/extends/tgmath.h", "name": "argument evaluated twice",
+  "old": "__tg_conj((__typeof__((__x) + (_Complex float)0))(__x))", "new": "__tg_conj((__typeof__((__x) + (_Complex float)0))(__x) + 0 * (__x))"},
+ {"unit": "tgmath-conj-real", "file": "units/tgmath-conj-real/extends/tgmath.h", "name": "a complex argument loses its imaginary part",
+  "old": "__tg_conj((__typeof__((__x) + (_Complex float)0))(__x))", "new": "__tg_conj((__typeof__((__x) + (_Complex float)0))(__real__(__x)))"},
+ {"unit": "tgmath-conj-real", "file": "units/tgmath-conj-real/extends/tgmath.h", "name": "the argument keeps its own type, so the real overload is used",
+  "old": "__tg_conj((__typeof__((__x) + (_Complex float)0))(__x))", "new": "__tg_conj((__typeof__(__x))(__x))"}
+]

@@ -1,0 +1,4 @@
+exp10(0x1.b8c63a55eb5b8p+5) = 0x1.04f0cd5e0c90ep+183, want 0x1.04f0cd5e0c90fp+183
+exp10(0x1.059b72efd15b8p+8) = 0x1.0744545995ac4p+869, want 0x1.0744545995ac5p+869
+exp10(0x1.e94ecaf9736e8p+7) = 0x1.a67352aaf636cp+812, want 0x1.a67352aaf636dp+812
+2145 of 2000000 glibc exp10 results not correctly rounded

@@ -1,0 +1,65 @@
+[
+ {
+  "name": "round-to-odd step removed, so results are rounded twice",
+  "unit": "math-narrowing",
+  "file": "units/math-narrowing/src/narrowing.h",
+  "old": "  if (error == 0) return s;",
+  "new": "  if (error == 0 || 1) return s;"
+ },
+ {
+  "name": "round-to-odd moves the wide result away from the exact value",
+  "unit": "math-narrowing",
+  "file": "units/math-narrowing/src/narrowing.h",
+  "old": "signbit(s) == signbit(error) ? bits + 1 : bits - 1",
+  "new": "signbit(s) == signbit(error) ? bits - 1 : bits + 1"
+ },
+ {
+  "name": "fmul ignores the rounding error of the product",
+  "unit": "math-narrowing",
+  "file": "units/math-narrowing/src/narrowing.h",
+  "old": "  if (LIBM(ilogb)(p) < SMALL) return (RESULT)p;",
+  "new": "  return (RESULT)p;"
+ },
+ {
+  "name": "fdiv takes the remainder's sign without the divisor's",
+  "unit": "math-narrowing",
+  "file": "units/math-narrowing/src/narrowing.h",
+  "old": "q = INTERNAL(odd)(q, signbit(my) ? -r : r);",
+  "new": "q = INTERNAL(odd)(q, r);"
+ },
+ {
+  "name": "fsqrt reads the residual with the wrong sign",
+  "unit": "math-narrowing",
+  "file": "units/math-narrowing/src/narrowing.h",
+  "old": "INTERNAL(odd)(s, r), e / 2)",
+  "new": "INTERNAL(odd)(s, -r), e / 2)"
+ },
+ {
+  "name": "ffma trusts the C library's fma when the product underflows",
+  "unit": "math-narrowing",
+  "file": "units/math-narrowing/src/narrowing.h",
+  "old": "    return (RESULT)LIBM(copysign)(0, r);",
+  "new": "    (void)r;\n    return (RESULT)LIBM(fma)(x, y, z);"
+ },
+ {
+  "name": "ffma without the rule for an infinite addend",
+  "unit": "math-narrowing",
+  "file": "units/math-narrowing/src/narrowing.h",
+  "old": "  if (isinf(z) && isfinite(x) && isfinite(y)) return (RESULT)z;",
+  "new": ""
+ },
+ {
+  "name": "ffma drops the last error term",
+  "unit": "math-narrowing",
+  "file": "units/math-narrowing/src/narrowing.h",
+  "old": "  return (RESULT)INTERNAL(odd)(u, g + f);",
+  "new": "  return (RESULT)INTERNAL(odd)(u, g);"
+ },
+ {
+  "name": "daddl declared to return float",
+  "unit": "math-narrowing",
+  "file": "units/math-narrowing/extends/math.h",
+  "old": "double daddl(long double, long double);",
+  "new": "float daddl(long double, long double);"
+ }
+]

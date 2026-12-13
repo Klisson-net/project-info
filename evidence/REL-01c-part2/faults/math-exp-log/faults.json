@@ -1,0 +1,128 @@
+[
+ {
+  "name": "a table entry of 2^(i/64) with one wrong hex digit (in the 20th place)",
+  "file": "units/math-exp-log-pow/src/tables.h",
+  "old": "X(0x1.0b5586cf9890f6298b92b71842aap+0L,",
+  "new": "X(0x1.0b5586cf9890f6298b93b71842aap+0L,",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "name": "a table entry of 2^(j/4096) with its low part's sign flipped",
+  "file": "units/math-exp-log-pow/src/tables.h",
+  "old": ", 0x1.3782deecae109fd939e4f337786ap-114L)",
+  "new": ", -0x1.3782deecae109fd939e4f337786ap-114L)",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "name": "exp10 takes the exact path only up to 10^22",
+  "file": "units/math-exp-log-pow/src/explog.h",
+  "old": "x >= 0 && x <= 55) return P(power_of_10)((int)x, s);",
+  "new": "x >= 0 && x <= 22) return P(power_of_10)((int)x, s);",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "name": "exp10m1 subtracts 1 from 5^n instead of 2^-n",
+  "file": "units/math-exp-log-pow/src/explog.h",
+  "old": "return P(add)(v, (PAIR){-KERNEL_LDEXP(1, -*s), 0});",
+  "new": "return P(add)(v, (PAIR){-1, 0});",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "name": "the logarithm series with 1/6 for 1/5 (double)",
+  "file": "units/math-exp-log-pow/src/explog.c",
+  "old": "static const double LOG_TAIL[] = {1.0 / 3, -1.0 / 4, 1.0 / 5,",
+  "new": "static const double LOG_TAIL[] = {1.0 / 3, -1.0 / 4, 1.0 / 6,",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "name": "the long double exponential series stops at z^6/6! instead of z^9/9!",
+  "file": "units/math-exp-log-pow/src/explogl.c",
+  "old": "1.0L / 6, 1.0L / 24, 1.0L / 120, 1.0L / 720, 1.0L / 5040, 1.0L / 40320, 1.0L / 362880,",
+  "new": "1.0L / 6, 1.0L / 24, 1.0L / 120, 1.0L / 720,",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "name": "the double exponential series stops at z^5/5! instead of z^6/6!",
+  "file": "units/math-exp-log-pow/src/explog.c",
+  "old": "static const double EXP_TAIL[] = {1.0 / 6, 1.0 / 24, 1.0 / 120, 1.0 / 720};",
+  "new": "static const double EXP_TAIL[] = {1.0 / 6, 1.0 / 24, 1.0 / 120};",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "name": "no scaled path for tiny arguments",
+  "file": "units/math-exp-log-pow/src/explog.h",
+  "old": "  *s = -SCALE;\n  return P(mul)((PAIR){KERNEL_LDEXP(x, SCALE), 0}, c);",
+  "new": "  *s = 0;\n  return P(mul)((PAIR){x, 0}, c);",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "name": "subnormal results rounded from the high part alone",
+  "file": "units/math-exp-log-pow/src/pair.h",
+  "old": "  if (d == half && a.lo > 0) return r + PAIR_TRUE_MIN;\n  if (d == -half && a.lo < 0) return r - PAIR_TRUE_MIN;\n",
+  "new": "  (void)d, (void)half;\n",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "name": "exp2m1 rounds to -1 from 2^-(p-3) instead of 2^-(p+3)",
+  "file": "units/math-exp-log-pow/src/explog.h",
+  "old": "if (t.hi < -(MANT_DIG + 3)) return (PAIR){-1, 0};",
+  "new": "if (t.hi < -(MANT_DIG - 3)) return (PAIR){-1, 0};",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "name": "log2p1(-1) computed instead of returning -infinity",
+  "file": "units/math-exp-log-pow/src/explog.h",
+  "old": "if (x <= -1) return",
+  "new": "if (x < -1) return",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "name": "exp2m1(-0) returns +0",
+  "file": "units/math-exp-log-pow/src/explog.h",
+  "old": "  if (isnan(x) || x == 0) return (PAIR){x + x, 0};\n  if (KERNEL_FABS(x) < TINY) return P(tiny)(x, P(ln2), s);",
+  "new": "  if (isnan(x) || x == 0) return (PAIR){x == 0 ? 0 : x + x, 0};\n  if (KERNEL_FABS(x) < TINY) return P(tiny)(x, P(ln2), s);",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "name": "exp10 overflows from 10^307.6 instead of 10^308.25",
+  "file": "units/math-exp-log-pow/src/explog.h",
+  "old": "if (x > (T)(MAX_EXP + 2) * (T)0.30103)",
+  "new": "if (x > (T)(MAX_EXP - 2) * (T)0.30103)",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "name": "logp1l calls the C library's log1pl",
+  "file": "units/math-exp-log-pow/src/explogl.c",
+  "old": "DEFINE(logp1l, pair_log2p1_pair(x, pair_ln2, (pair){1, 0}, &s))",
+  "new": "long double logp1l(long double x) { return log1pl(x); }",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "name": "the table index skips the second table when j is 1 instead of 0",
+  "file": "units/math-exp-log-pow/src/kernel.h",
+  "old": "return (index & 63) == 0 ? u : P(mul)(u, P(exp2_4096)[index & 63]);",
+  "new": "return (index & 63) == 1 ? u : P(mul)(u, P(exp2_4096)[index & 63]);",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "name": "log2 adds n/4095 instead of n/4096",
+  "file": "units/math-exp-log-pow/src/kernel.h",
+  "old": "T y = (T)k + n / 4096;",
+  "new": "T y = (T)k + n / 4095;",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "name": "log10p1 multiplies by log10(e) instead of log10(2)",
+  "file": "units/math-exp-log-pow/src/explog.c",
+  "old": "DEFINE(log10p1, pair_log2p1_pair(x, pair_log10_2, pair_log10e, &s))",
+  "new": "DEFINE(log10p1, pair_log2p1_pair(x, pair_log10e, pair_log10e, &s))",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "name": "the x.hi x.lo term dropped from the logarithm series",
+  "file": "units/math-exp-log-pow/src/kernel.h",
+  "old": "PAIR half_square = P(fast_sum)(-square.hi / 2, (-square.lo / 2 - x.hi * x.lo) + tail);",
+  "new": "PAIR half_square = P(fast_sum)(-square.hi / 2, (-square.lo / 2) + tail);",
+  "unit": "math-exp-log-pow"
+ }
+]

@@ -1,0 +1,79 @@
+[
+ {
+  "unit": "math-iseqsig",
+  "file": "units/math-iseqsig/extends/math.h",
+  "name": "each argument evaluated twice (the type check outside sizeof)",
+  "old": "(void)sizeof(__builtin_isfpclass",
+  "new": "(void)(__builtin_isfpclass"
+ },
+ {
+  "unit": "math-iseqsig",
+  "file": "units/math-iseqsig/extends/math.h",
+  "name": "double arguments compared as float",
+  "old": "double: __klisson_iseqsig_d,",
+  "new": "double: __klisson_iseqsig_f,"
+ },
+ {
+  "unit": "math-iseqsig",
+  "file": "units/math-iseqsig/extends/math.h",
+  "name": "!= instead of == for double",
+  "old": "static inline int __klisson_iseqsig_d(double __x, double __y) { return __x == __y; }",
+  "new": "static inline int __klisson_iseqsig_d(double __x, double __y) { return __x != __y; }"
+ },
+ {
+  "unit": "math-iseqsig",
+  "file": "units/math-iseqsig/extends/math.h",
+  "name": "-0 and +0 unequal for double",
+  "old": "static inline int __klisson_iseqsig_d(double __x, double __y) { return __x == __y; }",
+  "new": "static inline int __klisson_iseqsig_d(double __x, double __y) { return __x == __y && __builtin_signbit(__x) == __builtin_signbit(__y); }"
+ },
+ {
+  "unit": "math-iseqsig",
+  "file": "units/math-iseqsig/extends/math.h",
+  "name": "a NaN equals a NaN for double",
+  "old": "static inline int __klisson_iseqsig_d(double __x, double __y) { return __x == __y; }",
+  "new": "static inline int __klisson_iseqsig_d(double __x, double __y) { return __x == __y || (__x != __x && __y != __y); }"
+ },
+ {
+  "unit": "math-iseqsig",
+  "file": "units/math-iseqsig/extends/math.h",
+  "name": "no type check, so integers and complex values are accepted",
+  "old": "  ((void)sizeof(__builtin_isfpclass((__x), 0) + __builtin_isfpclass((__y), 0)),",
+  "new": "  ((void)0,"
+ },
+ {
+  "unit": "math-iseqsig",
+  "file": "units/math-iseqsig/extends/math.h",
+  "name": "== in the macro itself (the first version of the unit)",
+  "old": "_Generic((__x) + (__y), float: __klisson_iseqsig_f, double: __klisson_iseqsig_d,                \\\n            default: __klisson_iseqsig_l)((__x), (__y)))",
+  "new": "(__x) == (__y))"
+ },
+ {
+  "unit": "math-iseqsig",
+  "file": "units/math-iseqsig/extends/math.h",
+  "name": "result of type bool for double",
+  "old": "static inline int __klisson_iseqsig_d(",
+  "new": "static inline _Bool __klisson_iseqsig_d("
+ },
+ {
+  "unit": "math-iseqsig",
+  "file": "units/math-iseqsig/extends/math.h",
+  "name": "a NaN sets errno to EDOM for double",
+  "old": "static inline int __klisson_iseqsig_d(double __x, double __y) { return __x == __y; }",
+  "new": "static inline int __klisson_iseqsig_d(double __x, double __y) { return __x == __y || ((__x != __x || __y != __y) && (errno = EDOM, 0)); }"
+ },
+ {
+  "unit": "math-iseqsig",
+  "file": "units/math-iseqsig/extends/math.h",
+  "name": "type chosen from the first argument only",
+  "old": "_Generic((__x) + (__y),",
+  "new": "_Generic((__x),"
+ },
+ {
+  "unit": "math-iseqsig",
+  "file": "units/math-iseqsig/extends/math.h",
+  "name": "long double arguments compared as double",
+  "old": "default: __klisson_iseqsig_l)",
+  "new": "default: __klisson_iseqsig_d)"
+ }
+]

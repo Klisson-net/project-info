@@ -1,0 +1,9 @@
+[
+ {
+  "unit": "math-version",
+  "file": "units/math-ieee-bits/extends/math.h",
+  "name": "math-ieee-bits loses its iszero macro",
+  "old": "#define iszero(__x) __builtin_isfpclass((__x), 0x060)\n",
+  "new": ""
+ }
+]

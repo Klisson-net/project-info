@@ -1,0 +1,2 @@
+{"fault": "fromfpx calls fromfp", "B": "0 lines differ, 0 FAIL lines", "B_first": "", "C": "no crosscheck", "G": "0 of 3 rejected calls compile", "H": "FAIL asm-fromfpx.c: no match"}
+{"fault": "ufromfpx calls ufromfp", "B": "0 lines differ, 0 FAIL lines", "B_first": "", "C": "no crosscheck", "G": "0 of 3 rejected calls compile", "H": "FAIL asm-fromfpx.c: no match"}

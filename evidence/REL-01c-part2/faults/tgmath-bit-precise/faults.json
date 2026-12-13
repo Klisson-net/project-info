@@ -1,0 +1,58 @@
+[
+ {
+  "unit": "tgmath-bit-precise",
+  "file": "units/tgmath-bit-precise/extends/tgmath.h",
+  "name": "no fix: Clang's own __tg_promote",
+  "old": "#define __tg_promote(__x)                                                                          \\\n  __tg_promote(__builtin_choose_expr(__builtin_classify_type(__x) ==                               \\\n                                         __builtin_classify_type((unsigned _BitInt(1))0),          \\\n                                     0, (__x)))\n",
+  "new": ""
+ },
+ {
+  "unit": "tgmath-bit-precise",
+  "file": "units/tgmath-bit-precise/extends/tgmath.h",
+  "name": "compares with the class of int, so bit-precise arguments pass unchanged",
+  "old": "__builtin_classify_type((unsigned _BitInt(1))0)",
+  "new": "__builtin_classify_type(0)"
+ },
+ {
+  "unit": "tgmath-bit-precise",
+  "file": "units/tgmath-bit-precise/extends/tgmath.h",
+  "name": "a bit-precise argument counts as a float",
+  "old": "0, (__x)))",
+  "new": "0.0f, (__x)))"
+ },
+ {
+  "unit": "tgmath-bit-precise",
+  "file": "units/tgmath-bit-precise/extends/tgmath.h",
+  "name": "a bit-precise argument counts as a long double",
+  "old": "0, (__x)))",
+  "new": "0.0L, (__x)))"
+ },
+ {
+  "unit": "tgmath-bit-precise",
+  "file": "units/tgmath-bit-precise/extends/tgmath.h",
+  "name": "branches swapped: bit-precise unchanged, every other argument becomes int",
+  "old": "0, (__x)))",
+  "new": "(__x), 0))"
+ },
+ {
+  "unit": "tgmath-bit-precise",
+  "file": "units/tgmath-bit-precise/extends/tgmath.h",
+  "name": "real floating arguments also become int",
+  "old": "__builtin_classify_type((unsigned _BitInt(1))0)",
+  "new": "__builtin_classify_type((unsigned _BitInt(1))0) ||\\\n      __builtin_classify_type(__x) == __builtin_classify_type(0.0)"
+ },
+ {
+  "unit": "tgmath-bit-precise",
+  "file": "units/tgmath-bit-precise/extends/tgmath.h",
+  "name": "complex arguments also become int",
+  "old": "__builtin_classify_type((unsigned _BitInt(1))0)",
+  "new": "__builtin_classify_type((unsigned _BitInt(1))0) ||\\\n      __builtin_classify_type(__x) == __builtin_classify_type((_Complex float)0)"
+ },
+ {
+  "unit": "tgmath-bit-precise",
+  "file": "units/tgmath-bit-precise/extends/tgmath.h",
+  "name": "pointer arguments also become int",
+  "old": "__builtin_classify_type((unsigned _BitInt(1))0)",
+  "new": "__builtin_classify_type((unsigned _BitInt(1))0) ||\\\n      __builtin_classify_type(__x) == __builtin_classify_type((void *)0)"
+ }
+]

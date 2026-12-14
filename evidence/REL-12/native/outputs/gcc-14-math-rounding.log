@@ -1,0 +1,78 @@
+library/math-rounding/math-rounding.c: In function 'main':
+library/math-rounding/math-rounding.c:51:27: error: format '%g' expects argument of type 'double', but argument 3 has type '__intmax_t' {aka 'long int'} [-Werror=format=]
+   51 |   printf("%g rounded up: %g, down: %g, toward zero: %g, to nearest: %g or %g (even)\n", x,
+      |                          ~^
+      |                           |
+      |                           double
+      |                          %ld
+   52 |          fromfp(x, FP_INT_UPWARD, 8), fromfp(x, FP_INT_DOWNWARD, 8),
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |          |
+      |          __intmax_t {aka long int}
+library/math-rounding/math-rounding.c:51:37: error: format '%g' expects argument of type 'double', but argument 4 has type '__intmax_t' {aka 'long int'} [-Werror=format=]
+   51 |   printf("%g rounded up: %g, down: %g, toward zero: %g, to nearest: %g or %g (even)\n", x,
+      |                                    ~^
+      |                                     |
+      |                                     double
+      |                                    %ld
+   52 |          fromfp(x, FP_INT_UPWARD, 8), fromfp(x, FP_INT_DOWNWARD, 8),
+      |                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                       |
+      |                                       __intmax_t {aka long int}
+library/math-rounding/math-rounding.c:51:54: error: format '%g' expects argument of type 'double', but argument 5 has type '__intmax_t' {aka 'long int'} [-Werror=format=]
+   51 |   printf("%g rounded up: %g, down: %g, toward zero: %g, to nearest: %g or %g (even)\n", x,
+      |                                                     ~^
+      |                                                      |
+      |                                                      double
+      |                                                     %ld
+   52 |          fromfp(x, FP_INT_UPWARD, 8), fromfp(x, FP_INT_DOWNWARD, 8),
+   53 |          fromfp(x, FP_INT_TOWARDZERO, 8), fromfp(x, FP_INT_TONEARESTFROMZERO, 8),
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~              
+      |          |
+      |          __intmax_t {aka long int}
+library/math-rounding/math-rounding.c:51:70: error: format '%g' expects argument of type 'double', but argument 6 has type '__intmax_t' {aka 'long int'} [-Werror=format=]
+   51 |   printf("%g rounded up: %g, down: %g, toward zero: %g, to nearest: %g or %g (even)\n", x,
+      |                                                                     ~^
+      |                                                                      |
+      |                                                                      double
+      |                                                                     %ld
+   52 |          fromfp(x, FP_INT_UPWARD, 8), fromfp(x, FP_INT_DOWNWARD, 8),
+   53 |          fromfp(x, FP_INT_TOWARDZERO, 8), fromfp(x, FP_INT_TONEARESTFROMZERO, 8),
+      |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                           |
+      |                                           __intmax_t {aka long int}
+library/math-rounding/math-rounding.c:51:76: error: format '%g' expects argument of type 'double', but argument 7 has type '__intmax_t' {aka 'long int'} [-Werror=format=]
+   51 |   printf("%g rounded up: %g, down: %g, toward zero: %g, to nearest: %g or %g (even)\n", x,
+      |                                                                           ~^
+      |                                                                            |
+      |                                                                            double
+      |                                                                           %ld
+......
+   54 |          fromfp(x, FP_INT_TONEAREST, 8));
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~                                     
+      |          |
+      |          __intmax_t {aka long int}
+library/math-rounding/math-rounding.c:68:10: error: non-floating-point argument in call to function '__builtin_isnan'
+   68 |          isnan(ufromfp(-3, FP_INT_UPWARD, 8)) ? "does not fit" : "fits");
+      |          ^~~~~
+library/math-rounding/math-rounding.c:69:48: error: format '%g' expects argument of type 'double', but argument 2 has type '__intmax_t' {aka 'long int'} [-Werror=format=]
+   69 |   printf("fromfpx(2.5, FP_INT_TONEAREST, 8) = %g, ufromfpx(2.5, FP_INT_UPWARD, 8) = %g\n",
+      |                                               ~^
+      |                                                |
+      |                                                double
+      |                                               %ld
+   70 |          fromfpx(2.5, FP_INT_TONEAREST, 8), ufromfpx(2.5, FP_INT_UPWARD, 8));
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~      
+      |          |
+      |          __intmax_t {aka long int}
+library/math-rounding/math-rounding.c:69:86: error: format '%g' expects argument of type 'double', but argument 3 has type '__uintmax_t' {aka 'long unsigned int'} [-Werror=format=]
+   69 |   printf("fromfpx(2.5, FP_INT_TONEAREST, 8) = %g, ufromfpx(2.5, FP_INT_UPWARD, 8) = %g\n",
+      |                                                                                     ~^
+      |                                                                                      |
+      |                                                                                      double
+      |                                                                                     %ld
+   70 |          fromfpx(2.5, FP_INT_TONEAREST, 8), ufromfpx(2.5, FP_INT_UPWARD, 8));
+      |                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~           
+      |                                             |
+      |                                             __uintmax_t {aka long unsigned int}
+cc1: all warnings being treated as errors

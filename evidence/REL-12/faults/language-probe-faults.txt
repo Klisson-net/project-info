@@ -1,0 +1,3 @@
+FAIL language.ts: "compound-literal-storage" now compiles with the pinned toolchain. Mark it supported and write its lab (labs/README.md).
+FAIL language.ts: the probe of "decimal-floating" is rejected, but not with "decimal floating types are not available"; the compiler said:
+probe.c:1:18: error: GNU decimal type extension not supported

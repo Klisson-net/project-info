@@ -1,0 +1,5 @@
+library/memset-explicit/memset-explicit.c: In function 'main':
+library/memset-explicit/memset-explicit.c:30:18: error: implicit declaration of function 'memset_explicit' [-Wimplicit-function-declaration]
+   30 |   void *result = memset_explicit(password, 0, sizeof password);
+      |                  ^~~~~~~~~~~~~~~
+library/memset-explicit/memset-explicit.c:30:18: error: initialization of 'void *' from 'int' makes pointer from integer without a cast [-Wint-conversion]

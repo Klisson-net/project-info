@@ -1,0 +1,4 @@
+library/math-classification/math-classification.c:42:22: error: use of undeclared identifier 'DBL_SNAN'
+   42 |   double signaling = DBL_SNAN;
+      |                      ^~~~~~~~
+1 error generated.

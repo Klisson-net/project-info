@@ -1,0 +1,7 @@
+library/memset-explicit/memset-explicit.c:30:18: error: use of undeclared identifier 'memset_explicit'
+   30 |   void *result = memset_explicit(password, 0, sizeof password);
+      |                  ^~~~~~~~~~~~~~~
+library/memset-explicit/memset-explicit.c:39:3: error: use of undeclared identifier 'memset_explicit'
+   39 |   memset_explicit(key + 1, 0x1FF, 2);
+      |   ^~~~~~~~~~~~~~~
+2 errors generated.

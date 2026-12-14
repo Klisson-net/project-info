@@ -1,0 +1,12 @@
+library/call-once/call-once.c: In function 'square':
+library/call-once/call-once.c:29:10: error: unknown type name 'once_flag'
+   29 |   static once_flag squares_ready = ONCE_FLAG_INIT;
+      |          ^~~~~~~~~
+library/call-once/call-once.c:29:36: error: 'ONCE_FLAG_INIT' undeclared (first use in this function)
+   29 |   static once_flag squares_ready = ONCE_FLAG_INIT;
+      |                                    ^~~~~~~~~~~~~~
+library/call-once/call-once.c:29:36: note: each undeclared identifier is reported only once for each function it appears in
+library/call-once/call-once.c:30:3: error: implicit declaration of function 'call_once'; did you mean 'calloc'? [-Wimplicit-function-declaration]
+   30 |   call_once(&squares_ready, compute_squares);
+      |   ^~~~~~~~~
+      |   calloc

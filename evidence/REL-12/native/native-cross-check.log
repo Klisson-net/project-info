@@ -1,0 +1,262 @@
+PASS gcc-14 attributes
+PASS clang-21 attributes
+PASS gcc-14 auto
+PASS clang-21 auto
+PASS gcc-14 basic-character-set
+PASS clang-21 basic-character-set
+PASS gcc-14 binary-constants
+PASS clang-21 binary-constants
+PASS gcc-14 bitint
+PASS clang-21 bitint
+PASS gcc-14 bool-true-false
+PASS clang-21 bool-true-false
+PASS gcc-14 constexpr
+PASS clang-21 constexpr
+PASS gcc-14 deprecated
+PASS clang-21 deprecated
+PASS gcc-14 digit-separators
+PASS clang-21 digit-separators
+PASS gcc-14 elifdef
+PASS clang-21 elifdef
+BUILD-FAIL gcc-14 embed
+language/embed/embed.c:26:2: error: invalid preprocessing directive #embed
+   26 | #embed "message.txt" suffix(, 0)
+      |  ^~~~~
+language/embed/embed.c:25:28: error: zero or negative size array 'message'
+   25 | static const unsigned char message[] = {
+PASS clang-21 embed
+PASS gcc-14 empty-initializer
+PASS clang-21 empty-initializer
+PASS gcc-14 enum-fixed-type
+PASS clang-21 enum-fixed-type
+PASS gcc-14 enum-wide-values
+PASS clang-21 enum-wide-values
+PASS gcc-14 fallthrough
+PASS clang-21 fallthrough
+DIFF gcc-14 feature-tests
+3c3
+< __STDC_VERSION__ = 202311: C23 or later
+---
+> __STDC_VERSION__ = 202000: before C23
+PASS clang-21 feature-tests
+PASS gcc-14 function-prototypes
+PASS clang-21 function-prototypes
+PASS gcc-14 keywords
+PASS clang-21 keywords
+PASS gcc-14 labels
+PASS clang-21 labels
+PASS gcc-14 maybe-unused
+PASS clang-21 maybe-unused
+PASS gcc-14 no-trigraphs
+PASS clang-21 no-trigraphs
+PASS gcc-14 nodiscard
+PASS clang-21 nodiscard
+PASS gcc-14 noreturn
+PASS clang-21 noreturn
+PASS gcc-14 nullptr
+PASS clang-21 nullptr
+PASS gcc-14 qualified-array-pointers
+PASS clang-21 qualified-array-pointers
+PASS gcc-14 static-assert
+PASS clang-21 static-assert
+PASS gcc-14 tag-compatibility
+PASS clang-21 tag-compatibility
+PASS gcc-14 twos-complement
+PASS clang-21 twos-complement
+PASS gcc-14 typeof
+PASS clang-21 typeof
+PASS gcc-14 u8-characters
+PASS clang-21 u8-characters
+PASS gcc-14 unicode-identifiers
+PASS clang-21 unicode-identifiers
+PASS gcc-14 unicode-strings
+PASS clang-21 unicode-strings
+PASS gcc-14 unnamed-parameters
+PASS clang-21 unnamed-parameters
+PASS gcc-14 va-opt
+PASS clang-21 va-opt
+PASS gcc-14 variably-modified-types
+PASS clang-21 variably-modified-types
+PASS gcc-14 variadic-functions
+PASS clang-21 variadic-functions
+PASS gcc-14 warning-directive
+PASS clang-21 warning-directive
+PASS gcc-14 atomic-char8
+PASS clang-21 atomic-char8
+BUILD-FAIL gcc-14 call-once
+library/call-once/call-once.c: In function 'square':
+library/call-once/call-once.c:29:10: error: unknown type name 'once_flag'
+   29 |   static once_flag squares_ready = ONCE_FLAG_INIT;
+      |          ^~~~~~~~~
+library/call-once/call-once.c:29:36: error: 'ONCE_FLAG_INIT' undeclared (first use in this function)
+BUILD-FAIL clang-21 call-once
+library/call-once/call-once.c:29:10: error: unknown type name 'once_flag'
+   29 |   static once_flag squares_ready = ONCE_FLAG_INIT;
+      |          ^
+library/call-once/call-once.c:29:36: error: use of undeclared identifier 'ONCE_FLAG_INIT'
+   29 |   static once_flag squares_ready = ONCE_FLAG_INIT;
+PASS gcc-14 checked-arithmetic
+PASS clang-21 checked-arithmetic
+PASS gcc-14 exact-width-formats
+PASS clang-21 exact-width-formats
+PASS gcc-14 float-characteristics
+BUILD-FAIL clang-21 float-characteristics
+library/float-characteristics/float-characteristics.c:27:15: error: use of undeclared identifier 'FLT_IS_IEC_60559'
+   27 | static_assert(FLT_IS_IEC_60559 && DBL_IS_IEC_60559);
+      |               ^~~~~~~~~~~~~~~~
+library/float-characteristics/float-characteristics.c:27:35: error: use of undeclared identifier 'DBL_IS_IEC_60559'
+   27 | static_assert(FLT_IS_IEC_60559 && DBL_IS_IEC_60559);
+BUILD-FAIL gcc-14 free-sized
+library/free-sized/free-sized.c: In function 'destroy':
+library/free-sized/free-sized.c:46:3: error: implicit declaration of function 'free_sized' [-Wimplicit-function-declaration]
+   46 |   free_sized(list->items, list->capacity * sizeof *list->items);
+      |   ^~~~~~~~~~
+library/free-sized/free-sized.c: In function 'main':
+BUILD-FAIL clang-21 free-sized
+library/free-sized/free-sized.c:46:3: error: use of undeclared identifier 'free_sized'
+   46 |   free_sized(list->items, list->capacity * sizeof *list->items);
+      |   ^~~~~~~~~~
+library/free-sized/free-sized.c:69:3: error: use of undeclared identifier 'free_aligned_sized'
+   69 |   free_aligned_sized(block, alignment, size);
+DIFF gcc-14 header-versions
+3,4c3,4
+< <math.h>       has all of C23
+< <tgmath.h>     has all of C23
+---
+> <math.h>       lacks some of C23
+> <tgmath.h>     lacks some of C23
+DIFF clang-21 header-versions
+3,4c3,4
+< <math.h>       has all of C23
+< <tgmath.h>     has all of C23
+---
+> <math.h>       lacks some of C23
+> <tgmath.h>     lacks some of C23
+PASS gcc-14 llogb
+PASS clang-21 llogb
+PASS gcc-14 math-classification
+BUILD-FAIL clang-21 math-classification
+library/math-classification/math-classification.c:42:22: error: use of undeclared identifier 'DBL_SNAN'
+   42 |   double signaling = DBL_SNAN;
+      |                      ^~~~~~~~
+1 error generated.
+BUILD-FAIL gcc-14 math-exp-log
+library/math-exp-log/math-exp-log.c: In function 'main':
+library/math-exp-log/math-exp-log.c:29:69: error: implicit declaration of function 'exp2m1'; did you mean 'expm1'? [-Wimplicit-function-declaration]
+   29 |   printf("  exp2(x) - 1    = %-12g exp2m1(x)  = %g\n", exp2(x) - 1, exp2m1(x));
+      |                                                                     ^~~~~~
+      |                                                                     expm1
+BUILD-FAIL clang-21 math-exp-log
+library/math-exp-log/math-exp-log.c:29:69: error: use of undeclared identifier 'exp2m1'; did you mean 'expm1'?
+   29 |   printf("  exp2(x) - 1    = %-12g exp2m1(x)  = %g\n", exp2(x) - 1, exp2m1(x));
+      |                                                                     ^~~~~~
+      |                                                                     expm1
+/usr/include/x86_64-linux-gnu/bits/mathcalls.h:119:17: note: 'expm1' declared here
+PASS gcc-14 math-min-max
+PASS clang-21 math-min-max
+PASS gcc-14 math-narrowing
+PASS clang-21 math-narrowing
+BUILD-FAIL gcc-14 math-pi
+library/math-pi/math-pi.c: In function 'main':
+library/math-pi/math-pi.c:30:55: error: implicit declaration of function 'cospi' [-Wimplicit-function-declaration]
+   30 |     printf("%7d  %-20s (%g, %g)\n", degrees, with_pi, cospi(half_turns), sinpi(half_turns));
+      |                                                       ^~~~~
+library/math-pi/math-pi.c:30:74: error: implicit declaration of function 'sinpi' [-Wimplicit-function-declaration]
+BUILD-FAIL clang-21 math-pi
+library/math-pi/math-pi.c:30:55: error: use of undeclared identifier 'cospi'
+   30 |     printf("%7d  %-20s (%g, %g)\n", degrees, with_pi, cospi(half_turns), sinpi(half_turns));
+      |                                                       ^~~~~
+library/math-pi/math-pi.c:30:74: error: use of undeclared identifier 'sinpi'
+   30 |     printf("%7d  %-20s (%g, %g)\n", degrees, with_pi, cospi(half_turns), sinpi(half_turns));
+BUILD-FAIL gcc-14 math-powers
+library/math-powers/math-powers.c: In function 'main':
+library/math-powers/math-powers.c:26:60: error: implicit declaration of function 'compoundn' [-Wimplicit-function-declaration]
+   26 |   printf("1000 at 5%% a year for 10 years: %.2f\n", 1000 * compoundn(0.05, 10));
+      |                                                            ^~~~~~~~~
+library/math-powers/math-powers.c:26:47: error: format '%f' expects argument of type 'double', but argument 2 has type 'int' [-Werror=format=]
+BUILD-FAIL clang-21 math-powers
+library/math-powers/math-powers.c:26:60: error: use of undeclared identifier 'compoundn'
+   26 |   printf("1000 at 5%% a year for 10 years: %.2f\n", 1000 * compoundn(0.05, 10));
+      |                                                            ^~~~~~~~~
+library/math-powers/math-powers.c:27:70: error: use of undeclared identifier 'pown'
+   27 |   printf("pown(2, 10) = %g, pown(-2, 3) = %g, pown(0.5, -2) = %g\n", pown(2, 10), pown(-2, 3),
+BUILD-FAIL gcc-14 math-rounding
+library/math-rounding/math-rounding.c: In function 'main':
+library/math-rounding/math-rounding.c:51:27: error: format '%g' expects argument of type 'double', but argument 3 has type '__intmax_t' {aka 'long int'} [-Werror=format=]
+   51 |   printf("%g rounded up: %g, down: %g, toward zero: %g, to nearest: %g or %g (even)\n", x,
+      |                          ~^
+      |                           |
+BUILD-FAIL clang-21 math-rounding
+library/math-rounding/math-rounding.c:52:10: error: format specifies type 'double' but the argument has type '__intmax_t' (aka 'long') [-Werror,-Wformat]
+   51 |   printf("%g rounded up: %g, down: %g, toward zero: %g, to nearest: %g or %g (even)\n", x,
+      |                          ~~
+      |                          %ld
+   52 |          fromfp(x, FP_INT_UPWARD, 8), fromfp(x, FP_INT_DOWNWARD, 8),
+BUILD-FAIL gcc-14 memalignment
+library/memalignment/memalignment.c: In function 'choose_path':
+library/memalignment/memalignment.c:21:10: error: implicit declaration of function 'memalignment' [-Wimplicit-function-declaration]
+   21 |   return memalignment(data) >= 16 ? "aligned" : "unaligned";
+      |          ^~~~~~~~~~~~
+library/memalignment/memalignment.c: In function 'main':
+BUILD-FAIL clang-21 memalignment
+library/memalignment/memalignment.c:21:10: error: use of undeclared identifier 'memalignment'
+   21 |   return memalignment(data) >= 16 ? "aligned" : "unaligned";
+      |          ^~~~~~~~~~~~
+library/memalignment/memalignment.c:29:65: error: use of undeclared identifier 'memalignment'
+   29 |   for (size_t offset = 1; offset <= 8; offset++) printf(" %zu", memalignment(buffer + offset));
+PASS gcc-14 memccpy
+PASS clang-21 memccpy
+BUILD-FAIL gcc-14 memset-explicit
+library/memset-explicit/memset-explicit.c: In function 'main':
+library/memset-explicit/memset-explicit.c:30:18: error: implicit declaration of function 'memset_explicit' [-Wimplicit-function-declaration]
+   30 |   void *result = memset_explicit(password, 0, sizeof password);
+      |                  ^~~~~~~~~~~~~~~
+library/memset-explicit/memset-explicit.c:30:18: error: initialization of 'void *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+BUILD-FAIL clang-21 memset-explicit
+library/memset-explicit/memset-explicit.c:30:18: error: use of undeclared identifier 'memset_explicit'
+   30 |   void *result = memset_explicit(password, 0, sizeof password);
+      |                  ^~~~~~~~~~~~~~~
+library/memset-explicit/memset-explicit.c:39:3: error: use of undeclared identifier 'memset_explicit'
+   39 |   memset_explicit(key + 1, 0x1FF, 2);
+PASS gcc-14 nextup-nextdown
+PASS clang-21 nextup-nextdown
+PASS gcc-14 printf-binary
+PASS clang-21 printf-binary
+PASS gcc-14 scanf-binary
+PASS clang-21 scanf-binary
+PASS gcc-14 stdbit-counting
+PASS clang-21 stdbit-counting
+PASS gcc-14 stdbit-endian
+PASS clang-21 stdbit-endian
+PASS gcc-14 stdbit-first
+PASS clang-21 stdbit-first
+PASS gcc-14 stdbit-powers-of-two
+PASS clang-21 stdbit-powers-of-two
+PASS gcc-14 strdup
+PASS clang-21 strdup
+PASS gcc-14 strfrom
+PASS clang-21 strfrom
+PASS gcc-14 strftime-month-names
+PASS clang-21 strftime-month-names
+PASS gcc-14 strtol-binary
+PASS clang-21 strtol-binary
+BUILD-FAIL gcc-14 tgmath
+library/tgmath/tgmath.c: In function 'main':
+library/tgmath/tgmath.c:33:38: error: implicit declaration of function 'sinpi' [-Wimplicit-function-declaration]
+   33 |   printf("sinpi(0.5f) = %g, a %s\n", sinpi(0.5f), TYPE_NAME(sinpi(0.5f)));
+      |                                      ^~~~~
+library/tgmath/tgmath.c:33:26: error: format '%g' expects argument of type 'double', but argument 2 has type 'int' [-Werror=format=]
+BUILD-FAIL clang-21 tgmath
+library/tgmath/tgmath.c:33:38: error: use of undeclared identifier 'sinpi'
+   33 |   printf("sinpi(0.5f) = %g, a %s\n", sinpi(0.5f), TYPE_NAME(sinpi(0.5f)));
+      |                                      ^~~~~
+library/tgmath/tgmath.c:33:61: error: use of undeclared identifier 'sinpi'
+   33 |   printf("sinpi(0.5f) = %g, a %s\n", sinpi(0.5f), TYPE_NAME(sinpi(0.5f)));
+PASS gcc-14 time-r-functions
+PASS clang-21 time-r-functions
+PASS gcc-14 timegm
+PASS clang-21 timegm
+PASS gcc-14 timespec-getres
+PASS clang-21 timespec-getres
+PASS gcc-14 unreachable
+PASS clang-21 unreachable

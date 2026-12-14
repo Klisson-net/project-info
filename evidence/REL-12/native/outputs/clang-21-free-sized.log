@@ -1,0 +1,7 @@
+library/free-sized/free-sized.c:46:3: error: use of undeclared identifier 'free_sized'
+   46 |   free_sized(list->items, list->capacity * sizeof *list->items);
+      |   ^~~~~~~~~~
+library/free-sized/free-sized.c:69:3: error: use of undeclared identifier 'free_aligned_sized'
+   69 |   free_aligned_sized(block, alignment, size);
+      |   ^~~~~~~~~~~~~~~~~~
+2 errors generated.

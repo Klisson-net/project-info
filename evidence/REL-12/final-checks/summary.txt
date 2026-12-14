@@ -1,0 +1,13 @@
+branch head 7b9a543 (docs(REL-12): build the labs from a plain command line with the pinned C library)
+format exit 0 (4 s)
+lint exit 0 (12 s)
+typecheck exit 0 (5 s)
+workspace-test exit 0 (10 s)
+bundle-verify exit 0 (4 s)
+c23-compat-check exit 0 (238 s)
+INVENTORY.md identical to pnpm check --markdown
+c23-compat-labs exit 0 (17 s)
+labs/COVERAGE.md identical to pnpm labs --markdown
+c23-compat-build exit 0 (8 s)
+labs-plain-command-line exit 0 (18 s)
+done

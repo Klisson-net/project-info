@@ -1,0 +1,95 @@
+# Pinned Clang (@yowasp/clang 21.1.4-3, wasm32-wasip1, wasi-libc headers without the overlay)
+# flags: -std=c23 -pedantic-errors -Wall -Wextra -Werror -c
+=== h1.c: refused or crashed: RuntimeError: unreachable
+Assertion failed: CGF.getContext().hasSameUnqualifiedType(E->getSubExpr()->getType(), E->getType()) && "Implicit cast types must be compatible" (/home/runner/work/clang/clang/llvm-src/clang/lib/CodeGen/CGExprAgg.cpp: VisitCastExpr: 1028)
+=== h4.c: refused or crashed: RuntimeError: unreachable
+Assertion failed: CGF.getContext().hasSameUnqualifiedType(E->getSubExpr()->getType(), E->getType()) && "Implicit cast types must be compatible" (/home/runner/work/clang/clang/llvm-src/clang/lib/CodeGen/CGExprAgg.cpp: VisitCastExpr: 1028)
+=== g1.c: refused or crashed: RuntimeError: unreachable
+Assertion failed: CGF.getContext().hasSameUnqualifiedType(E->getSubExpr()->getType(), E->getType()) && "Implicit cast types must be compatible" (/home/runner/work/clang/clang/llvm-src/clang/lib/CodeGen/CGExprAgg.cpp: VisitCastExpr: 1028)
+=== p1.c: refused or crashed: RuntimeError: unreachable
+Assertion failed: CGF.getContext().hasSameUnqualifiedType(E->getSubExpr()->getType(), E->getType()) && "Implicit cast types must be compatible" (/home/runner/work/clang/clang/llvm-src/clang/lib/CodeGen/CGExprAgg.cpp: VisitCastExpr: 1028)
+=== p2.c: refused or crashed: RuntimeError: unreachable
+Assertion failed: CGF.getContext().hasSameUnqualifiedType(E->getSubExpr()->getType(), E->getType()) && "Implicit cast types must be compatible" (/home/runner/work/clang/clang/llvm-src/clang/lib/CodeGen/CGExprAgg.cpp: VisitCastExpr: 1028)
+=== h3.c: compiles
+=== h5.c: compiles
+=== p3.c: compiles
+=== p4.c: compiles
+=== p5.c: compiles
+=== c1.c: refused or crashed: Error: Exited with status 1
+main.c:3:15: error: expression is not an integer constant expression; folding it to a constant is a GNU extension [-Werror,-Wgnu-folding-constant]
+    3 | static_assert(origin.y == 1);
+      |               ^~~~~~~~~~~~~
+1 error generated.
+=== c2.c: refused or crashed: Error: Exited with status 1
+main.c:3:12: error: expression is not an integer constant expression; folding it to a constant is a GNU extension [-Werror,-Wgnu-folding-constant]
+    3 | enum { e = origin.y };
+      |            ^~~~~~~~
+1 error generated.
+=== c3.c: refused or crashed: Error: Exited with status 1
+main.c:3:12: error: variable length array folded to constant array as an extension [-Werror,-Wgnu-folding-constant]
+    3 | static int table[origin.y + 1];
+      |            ^
+1 error generated.
+=== c4.c: compiles
+=== enum-switch.c: compiles
+=== nopragma.c: refused or crashed: Error: Exited with status 1
+main.c:29:13: error: invalid conversion specifier '8' [-Werror,-Wformat-invalid-specifier]
+   29 |   printf("%w8d %w16u %w32d %w64u\n", smallest, port, balance, largest);
+      |           ~~^
+main.c:29:18: error: invalid conversion specifier '1' [-Werror,-Wformat-invalid-specifier]
+   29 |   printf("%w8d %w16u %w32d %w64u\n", smallest, port, balance, largest);
+      |                ~~^
+main.c:29:24: error: invalid conversion specifier '3' [-Werror,-Wformat-invalid-specifier]
+   29 |   printf("%w8d %w16u %w32d %w64u\n", smallest, port, balance, largest);
+      |                      ~~^
+main.c:29:30: error: invalid conversion specifier '6' [-Werror,-Wformat-invalid-specifier]
+   29 |   printf("%w8d %w16u %w32d %w64u\n", smallest, port, balance, largest);
+      |                            ~~^
+main.c:29:48: error: data argument not used by format string [-Werror,-Wformat-extra-args]
+   29 |   printf("%w8d %w16u %w32d %w64u\n", smallest, port, balance, largest);
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~            ^
+main.c:30:15: error: invalid conversion specifier '1' [-Werror,-Wformat-invalid-specifier]
+   30 |   printf("0x%w16X in binary: %w16b\n", port, port);
+      |             ~~^
+main.c:30:32: error: invalid conversion specifier '1' [-Werror,-Wformat-invalid-specifier]
+   30 |   printf("0x%w16X in binary: %w16b\n", port, port);
+      |                              ~~^
+main.c:30:46: error: data argument not used by format string [-Werror,-Wformat-extra-args]
+   30 |   printf("0x%w16X in binary: %w16b\n", port, port);
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~        ^
+main.c:34:12: error: length modifier 'w' results in undefined behavior or no effect with 'f' conversion specifier [-Werror,-Wformat]
+   34 |   printf("%wf16d steps, level %w8u\n", steps, level);
+      |           ~^~
+main.c:34:40: error: format specifies type 'double' but the argument has type 'int_fast16_t' (aka 'short') [-Werror,-Wformat]
+   34 |   printf("%wf16d steps, level %w8u\n", steps, level);
+      |           ~~~                          ^~~~~
+      |           %hd
+main.c:34:33: error: invalid conversion specifier '8' [-Werror,-Wformat-invalid-specifier]
+   34 |   printf("%wf16d steps, level %w8u\n", steps, level);
+      |                               ~~^
+main.c:34:47: error: data argument not used by format string [-Werror,-Wformat-extra-args]
+   34 |   printf("%wf16d steps, level %w8u\n", steps, level);
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~         ^
+main.c:40:31: error: invalid conversion specifier '3' [-Werror,-Wformat-invalid-specifier]
+   40 |   if (sscanf("2024-12-14", "%w32d-%w8u-%wf32d", &year, &month, &day) == 3)
+      |                             ~~^
+main.c:40:37: error: invalid conversion specifier '8' [-Werror,-Wformat-invalid-specifier]
+   40 |   if (sscanf("2024-12-14", "%w32d-%w8u-%wf32d", &year, &month, &day) == 3)
+      |                                ~~~~~^
+main.c:40:41: error: length modifier 'w' results in undefined behavior or no effect with 'f' conversion specifier [-Werror,-Wformat]
+   40 |   if (sscanf("2024-12-14", "%w32d-%w8u-%wf32d", &year, &month, &day) == 3)
+      |                                        ~^~
+main.c:40:56: error: data argument not used by format string [-Werror,-Wformat-extra-args]
+   40 |   if (sscanf("2024-12-14", "%w32d-%w8u-%wf32d", &year, &month, &day) == 3)
+      |                            ~~~~~~~~~~~~~~~~~~~         ^
+main.c:41:20: error: invalid conversion specifier '3' [-Werror,-Wformat-invalid-specifier]
+   41 |     printf("year %w32d, month %w8u, day %wf32d\n", year, month, day);
+      |                  ~~^
+main.c:41:33: error: invalid conversion specifier '8' [-Werror,-Wformat-invalid-specifier]
+   41 |     printf("year %w32d, month %w8u, day %wf32d\n", year, month, day);
+      |                               ~~^
+main.c:41:42: error: length modifier 'w' results in undefined behavior or no effect with 'f' conversion specifier [-Werror,-Wformat]
+   41 |     printf("year %w32d, month %w8u, day %wf32d\n", year, month, day);
+      |                                         ~^~
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+20 errors generated.

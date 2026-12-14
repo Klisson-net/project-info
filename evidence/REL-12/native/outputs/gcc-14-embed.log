@@ -1,0 +1,28 @@
+language/embed/embed.c:26:2: error: invalid preprocessing directive #embed
+   26 | #embed "message.txt" suffix(, 0)
+      |  ^~~~~
+language/embed/embed.c:25:28: error: zero or negative size array 'message'
+   25 | static const unsigned char message[] = {
+      |                            ^~~~~~~
+language/embed/embed.c:31:2: error: invalid preprocessing directive #embed
+   31 | #embed "message.txt" limit(5)
+      |  ^~~~~
+language/embed/embed.c:30:28: error: zero or negative size array 'greeting'
+   30 | static const unsigned char greeting[] = {
+      |                            ^~~~~~~~
+language/embed/embed.c:36:2: error: invalid preprocessing directive #embed
+   36 | #embed "empty.bin" if_empty(42)
+      |  ^~~~~
+language/embed/embed.c:35:28: error: zero or negative size array 'nothing'
+   35 | static const unsigned char nothing[] = {
+      |                            ^~~~~~~
+language/embed/embed.c: In function 'main':
+language/embed/embed.c:45:16: error: missing binary operator before token "("
+   45 | #if __has_embed("message.txt") == __STDC_EMBED_FOUND__
+      |                ^
+language/embed/embed.c:48:16: error: missing binary operator before token "("
+   48 | #if __has_embed("empty.bin") == __STDC_EMBED_EMPTY__
+      |                ^
+language/embed/embed.c:51:16: error: missing binary operator before token "("
+   51 | #if __has_embed("missing.bin") == __STDC_EMBED_NOT_FOUND__
+      |                ^

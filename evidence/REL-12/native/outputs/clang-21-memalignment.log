@@ -1,0 +1,13 @@
+library/memalignment/memalignment.c:21:10: error: use of undeclared identifier 'memalignment'
+   21 |   return memalignment(data) >= 16 ? "aligned" : "unaligned";
+      |          ^~~~~~~~~~~~
+library/memalignment/memalignment.c:29:65: error: use of undeclared identifier 'memalignment'
+   29 |   for (size_t offset = 1; offset <= 8; offset++) printf(" %zu", memalignment(buffer + offset));
+      |                                                                 ^~~~~~~~~~~~
+library/memalignment/memalignment.c:33:35: error: use of undeclared identifier 'memalignment'
+   33 |   printf("a null pointer: %zu\n", memalignment(nullptr));
+      |                                   ^~~~~~~~~~~~
+library/memalignment/memalignment.c:39:10: error: use of undeclared identifier 'memalignment'
+   39 |          memalignment(memory) >= alignof(max_align_t) ? "yes" : "no");
+      |          ^~~~~~~~~~~~
+4 errors generated.

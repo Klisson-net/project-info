@@ -1,0 +1,25 @@
+=== Fault 1: the unreachable lab no longer claims the item it shows (lab.json)
+  "library": ["nullptr_t"]
+     × cover every C23 feature and item that the toolchain or a unit provides, and claim nothing else 8ms
+     × are listed in labs/COVERAGE.md as `pnpm labs --markdown` prints it 6ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
++   "inventory.ts: no lab shows \"unreachable\", which the pinned toolchain provides.",
+  Which [labs](README.md) show each C23 addition: every feature of the language that [language.ts](../language.ts) lists, and every item of the library that [inventory.ts](../inventory.ts) lists. Each feature that the pinned Clang supports, and each item that the pinned toolchain or a [unit](../units) of the overlay provides, has at least one lab: `pnpm test` and `pnpm labs` fail otherwise. The others are listed with the reason that no lab shows them. [INVENTORY.md](../INVENTORY.md) names the pinned toolchain.
+      Tests  2 failed | 11 passed (13)
+vitest exit 1
+
+=== Fault 2: labs/COVERAGE.md edited by hand (a lab added to the unreachable row)
+2
+     × are listed in labs/COVERAGE.md as `pnpm labs --markdown` prints it 9ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 12 passed (13)
+vitest exit 1
+
+=== Fault 3: the atomic-char8 lab claims char8_t, which nothing provides yet
+  "library": ["atomic_char8_t, ATOMIC_CHAR8_T_LOCK_FREE", "char8_t"]
+FAIL labs/library/atomic-char8: shows "char8_t", which neither the pinned toolchain nor a unit provides.
+1 lab check(s) failed.
+pnpm labs exit 1
+
+=== After restoring
+      Tests  13 passed (13)

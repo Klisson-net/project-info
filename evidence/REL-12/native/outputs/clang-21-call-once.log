@@ -1,0 +1,14 @@
+library/call-once/call-once.c:29:10: error: unknown type name 'once_flag'
+   29 |   static once_flag squares_ready = ONCE_FLAG_INIT;
+      |          ^
+library/call-once/call-once.c:29:36: error: use of undeclared identifier 'ONCE_FLAG_INIT'
+   29 |   static once_flag squares_ready = ONCE_FLAG_INIT;
+      |                                    ^~~~~~~~~~~~~~
+library/call-once/call-once.c:30:3: error: use of undeclared identifier 'call_once'; did you mean 'calloc'?
+   30 |   call_once(&squares_ready, compute_squares);
+      |   ^~~~~~~~~
+      |   calloc
+/usr/include/stdlib.h:675:14: note: 'calloc' declared here
+  675 | extern void *calloc (size_t __nmemb, size_t __size)
+      |              ^
+3 errors generated.

@@ -1,0 +1,6 @@
+# __BITINT_MAXWIDTH__ (BITINT_MAXWIDTH in <limits.h>) and ATOMIC_CHAR8_T_LOCK_FREE per target, from the predefined macros
+# Ubuntu clang version 21.1.8 (++20251221032922+2078da43e25a-1~exp1~20251221153059.70); gcc-14 (Ubuntu 14.2.0-4ubuntu2~24.04.2) 14.2.0
+wasm32-wasip1 clang-21: #define __BITINT_MAXWIDTH__ 128 #define __CLANG_ATOMIC_CHAR8_T_LOCK_FREE 2 
+x86_64-linux-gnu clang-21: #define __BITINT_MAXWIDTH__ 8388608 #define __CLANG_ATOMIC_CHAR8_T_LOCK_FREE 2 
+aarch64-linux-gnu clang-21: #define __BITINT_MAXWIDTH__ 128 #define __CLANG_ATOMIC_CHAR8_T_LOCK_FREE 2 
+x86_64-linux-gnu gcc-14: #define __BITINT_MAXWIDTH__ 65535 #define __GCC_ATOMIC_CHAR8_T_LOCK_FREE 2 

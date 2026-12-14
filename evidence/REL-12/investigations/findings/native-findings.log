@@ -1,0 +1,47 @@
+# Native compilers, flags: -std=c23 -pedantic-errors -Wall -Wextra -Werror -c
+# gcc-14 (Ubuntu 14.2.0-4ubuntu2~24.04.2) 14.2.0
+# Ubuntu clang version 21.1.8 (++20251221032922+2078da43e25a-1~exp1~20251221153059.70)
+=== h1.c gcc-14: compiles
+=== h1.c clang-21: compiles
+=== h4.c gcc-14: compiles
+=== h4.c clang-21: compiles
+=== g1.c gcc-14: compiles
+=== g1.c clang-21: compiles
+=== p1.c gcc-14: compiles
+=== p1.c clang-21: compiles
+=== p2.c gcc-14: compiles
+=== p2.c clang-21: compiles
+=== c1.c gcc-14: compiles
+=== c1.c clang-21: refused
+probes/probe7/c1.c:3:15: error: expression is not an integer constant expression; folding it to a constant is a GNU extension [-Werror,-Wgnu-folding-constant]
+    3 | static_assert(origin.y == 1);
+      |               ^~~~~~~~~~~~~
+1 error generated.
+=== c2.c gcc-14: compiles
+=== c2.c clang-21: refused
+probes/probe7/c2.c:3:12: error: expression is not an integer constant expression; folding it to a constant is a GNU extension [-Werror,-Wgnu-folding-constant]
+    3 | enum { e = origin.y };
+      |            ^~~~~~~~
+1 error generated.
+=== c3.c gcc-14: compiles
+=== c3.c clang-21: refused
+probes/probe7/c3.c:3:12: error: variable length array folded to constant array as an extension [-Werror,-Wgnu-folding-constant]
+    3 | static int table[origin.y + 1];
+      |            ^
+1 error generated.
+=== c4.c gcc-14: compiles
+=== c4.c clang-21: compiles
+=== enum-switch.c gcc-14: refused
+findings/enum-switch.c: In function 'channel':
+findings/enum-switch.c:8:1: error: control reaches end of non-void function [-Werror=return-type]
+    8 | }
+      | ^
+cc1: all warnings being treated as errors
+=== enum-switch.c clang-21: compiles
+=== strndup-overread.c gcc-14: refused
+findings/strndup-overread.c: In function 'main':
+findings/strndup-overread.c:7:16: error: 'strndup' specified bound 100 exceeds source size 6 [-Werror=stringop-overread]
+    7 |   char *copy = strndup("short", 100);
+      |                ^~~~~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+=== strndup-overread.c clang-21: compiles

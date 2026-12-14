@@ -1,0 +1,23 @@
+library/memalignment/memalignment.c: In function 'choose_path':
+library/memalignment/memalignment.c:21:10: error: implicit declaration of function 'memalignment' [-Wimplicit-function-declaration]
+   21 |   return memalignment(data) >= 16 ? "aligned" : "unaligned";
+      |          ^~~~~~~~~~~~
+library/memalignment/memalignment.c: In function 'main':
+library/memalignment/memalignment.c:29:61: error: format '%zu' expects argument of type 'size_t', but argument 2 has type 'int' [-Werror=format=]
+   29 |   for (size_t offset = 1; offset <= 8; offset++) printf(" %zu", memalignment(buffer + offset));
+      |                                                           ~~^   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                             |   |
+      |                                                             |   int
+      |                                                             long unsigned int
+      |                                                           %u
+library/memalignment/memalignment.c:33:29: error: format '%zu' expects argument of type 'size_t', but argument 2 has type 'int' [-Werror=format=]
+   33 |   printf("a null pointer: %zu\n", memalignment(nullptr));
+      |                           ~~^     ~~~~~~~~~~~~~~~~~~~~~
+      |                             |     |
+      |                             |     int
+      |                             long unsigned int
+      |                           %u
+library/memalignment/memalignment.c:39:31: error: comparison of integer expressions of different signedness: 'int' and 'long unsigned int' [-Werror=sign-compare]
+   39 |          memalignment(memory) >= alignof(max_align_t) ? "yes" : "no");
+      |                               ^~
+cc1: all warnings being treated as errors

@@ -1,0 +1,12 @@
+[
+  {
+    "id": "no-emfile",
+    "what": "No limit on open file descriptors",
+    "file": "packages/browser-runtime/src/host.ts",
+    "find": "    if (open >= MAX_OPEN_FILES) return wasi.ERRNO_MFILE;",
+    "replace": "    void open;",
+    "tests": [
+      "test/files.test.ts"
+    ]
+  }
+]

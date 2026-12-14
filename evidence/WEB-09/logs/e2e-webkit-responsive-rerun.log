@@ -1,0 +1,50 @@
+
+Running 12 tests using 2 workers
+
+[webkit] {"what":"the compiler downloads, starts and compiles","keys":158,"medianKeyMs":12,"slowestKeyMs":51,"longestMainThreadPauseMs":208}
+  ✓   2 [webkit] › e2e/responsive.e2e.ts:158:1 › the editor stays usable while the compiler downloads, starts and compiles (11.2s)
+[webkit] {"what":"the compiler downloads, starts and compiles","keys":162,"medianKeyMs":12,"slowestKeyMs":147,"longestMainThreadPauseMs":400}
+  ✘   1 [webkit] › e2e/responsive.e2e.ts:158:1 › the editor stays usable while the compiler downloads, starts and compiles (11.4s)
+[webkit] {"what":"a program runs","keys":42,"medianKeyMs":5,"slowestKeyMs":13,"longestMainThreadPauseMs":13}
+  ✓   3 [webkit] › e2e/responsive.e2e.ts:181:1 › the editor stays usable while a program runs, and Stop ends the program and its worker (11.4s)
+[webkit] {"what":"a program runs","keys":41,"medianKeyMs":5,"slowestKeyMs":15,"longestMainThreadPauseMs":7}
+  ✓   4 [webkit] › e2e/responsive.e2e.ts:181:1 › the editor stays usable while a program runs, and Stop ends the program and its worker (12.7s)
+[webkit] {"what":"clang compiles a large file","keys":21,"medianKeyMs":4,"slowestKeyMs":19,"longestMainThreadPauseMs":16}
+[webkit] {"what":"clang compiles a large file","keys":18,"medianKeyMs":6,"slowestKeyMs":14,"longestMainThreadPauseMs":8}
+  ✓   6 [webkit] › e2e/responsive.e2e.ts:229:1 › Stop during a long build ends the compiler worker, and the next run starts a new one (12.5s)
+  ✓   5 [webkit] › e2e/responsive.e2e.ts:229:1 › Stop during a long build ends the compiler worker, and the next run starts a new one (16.9s)
+  ✓   7 [webkit] › e2e/responsive.e2e.ts:264:1 › Stop during the compiler download ends the compiler worker, and Run starts again (11.4s)
+  ✓   8 [webkit] › e2e/responsive.e2e.ts:264:1 › Stop during the compiler download ends the compiler worker, and Run starts again (10.4s)
+[webkit] {"what":"the compiler downloads, starts and compiles","keys":95,"medianKeyMs":8,"slowestKeyMs":40,"longestMainThreadPauseMs":136}
+  ✓   9 [webkit] › e2e/responsive.e2e.ts:158:1 › the editor stays usable while the compiler downloads, starts and compiles (5.8s)
+[webkit] {"what":"a program runs","keys":43,"medianKeyMs":4,"slowestKeyMs":8,"longestMainThreadPauseMs":7}
+  ✓  10 [webkit] › e2e/responsive.e2e.ts:181:1 › the editor stays usable while a program runs, and Stop ends the program and its worker (8.4s)
+[webkit] {"what":"clang compiles a large file","keys":20,"medianKeyMs":5,"slowestKeyMs":10,"longestMainThreadPauseMs":11}
+  ✓  11 [webkit] › e2e/responsive.e2e.ts:229:1 › Stop during a long build ends the compiler worker, and the next run starts a new one (12.3s)
+  ✓  12 [webkit] › e2e/responsive.e2e.ts:264:1 › Stop during the compiler download ends the compiler worker, and Run starts again (9.1s)
+
+
+  1) [webkit] › e2e/responsive.e2e.ts:158:1 › the editor stays usable while the compiler downloads, starts and compiles 
+
+    Error: longest main-thread pause while the compiler downloads, starts and compiles
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 250
+    Received:   400
+
+      137 |   expect(medianKey, `median key while ${what}`).toBeLessThan(MAX_MEDIAN_KEY_MS);
+      138 |   expect(slowestKey, `slowest key while ${what}`).toBeLessThan(MAX_KEY_MS);
+    > 139 |   expect(typing.longestPauseMs, `longest main-thread pause while ${what}`).toBeLessThan(
+          |                                                                            ^
+      140 |     MAX_MAIN_THREAD_PAUSE_MS,
+      141 |   );
+      142 | }
+        at expectUsable (/home/user/website_ide/apps/ide/e2e/responsive.e2e.ts:139:76)
+        at /home/user/website_ide/apps/ide/e2e/responsive.e2e.ts:168:3
+
+    Error Context: test-results/responsive.e2e.ts-the-edit-393de-wnloads-starts-and-compiles-webkit-repeat1/error-context.md
+
+  1 failed
+    [webkit] › e2e/responsive.e2e.ts:158:1 › the editor stays usable while the compiler downloads, starts and compiles 
+  11 passed (1.5m)

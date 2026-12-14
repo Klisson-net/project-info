@@ -1,6 +1,6 @@
 # WEB-09 — Enforce WASI capability limits and virtual files: evidence
 
-> **Archived** on 2026-12-14 from the project's working files. Apart from this note and the file paths of the screenshots, text files are unchanged. The screenshots were re-encoded as 256-colour PNG (0.5 MB instead of 1.2 MB) and moved from `screenshots/<scenario>-<engine>.png` to `screenshots/<engine>/<scenario>.png`; the screenshot script, which writes the first form, is `screenshots/take-screenshots.mjs`. PR #26 was open for review when this record was archived; `b20c846` is its branch commit.
+> **Archived** on 2026-12-14 from the project's working files. Apart from this note and the file paths of the screenshots, text files are unchanged. The screenshots were re-encoded as 256-colour PNG (0.5 MB instead of 1.2 MB) and moved from `screenshots/<scenario>-<engine>.png` to `screenshots/<engine>/<scenario>.png`; the screenshot script, which writes the first form, is `screenshots/take-screenshots.mjs`. PR #26 was open for review when this record was archived. It was merged on 2026-12-14 by rebase as website_ide [`8e6b532`](https://github.com/Klisson-net/website_ide/commit/8e6b53228fd9f17e9c60f95a5d047b8fd7b649a89dadddc094dd47ed8806d68a); `b20c846` below is its branch commit.
 
 Task: **WEB-09 — Enforce WASI capability limits and virtual files.** Done when: guest cannot access arbitrary host resources; unauthorized paths and imports fail.
 

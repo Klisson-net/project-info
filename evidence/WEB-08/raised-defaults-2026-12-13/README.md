@@ -1,6 +1,6 @@
 # WEB-08, raised default limits: evidence
 
-> **Archived** on 2026-12-13 from the project's working files. Apart from this note, text files are unchanged; the screenshots and terminal images were re-encoded as 256-colour PNG (2.7 MB instead of 5.8 MB). PR #25 was open for review when this record was archived; `e64c0e0` is its branch commit.
+> **Archived** on 2026-12-13 from the project's working files. Apart from this note, text files are unchanged; the screenshots and terminal images were re-encoded as 256-colour PNG (2.7 MB instead of 5.8 MB). PR #25 was open for review when this record was archived. It was merged on 2026-12-14 by rebase, this commit as website_ide [`b2db12a`](https://github.com/Klisson-net/website_ide/commit/b2db12ab81c65539748150fd36bddbc688d8c6497cb769c8c13e8747aa61f91b); `e64c0e0` below is its branch commit.
 
 **Done when** (TODO.md, unchanged): infinite loops and excessive output terminate without loss of source.
 

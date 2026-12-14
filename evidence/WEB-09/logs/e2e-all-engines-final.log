@@ -1,0 +1,157 @@
+$ pnpm --recursive --workspace-concurrency=1 --no-bail test:e2e
+$ playwright test
+
+Running 30 tests using 2 workers
+
+  ✓   1 [chromium] › e2e/bundle.e2e.ts:138:1 › a clean browser downloads and verifies the pinned C bundle, then builds C with it (8.7s)
+  ✓   2 [firefox] › e2e/bundle.e2e.ts:138:1 › a clean browser downloads and verifies the pinned C bundle, then builds C with it (9.1s)
+  ✓   3 [chromium] › e2e/bundle.e2e.ts:187:1 › a corrupted file is rejected and the compiler never starts (6.0s)
+  ✓   4 [firefox] › e2e/bundle.e2e.ts:187:1 › a corrupted file is rejected and the compiler never starts (6.5s)
+  ✓   5 [chromium] › e2e/bundle.e2e.ts:209:1 › a truncated file is retried, then rejected (5.0s)
+  ✓   7 [chromium] › e2e/bundle.e2e.ts:221:1 › a changed manifest is rejected before any file is downloaded (259ms)
+  ✓   8 [chromium] › e2e/bundle.e2e.ts:232:1 › a missing bundle is reported as a download failure (195ms)
+  ✓   6 [firefox] › e2e/bundle.e2e.ts:209:1 › a truncated file is retried, then rejected (5.9s)
+  ✓  10 [firefox] › e2e/bundle.e2e.ts:221:1 › a changed manifest is rejected before any file is downloaded (542ms)
+  ✓  11 [firefox] › e2e/bundle.e2e.ts:232:1 › a missing bundle is reported as a download failure (496ms)
+  ✓   9 [chromium] › e2e/bundle.e2e.ts:243:1 › a cancelled download keeps the draft, activates nothing, and resumes on Try again (6.9s)
+  ✓  12 [firefox] › e2e/bundle.e2e.ts:243:1 › a cancelled download keeps the draft, activates nothing, and resumes on Try again (7.5s)
+  ✓  13 [chromium] › e2e/bundle.e2e.ts:276:1 › a connection failure is retried automatically (6.0s)
+  ✓  14 [firefox] › e2e/bundle.e2e.ts:276:1 › a connection failure is retried automatically (7.9s)
+  ✓  15 [chromium] › e2e/bundle.e2e.ts:290:1 › after repeated failures, Try again downloads only the missing file (7.4s)
+  ✓  16 [firefox] › e2e/bundle.e2e.ts:290:1 › after repeated failures, Try again downloads only the missing file (9.5s)
+  ✓  17 [chromium] › e2e/bundle.e2e.ts:314:1 › a second visit takes the verified bundle from the browser cache and downloads nothing (9.0s)
+  ✓  19 [chromium] › e2e/bundle.e2e.ts:338:1 › damaged files in the browser cache are rejected and downloaded again (12.2s)
+  ✓  18 [firefox] › e2e/bundle.e2e.ts:314:1 › a second visit takes the verified bundle from the browser cache and downloads nothing (13.8s)
+  ✓  21 [webkit] › e2e/bundle.e2e.ts:138:1 › a clean browser downloads and verifies the pinned C bundle, then builds C with it (8.0s)
+  ✓  22 [webkit] › e2e/bundle.e2e.ts:187:1 › a corrupted file is rejected and the compiler never starts (5.5s)
+  ✓  20 [firefox] › e2e/bundle.e2e.ts:338:1 › damaged files in the browser cache are rejected and downloaded again (15.5s)
+  ✓  23 [webkit] › e2e/bundle.e2e.ts:209:1 › a truncated file is retried, then rejected (4.6s)
+  ✓  24 [webkit] › e2e/bundle.e2e.ts:221:1 › a changed manifest is rejected before any file is downloaded (228ms)
+  ✓  25 [webkit] › e2e/bundle.e2e.ts:232:1 › a missing bundle is reported as a download failure (227ms)
+  ✓  26 [webkit] › e2e/bundle.e2e.ts:243:1 › a cancelled download keeps the draft, activates nothing, and resumes on Try again (6.0s)
+  ✓  27 [webkit] › e2e/bundle.e2e.ts:276:1 › a connection failure is retried automatically (5.6s)
+  ✓  28 [webkit] › e2e/bundle.e2e.ts:290:1 › after repeated failures, Try again downloads only the missing file (6.0s)
+  ✓  29 [webkit] › e2e/bundle.e2e.ts:314:1 › a second visit takes the verified bundle from the browser cache and downloads nothing (9.8s)
+  ✓  30 [webkit] › e2e/bundle.e2e.ts:338:1 › damaged files in the browser cache are rejected and downloaded again (11.9s)
+
+  30 passed (2.0m)
+$ playwright test
+
+Running 66 tests using 2 workers
+
+  ✓   2 [chromium] › e2e/capabilities.e2e.ts:114:1 › a program works in a folder of its own and cannot leave it (6.5s)
+  ✓   1 [chromium] › e2e/limits.e2e.ts:126:1 › an infinite loop is stopped by the run time limit, and the source, input and output stay (10.7s)
+  ✓   3 [chromium] › e2e/capabilities.e2e.ts:145:1 › a program that asks for network access is refused before it starts (6.0s)
+  ✓   5 [chromium] › e2e/capabilities.e2e.ts:166:1 › a program that imports a function from JavaScript is refused before it starts (5.6s)
+[chromium] output limit {"runMs":3426,"longestMainThreadPauseMs":64}
+  ✓   4 [chromium] › e2e/limits.e2e.ts:181:1 › endless output is stopped by the output limit, the page says what was kept, and stays usable (9.9s)
+  ✓   6 [chromium] › e2e/capabilities.e2e.ts:180:1 › a program that fills its folder gets ENOSPC and the page says so (6.1s)
+[chromium] memory limit: malloc gave 510 MiB, then NULL
+  ✓   7 [chromium] › e2e/limits.e2e.ts:229:1 › a program's memory stops growing at its memory limit, and malloc says so (6.7s)
+[chromium] {"what":"the compiler downloads, starts and compiles","keys":110,"medianKeyMs":5,"slowestKeyMs":15,"longestMainThreadPauseMs":18}
+  ✓   8 [chromium] › e2e/responsive.e2e.ts:158:1 › the editor stays usable while the compiler downloads, starts and compiles (6.0s)
+[chromium] {"what":"a program runs","keys":42,"medianKeyMs":4,"slowestKeyMs":24,"longestMainThreadPauseMs":18}
+  ✓   9 [chromium] › e2e/limits.e2e.ts:251:1 › a build longer than its time limit ends with its compiler worker, and the next run starts a new one (11.2s)
+  ✓  10 [chromium] › e2e/responsive.e2e.ts:181:1 › the editor stays usable while a program runs, and Stop ends the program and its worker (11.1s)
+  ✓  11 [chromium] › e2e/run.e2e.ts:75:1 › the hello-world fixture compiles and runs in a browser that has never loaded the compiler (5.6s)
+[chromium] {"what":"clang compiles a large file","keys":20,"medianKeyMs":5,"slowestKeyMs":14,"longestMainThreadPauseMs":12}
+  ✓  13 [chromium] › e2e/run.e2e.ts:154:1 › later runs reuse the compiler and show how each run ended (6.6s)
+  ✓  12 [chromium] › e2e/responsive.e2e.ts:229:1 › Stop during a long build ends the compiler worker, and the next run starts a new one (10.9s)
+  ✓  14 [chromium] › e2e/run.e2e.ts:216:1 › a failed compiler download is reported, keeps the draft, and Run tries again (6.1s)
+  ✓  15 [chromium] › e2e/responsive.e2e.ts:264:1 › Stop during the compiler download ends the compiler worker, and Run starts again (6.7s)
+  ✓  17 [chromium] › e2e/smoke.e2e.ts:3:1 › the production build opens the IDE page without errors (207ms)
+  ✓  16 [chromium] › e2e/run.e2e.ts:250:1 › a second visit runs with the compiler saved in this browser and downloads nothing (7.6s)
+  ✓  18 [chromium] › e2e/streams.e2e.ts:59:1 › the standard input sample reads the input typed in the page and shows both streams apart (6.5s)
+  ✓  20 [chromium] › e2e/streams.e2e.ts:94:1 › each output stream is kept up to its limit and the page says what was cut (6.7s)
+  ✓  19 [firefox] › e2e/capabilities.e2e.ts:114:1 › a program works in a folder of its own and cannot leave it (8.9s)
+  ✓  21 [chromium] › e2e/streams.e2e.ts:118:1 › output appears while the program runs and stays after Stop (9.1s)
+  ✓  22 [firefox] › e2e/capabilities.e2e.ts:145:1 › a program that asks for network access is refused before it starts (7.3s)
+  ✓  24 [firefox] › e2e/capabilities.e2e.ts:166:1 › a program that imports a function from JavaScript is refused before it starts (8.7s)
+  ✓  23 [chromium] › e2e/streams.e2e.ts:153:1 › an input over its limit is refused before anything starts (9.3s)
+[chromium] flood {"runMs":908,"longestMainThreadPauseMs":78}
+  ✓  26 [chromium] › e2e/streams.e2e.ts:176:1 › the page stays usable while a program floods its output (7.7s)
+  ✓  25 [firefox] › e2e/capabilities.e2e.ts:180:1 › a program that fills its folder gets ENOSPC and the page says so (8.6s)
+[firefox] {"what":"the compiler downloads, starts and compiles","keys":133,"medianKeyMs":9,"slowestKeyMs":46,"longestMainThreadPauseMs":35}
+  ✓  27 [firefox] › e2e/responsive.e2e.ts:158:1 › the editor stays usable while the compiler downloads, starts and compiles (9.0s)
+  ✓  28 [firefox] › e2e/limits.e2e.ts:126:1 › an infinite loop is stopped by the run time limit, and the source, input and output stay (12.3s)
+[firefox] {"what":"a program runs","keys":39,"medianKeyMs":8,"slowestKeyMs":18,"longestMainThreadPauseMs":6}
+  ✓  29 [firefox] › e2e/responsive.e2e.ts:181:1 › the editor stays usable while a program runs, and Stop ends the program and its worker (11.7s)
+[firefox] output limit {"runMs":5089,"longestMainThreadPauseMs":51}
+  ✓  30 [firefox] › e2e/limits.e2e.ts:181:1 › endless output is stopped by the output limit, the page says what was kept, and stays usable (13.8s)
+[firefox] {"what":"clang compiles a large file","keys":15,"medianKeyMs":11,"slowestKeyMs":53,"longestMainThreadPauseMs":111}
+  ✓  31 [firefox] › e2e/responsive.e2e.ts:229:1 › Stop during a long build ends the compiler worker, and the next run starts a new one (12.1s)
+[firefox] memory limit: malloc gave 510 MiB, then NULL
+  ✓  32 [firefox] › e2e/limits.e2e.ts:229:1 › a program's memory stops growing at its memory limit, and malloc says so (8.8s)
+  ✓  33 [firefox] › e2e/responsive.e2e.ts:264:1 › Stop during the compiler download ends the compiler worker, and Run starts again (11.8s)
+  ✓  34 [firefox] › e2e/limits.e2e.ts:251:1 › a build longer than its time limit ends with its compiler worker, and the next run starts a new one (12.6s)
+  ✓  36 [firefox] › e2e/smoke.e2e.ts:3:1 › the production build opens the IDE page without errors (616ms)
+  ✓  35 [firefox] › e2e/run.e2e.ts:75:1 › the hello-world fixture compiles and runs in a browser that has never loaded the compiler (7.8s)
+  ✓  37 [firefox] › e2e/streams.e2e.ts:59:1 › the standard input sample reads the input typed in the page and shows both streams apart (8.3s)
+  ✓  38 [firefox] › e2e/run.e2e.ts:154:1 › later runs reuse the compiler and show how each run ended (8.7s)
+  ✓  39 [firefox] › e2e/streams.e2e.ts:94:1 › each output stream is kept up to its limit and the page says what was cut (8.2s)
+  ✓  40 [firefox] › e2e/run.e2e.ts:216:1 › a failed compiler download is reported, keeps the draft, and Run tries again (8.6s)
+  ✓  41 [firefox] › e2e/streams.e2e.ts:118:1 › output appears while the program runs and stays after Stop (7.7s)
+  ✓  42 [firefox] › e2e/run.e2e.ts:250:1 › a second visit runs with the compiler saved in this browser and downloads nothing (12.6s)
+  ✓  43 [firefox] › e2e/streams.e2e.ts:153:1 › an input over its limit is refused before anything starts (13.9s)
+  ✓  44 [webkit] › e2e/capabilities.e2e.ts:114:1 › a program works in a folder of its own and cannot leave it (9.2s)
+[firefox] flood {"runMs":953,"longestMainThreadPauseMs":26}
+  ✓  45 [firefox] › e2e/streams.e2e.ts:176:1 › the page stays usable while a program floods its output (10.3s)
+  ✓  46 [webkit] › e2e/capabilities.e2e.ts:145:1 › a program that asks for network access is refused before it starts (7.9s)
+  ✓  47 [webkit] › e2e/limits.e2e.ts:126:1 › an infinite loop is stopped by the run time limit, and the source, input and output stay (10.2s)
+  ✓  48 [webkit] › e2e/capabilities.e2e.ts:166:1 › a program that imports a function from JavaScript is refused before it starts (7.6s)
+  ✓  50 [webkit] › e2e/capabilities.e2e.ts:180:1 › a program that fills its folder gets ENOSPC and the page says so (9.0s)
+[webkit] output limit {"runMs":4496,"longestMainThreadPauseMs":49}
+  ✓  49 [webkit] › e2e/limits.e2e.ts:181:1 › endless output is stopped by the output limit, the page says what was kept, and stays usable (13.6s)
+[webkit] {"what":"the compiler downloads, starts and compiles","keys":128,"medianKeyMs":11,"slowestKeyMs":101,"longestMainThreadPauseMs":335}
+  ✘  51 [webkit] › e2e/responsive.e2e.ts:158:1 › the editor stays usable while the compiler downloads, starts and compiles (9.0s)
+[webkit] memory limit: malloc gave 510 MiB, then NULL
+  ✓  52 [webkit] › e2e/limits.e2e.ts:229:1 › a program's memory stops growing at its memory limit, and malloc says so (8.2s)
+[webkit] {"what":"a program runs","keys":38,"medianKeyMs":6,"slowestKeyMs":16,"longestMainThreadPauseMs":7}
+  ✓  53 [webkit] › e2e/responsive.e2e.ts:181:1 › the editor stays usable while a program runs, and Stop ends the program and its worker (11.0s)
+  ✓  54 [webkit] › e2e/limits.e2e.ts:251:1 › a build longer than its time limit ends with its compiler worker, and the next run starts a new one (17.5s)
+[webkit] {"what":"clang compiles a large file","keys":20,"medianKeyMs":5,"slowestKeyMs":12,"longestMainThreadPauseMs":6}
+  ✓  55 [webkit] › e2e/responsive.e2e.ts:229:1 › Stop during a long build ends the compiler worker, and the next run starts a new one (13.2s)
+  ✓  56 [webkit] › e2e/run.e2e.ts:75:1 › the hello-world fixture compiles and runs in a browser that has never loaded the compiler (7.6s)
+  ✓  57 [webkit] › e2e/responsive.e2e.ts:264:1 › Stop during the compiler download ends the compiler worker, and Run starts again (12.1s)
+  ✓  59 [webkit] › e2e/smoke.e2e.ts:3:1 › the production build opens the IDE page without errors (382ms)
+  ✓  58 [webkit] › e2e/run.e2e.ts:154:1 › later runs reuse the compiler and show how each run ended (9.6s)
+  ✓  60 [webkit] › e2e/streams.e2e.ts:59:1 › the standard input sample reads the input typed in the page and shows both streams apart (9.1s)
+  ✓  61 [webkit] › e2e/run.e2e.ts:216:1 › a failed compiler download is reported, keeps the draft, and Run tries again (8.4s)
+  ✓  62 [webkit] › e2e/streams.e2e.ts:94:1 › each output stream is kept up to its limit and the page says what was cut (9.5s)
+  ✓  63 [webkit] › e2e/run.e2e.ts:250:1 › a second visit runs with the compiler saved in this browser and downloads nothing (14.6s)
+  ✓  64 [webkit] › e2e/streams.e2e.ts:118:1 › output appears while the program runs and stays after Stop (7.1s)
+  ✓  65 [webkit] › e2e/streams.e2e.ts:153:1 › an input over its limit is refused before anything starts (8.9s)
+[webkit] flood {"runMs":869,"longestMainThreadPauseMs":23}
+  ✓  66 [webkit] › e2e/streams.e2e.ts:176:1 › the page stays usable while a program floods its output (6.6s)
+
+
+  1) [webkit] › e2e/responsive.e2e.ts:158:1 › the editor stays usable while the compiler downloads, starts and compiles 
+
+    Error: longest main-thread pause while the compiler downloads, starts and compiles
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 250
+    Received:   335
+
+      137 |   expect(medianKey, `median key while ${what}`).toBeLessThan(MAX_MEDIAN_KEY_MS);
+      138 |   expect(slowestKey, `slowest key while ${what}`).toBeLessThan(MAX_KEY_MS);
+    > 139 |   expect(typing.longestPauseMs, `longest main-thread pause while ${what}`).toBeLessThan(
+          |                                                                            ^
+      140 |     MAX_MAIN_THREAD_PAUSE_MS,
+      141 |   );
+      142 | }
+        at expectUsable (/home/user/website_ide/apps/ide/e2e/responsive.e2e.ts:139:76)
+        at /home/user/website_ide/apps/ide/e2e/responsive.e2e.ts:168:3
+
+    Error Context: test-results/responsive.e2e.ts-the-edit-393de-wnloads-starts-and-compiles-webkit/error-context.md
+
+  1 failed
+    [webkit] › e2e/responsive.e2e.ts:158:1 › the editor stays usable while the compiler downloads, starts and compiles 
+  65 passed (5.1m)
+[ELIFECYCLE] Command failed with exit code 1.
+Error: ERR_PNPM_RECURSIVE_FAIL
+
+  × "pnpm recursive run" failed in 1 packages
+
+[ELIFECYCLE] Command failed with exit code 1.

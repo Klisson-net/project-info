@@ -1,0 +1,19 @@
+grant-sockets CAUGHT 5
+skip-import-check CAUGHT 3
+all-imports CAUGHT 1
+dotdot-escape CAUGHT 3
+absolute-path CAUGHT 1
+write-readonly CAUGHT 3
+read-writeonly CAUGHT 2
+no-bytes-limit-write CAUGHT 4
+no-bytes-limit-resize CAUGHT 1
+no-count-limit CAUGHT 1
+no-release CAUGHT 2
+rename-into-itself CAUGHT 1
+no-emfile CAUGHT 0
+no-utf8-check CAUGHT 2
+shim-filestat CAUGHT 1
+module-memory CAUGHT 1
+client-no-file-check CAUGHT 1
+ide-no-refused-text CAUGHT 1
+18 of 18 caught

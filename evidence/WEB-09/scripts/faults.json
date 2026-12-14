@@ -1,0 +1,191 @@
+[
+  {
+    "id": "grant-sockets",
+    "what": "Grant sock_send as if it were a file function",
+    "file": "packages/browser-runtime/src/capabilities.ts",
+    "find": "  [\"fd_write\", \"files\"],\n",
+    "replace": "  [\"fd_write\", \"files\"],\n  [\"sock_send\", \"files\"],\n",
+    "tests": [
+      "test/capabilities.test.ts",
+      "test/files.test.ts"
+    ]
+  },
+  {
+    "id": "skip-import-check",
+    "what": "Skip the import check before instantiation",
+    "file": "packages/browser-runtime/src/run.ts",
+    "find": "    if (refused.length > 0) return { kind: \"refused\", imports: refused, ...ended() };",
+    "replace": "    void refused;",
+    "tests": [
+      "test/run.test.ts",
+      "test/files.test.ts"
+    ]
+  },
+  {
+    "id": "all-imports",
+    "what": "Give the program every function of the shim, not only the granted ones",
+    "file": "packages/browser-runtime/src/host.ts",
+    "find": "      [WASI_MODULE]: grantedImports(this.#wasi.wasiImport),",
+    "replace": "      [WASI_MODULE]: { ...this.#wasi.wasiImport },",
+    "tests": [
+      "test/host.test.ts"
+    ]
+  },
+  {
+    "id": "dotdot-escape",
+    "what": "Let .. above the starting folder stay at the root instead of failing",
+    "file": "packages/browser-runtime/src/file-system.ts",
+    "find": "        if (folder === base || folder.parent === null) return { ret: wasi.ERRNO_NOTCAPABLE };",
+    "replace": "        if (folder === base || folder.parent === null) continue;",
+    "tests": [
+      "test/file-system.test.ts",
+      "test/files.test.ts"
+    ]
+  },
+  {
+    "id": "absolute-path",
+    "what": "Accept an absolute path in a WASI call, as if relative",
+    "file": "packages/browser-runtime/src/file-system.ts",
+    "find": "    if (path.startsWith(\"/\")) return { ret: wasi.ERRNO_NOTCAPABLE };",
+    "replace": "    if (path.startsWith(\"/\")) path = path.slice(1);",
+    "tests": [
+      "test/file-system.test.ts"
+    ]
+  },
+  {
+    "id": "write-readonly",
+    "what": "Let a file opened for reading be written",
+    "file": "packages/browser-runtime/src/file-system.ts",
+    "find": "    if (!this.#writable) return { ret: wasi.ERRNO_BADF, nwritten: 0 };\n    const position = this.#append",
+    "replace": "    const position = this.#append",
+    "tests": [
+      "test/file-system.test.ts",
+      "test/files.test.ts"
+    ]
+  },
+  {
+    "id": "read-writeonly",
+    "what": "Let a file opened for writing be read",
+    "file": "packages/browser-runtime/src/file-system.ts",
+    "find": "  override fd_read(size: number): { ret: number; data: Uint8Array } {\n    if (!this.#readable) return { ret: wasi.ERRNO_BADF, data: new Uint8Array(0) };",
+    "replace": "  override fd_read(size: number): { ret: number; data: Uint8Array } {",
+    "tests": [
+      "test/file-system.test.ts",
+      "test/files.test.ts"
+    ]
+  },
+  {
+    "id": "no-bytes-limit-write",
+    "what": "Write past the files limit",
+    "file": "packages/browser-runtime/src/file-system.ts",
+    "find": "    const count = Math.min(length, node.size + room - position);",
+    "replace": "    const count = length + 0 * room;",
+    "tests": [
+      "test/file-system.test.ts",
+      "test/files.test.ts"
+    ]
+  },
+  {
+    "id": "no-bytes-limit-resize",
+    "what": "Resize past the files limit",
+    "file": "packages/browser-runtime/src/file-system.ts",
+    "find": "    if (growth <= this.#limits.files - this.#bytes) return true;",
+    "replace": "    if (growth >= 0) return true;",
+    "tests": [
+      "test/file-system.test.ts"
+    ]
+  },
+  {
+    "id": "no-count-limit",
+    "what": "Create files past the fileCount limit",
+    "file": "packages/browser-runtime/src/file-system.ts",
+    "find": "    if (this.#count + 1 > this.#limits.fileCount) {",
+    "replace": "    if (this.#count + 1 > Infinity) {",
+    "tests": [
+      "test/file-system.test.ts",
+      "test/files.test.ts"
+    ]
+  },
+  {
+    "id": "no-release",
+    "what": "Never free a deleted file's bytes",
+    "file": "packages/browser-runtime/src/file-system.ts",
+    "find": "    if (node.linked || node.opens > 0) return;",
+    "replace": "    if (node.linked || node.opens > 0 || node.size >= 0) return;",
+    "tests": [
+      "test/file-system.test.ts"
+    ]
+  },
+  {
+    "id": "rename-into-itself",
+    "what": "Allow moving a folder into itself",
+    "file": "packages/browser-runtime/src/file-system.ts",
+    "find": "        if (folder === moving) return wasi.ERRNO_INVAL;",
+    "replace": "        if (folder === moving) break;",
+    "tests": [
+      "test/file-system.test.ts"
+    ]
+  },
+  {
+    "id": "no-emfile",
+    "what": "No limit on open file descriptors",
+    "file": "packages/browser-runtime/src/host.ts",
+    "find": "    if (open >= MAX_OPEN_FILES) return wasi.ERRNO_MFILE;",
+    "replace": "    void open;",
+    "tests": [
+      "test/files.test.ts"
+    ]
+  },
+  {
+    "id": "no-utf8-check",
+    "what": "Let paths that are not UTF-8 through",
+    "file": "packages/browser-runtime/src/host.ts",
+    "find": "      this.#readPath(pointerU32, length >>> 0);",
+    "replace": "      new TextDecoder().decode(new Uint8Array(this.#memory.buffer, pointerU32, length >>> 0));",
+    "tests": [
+      "test/host.test.ts",
+      "test/files.test.ts"
+    ]
+  },
+  {
+    "id": "shim-filestat",
+    "what": "Use the shim's filestat layout (times at 38, 46, 52)",
+    "file": "packages/browser-runtime/src/file-system.ts",
+    "find": "    view.setBigUint64(ptr + 40, this.atim, true);",
+    "replace": "    view.setBigUint64(ptr + 38, this.atim, true);",
+    "tests": [
+      "test/file-system.test.ts"
+    ]
+  },
+  {
+    "id": "module-memory",
+    "what": "Let the host use the module's exported memory",
+    "file": "packages/browser-runtime/src/host.ts",
+    "find": "      exports: { memory: this.#memory, _start: start as () => unknown },",
+    "replace": "      exports: { memory: instance.exports[\"memory\"] as WebAssembly.Memory, _start: start as () => unknown },",
+    "tests": [
+      "test/files.test.ts"
+    ]
+  },
+  {
+    "id": "client-no-file-check",
+    "what": "Send input files to the runner without checking them",
+    "file": "packages/browser-runtime/src/client.ts",
+    "find": "    checkVirtualFiles(files, limits);",
+    "replace": "    void checkVirtualFiles;",
+    "tests": [
+      "test/client.test.ts"
+    ]
+  },
+  {
+    "id": "ide-no-refused-text",
+    "what": "Say nothing specific when a program is refused",
+    "file": "apps/ide/src/run-view.ts",
+    "find": "    case \"refused\":\n      return refusedText(outcome.imports);",
+    "replace": "    case \"refused\":\n      return \"Finished\";",
+    "tests": [
+      "src/run-view.test.ts"
+    ],
+    "cwd": "apps/ide"
+  }
+]

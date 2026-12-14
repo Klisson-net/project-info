@@ -1,0 +1,11 @@
+[
+  {
+    "id": "no-emfile",
+    "what": "No limit on open file descriptors",
+    "caught": true,
+    "exit": 1,
+    "failing_tests": [
+      "× refuses more than 1024 open files with EMFILE 252ms"
+    ]
+  }
+]

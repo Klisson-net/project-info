@@ -1,0 +1,178 @@
+[
+  {
+    "id": "grant-sockets",
+    "what": "Grant sock_send as if it were a file function",
+    "caught": true,
+    "exit": 1,
+    "failing_tests": [
+      "× cover every function the WASI shim has, except networking and signals 10ms",
+      "× each belong to one capability 7ms",
+      "× grants the program's memory and the granted WASI functions, nothing else 1ms",
+      "× names networking, signals and threads, in the module's order 2ms",
+      "× refuses a program that uses sockets, naming the network 121ms"
+    ]
+  },
+  {
+    "id": "skip-import-check",
+    "what": "Skip the import check before instantiation",
+    "caught": true,
+    "exit": 1,
+    "failing_tests": [
+      "× refuses a program that uses sockets before it runs, naming the network 117ms",
+      "× refuses a program that imports a JavaScript function, and gives its files back untouched 97ms",
+      "× offers nothing but WASI and the memory: a module importing anything else is refused (WEB-09) 13ms"
+    ]
+  },
+  {
+    "id": "all-imports",
+    "what": "Give the program every function of the shim, not only the granted ones",
+    "caught": true,
+    "exit": 1,
+    "failing_tests": [
+      "× offers exactly the runner's memory and the granted WASI functions 11ms"
+    ]
+  },
+  {
+    "id": "dotdot-escape",
+    "what": "Let .. above the starting folder stay at the root instead of failing",
+    "caught": true,
+    "exit": 1,
+    "failing_tests": [
+      "× refuses an absolute path and .. above the starting folder with ENOTCAPABLE 7ms",
+      "× refuses to mix files and folders, a folder that is not empty, and names it cannot move 1ms",
+      "× sees only its directory: absolute paths stay inside it and .. cannot leave it 151ms"
+    ]
+  },
+  {
+    "id": "absolute-path",
+    "what": "Accept an absolute path in a WASI call, as if relative",
+    "caught": true,
+    "exit": 1,
+    "failing_tests": [
+      "× refuses an absolute path and .. above the starting folder with ENOTCAPABLE 7ms"
+    ]
+  },
+  {
+    "id": "write-readonly",
+    "what": "Let a file opened for reading be written",
+    "caught": true,
+    "exit": 1,
+    "failing_tests": [
+      "× lets a file opened for reading be read only, and one opened for writing be written only 10ms",
+      "× reports the rights a file has, and lets them be dropped but never added 4ms",
+      "× cannot write a file it opened for reading, nor read one it opened for writing 128ms"
+    ]
+  },
+  {
+    "id": "read-writeonly",
+    "what": "Let a file opened for writing be read",
+    "caught": true,
+    "exit": 1,
+    "failing_tests": [
+      "× lets a file opened for reading be read only, and one opened for writing be written only 10ms",
+      "× cannot write a file it opened for reading, nor read one it opened for writing 129ms"
+    ]
+  },
+  {
+    "id": "no-bytes-limit-write",
+    "what": "Write past the files limit",
+    "caught": true,
+    "exit": 1,
+    "failing_tests": [
+      "× copies only as much of a write as it keeps 10ms",
+      "× writes what fits within the bytes limit, then fails with ENOSPC 2ms",
+      "× counts a resize, an allocation and a gap, and refuses them past the limit 457ms",
+      "× fails writes past the bytes limit with ENOSPC, and the program goes on 135ms"
+    ]
+  },
+  {
+    "id": "no-bytes-limit-resize",
+    "what": "Resize past the files limit",
+    "caught": true,
+    "exit": 1,
+    "failing_tests": [
+      "× counts a resize, an allocation and a gap, and refuses them past the limit 8ms"
+    ]
+  },
+  {
+    "id": "no-count-limit",
+    "what": "Create files past the fileCount limit",
+    "caught": true,
+    "exit": 1,
+    "failing_tests": [
+      "× refuses a file or folder past the count limit, input files and folders included 7ms"
+    ]
+  },
+  {
+    "id": "no-release",
+    "what": "Never free a deleted file's bytes",
+    "caught": true,
+    "exit": 1,
+    "failing_tests": [
+      "× frees a deleted file's bytes when it is closed, not before 7ms",
+      "× moves a file, replacing a file in the way and freeing its bytes 1ms"
+    ]
+  },
+  {
+    "id": "rename-into-itself",
+    "what": "Allow moving a folder into itself",
+    "caught": true,
+    "exit": 1,
+    "failing_tests": [
+      "× moves a folder with what it holds, but never into itself 7ms"
+    ]
+  },
+  {
+    "id": "no-emfile",
+    "what": "No limit on open file descriptors",
+    "caught": true,
+    "exit": 143,
+    "failing_tests": []
+  },
+  {
+    "id": "no-utf8-check",
+    "what": "Let paths that are not UTF-8 through",
+    "caught": true,
+    "exit": 1,
+    "failing_tests": [
+      "× checks every path before the shim sees it 7ms",
+      "× refuses a path that is not UTF-8 or is longer than PATH_MAX 114ms"
+    ]
+  },
+  {
+    "id": "shim-filestat",
+    "what": "Use the shim's filestat layout (times at 38, 46, 52)",
+    "caught": true,
+    "exit": 1,
+    "failing_tests": [
+      "× writes a filestat where WASI puts each field 8ms"
+    ]
+  },
+  {
+    "id": "module-memory",
+    "what": "Let the host use the module's exported memory",
+    "caught": true,
+    "exit": 1,
+    "failing_tests": [
+      "× uses the memory it created even if the program exports none 106ms"
+    ]
+  },
+  {
+    "id": "client-no-file-check",
+    "what": "Send input files to the runner without checking them",
+    "caught": true,
+    "exit": 1,
+    "failing_tests": [
+      "× refuses input files that break the rules or the limits before starting any worker 12ms"
+    ]
+  },
+  {
+    "id": "ide-no-refused-text",
+    "what": "Say nothing specific when a program is refused",
+    "caught": true,
+    "exit": 1,
+    "failing_tests": [
+      "× says why a program was not started, in words and by import 11ms"
+    ]
+  }
+]

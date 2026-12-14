@@ -1,0 +1,122 @@
+[
+  {
+    "engine": "chromium",
+    "version": "159.0.8154.6",
+    "scenario": "own-folder",
+    "ms": 4364,
+    "status": "Finished: exit code 0",
+    "files": [
+      "notes.txt (23 bytes)"
+    ],
+    "output": "notes.txt: opened\n../notes.txt: Capabilities insufficient\n/../../etc/passwd: Capabilities insufficient\n/etc/passwd: No such file or directory\nin /: .\nin /: ..\nin /: notes.txt\n"
+  },
+  {
+    "engine": "chromium",
+    "version": "159.0.8154.6",
+    "scenario": "network-refused",
+    "ms": 176,
+    "status": "The program was not started: it asks for network access, which programs running in this browser are not given (sock_recv). Remove what needs it, then press Run again.",
+    "files": [],
+    "output": ""
+  },
+  {
+    "engine": "chromium",
+    "version": "159.0.8154.6",
+    "scenario": "javascript-import-refused",
+    "ms": 126,
+    "status": "The program was not started: it asks for functions from outside the C library, which programs running in this browser are not given (env.fetch). Remove what needs it, then press Run again.",
+    "files": [],
+    "output": ""
+  },
+  {
+    "engine": "chromium",
+    "version": "159.0.8154.6",
+    "scenario": "file-limit",
+    "ms": 547,
+    "status": "Finished: exit code 0",
+    "files": [
+      "big.bin (67.1 MB)"
+    ],
+    "output": "wrote 67108864 bytes, then: No space left on device\n"
+  },
+  {
+    "engine": "firefox",
+    "version": "159.0",
+    "scenario": "own-folder",
+    "ms": 5394,
+    "status": "Finished: exit code 0",
+    "files": [
+      "notes.txt (23 bytes)"
+    ],
+    "output": "notes.txt: opened\n../notes.txt: Capabilities insufficient\n/../../etc/passwd: Capabilities insufficient\n/etc/passwd: No such file or directory\nin /: .\nin /: ..\nin /: notes.txt\n"
+  },
+  {
+    "engine": "firefox",
+    "version": "159.0",
+    "scenario": "network-refused",
+    "ms": 204,
+    "status": "The program was not started: it asks for network access, which programs running in this browser are not given (sock_recv). Remove what needs it, then press Run again.",
+    "files": [],
+    "output": ""
+  },
+  {
+    "engine": "firefox",
+    "version": "159.0",
+    "scenario": "javascript-import-refused",
+    "ms": 191,
+    "status": "The program was not started: it asks for functions from outside the C library, which programs running in this browser are not given (env.fetch). Remove what needs it, then press Run again.",
+    "files": [],
+    "output": ""
+  },
+  {
+    "engine": "firefox",
+    "version": "159.0",
+    "scenario": "file-limit",
+    "ms": 558,
+    "status": "Finished: exit code 0",
+    "files": [
+      "big.bin (67.1 MB)"
+    ],
+    "output": "wrote 67108864 bytes, then: No space left on device\n"
+  },
+  {
+    "engine": "webkit",
+    "version": "27.2",
+    "scenario": "own-folder",
+    "ms": 4959,
+    "status": "Finished: exit code 0",
+    "files": [
+      "notes.txt (23 bytes)"
+    ],
+    "output": "notes.txt: opened\n../notes.txt: Capabilities insufficient\n/../../etc/passwd: Capabilities insufficient\n/etc/passwd: No such file or directory\nin /: .\nin /: ..\nin /: notes.txt\n"
+  },
+  {
+    "engine": "webkit",
+    "version": "27.2",
+    "scenario": "network-refused",
+    "ms": 182,
+    "status": "The program was not started: it asks for network access, which programs running in this browser are not given (sock_recv). Remove what needs it, then press Run again.",
+    "files": [],
+    "output": ""
+  },
+  {
+    "engine": "webkit",
+    "version": "27.2",
+    "scenario": "javascript-import-refused",
+    "ms": 165,
+    "status": "The program was not started: it asks for functions from outside the C library, which programs running in this browser are not given (env.fetch). Remove what needs it, then press Run again.",
+    "files": [],
+    "output": ""
+  },
+  {
+    "engine": "webkit",
+    "version": "27.2",
+    "scenario": "file-limit",
+    "ms": 521,
+    "status": "Finished: exit code 0",
+    "files": [
+      "big.bin (67.1 MB)"
+    ],
+    "output": "wrote 67108864 bytes, then: No space left on device\n"
+  }
+]

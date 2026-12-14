@@ -1,0 +1,17 @@
+7b9a543 2026-12-14 09:31 docs(REL-12): build the labs from a plain command line with the pinned C library
+f57f7aa 2026-12-14 09:28 feat(REL-12): check that the labs cover C23, and list what each one shows
+be10a91 2026-12-14 09:16 feat(REL-12): add labs for <tgmath.h> and the remaining C23 library items
+73b7536 2026-12-14 05:20 feat(REL-12): add labs for the C23 <math.h> and <float.h> additions
+2f0a558 2026-12-14 05:09 feat(REL-12): add labs for the C23 time functions
+266e15a 2026-12-14 05:06 feat(REL-12): add labs for the C23 formatted input and output
+2b63b48 2026-12-14 05:01 feat(REL-12): add labs for the C23 string and memory functions
+cb9ac1e 2026-12-14 04:56 feat(REL-12): add labs for <stdbit.h>
+5189a49 2026-12-14 04:46 feat(REL-12): add labs for the C23 preprocessor
+2cceb34 2026-12-14 04:44 feat(REL-12): add labs for C23 literals and characters
+f802fff 2026-12-14 04:41 feat(REL-12): add labs for the C23 attributes
+f23e5d4 2026-12-14 04:38 feat(REL-12): add labs for C23 function declarations, variadics and labels
+b193552 2026-12-14 04:36 feat(REL-12): add labs for auto, constexpr and the empty initializer
+4331f95 2026-12-14 04:34 feat(REL-12): add labs for the C23 type features
+5e92e88 2026-12-14 04:27 feat(REL-12): add labs for the C23 keywords and predefined constants
+5c57902 2026-12-14 04:22 feat(REL-12): list the C23 language features, and check the ones Clang lacks
+8f9f216 2026-12-14 01:53 feat(REL-12): build and run C23 labs as tests

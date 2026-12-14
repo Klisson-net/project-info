@@ -1,0 +1,31 @@
+library/math-powers/math-powers.c:26:60: error: use of undeclared identifier 'compoundn'
+   26 |   printf("1000 at 5%% a year for 10 years: %.2f\n", 1000 * compoundn(0.05, 10));
+      |                                                            ^~~~~~~~~
+library/math-powers/math-powers.c:27:70: error: use of undeclared identifier 'pown'
+   27 |   printf("pown(2, 10) = %g, pown(-2, 3) = %g, pown(0.5, -2) = %g\n", pown(2, 10), pown(-2, 3),
+      |                                                                      ^~~~
+library/math-powers/math-powers.c:27:83: error: use of undeclared identifier 'pown'
+   27 |   printf("pown(2, 10) = %g, pown(-2, 3) = %g, pown(0.5, -2) = %g\n", pown(2, 10), pown(-2, 3),
+      |                                                                                   ^~~~
+library/math-powers/math-powers.c:28:10: error: use of undeclared identifier 'pown'
+   28 |          pown(0.5, -2));
+      |          ^~~~
+library/math-powers/math-powers.c:31:63: error: use of undeclared identifier 'rootn'
+   31 |   printf("rootn(-8, 3) = %g, while pow(-8, 1.0 / 3) is %s\n", rootn(-8, 3),
+      |                                                               ^~~~~
+library/math-powers/math-powers.c:33:51: error: use of undeclared identifier 'rootn'
+   33 |   printf("rootn(16, 4) = %g, rootn(2, 2) = %g\n", rootn(16, 4), rootn(2, 2));
+      |                                                   ^~~~~
+library/math-powers/math-powers.c:33:65: error: use of undeclared identifier 'rootn'
+   33 |   printf("rootn(16, 4) = %g, rootn(2, 2) = %g\n", rootn(16, 4), rootn(2, 2));
+      |                                                                 ^~~~~
+library/math-powers/math-powers.c:35:67: error: use of undeclared identifier 'powr'
+   35 |   printf("powr(2, 0.5) = %g, powr(0, 0) is %s, pow(0, 0) = %g\n", powr(2, 0.5),
+      |                                                                   ^~~~
+library/math-powers/math-powers.c:36:17: error: use of undeclared identifier 'powr'
+   36 |          number(powr(0, 0)), pow(0, 0));
+      |                 ^~~~
+library/math-powers/math-powers.c:39:18: error: use of undeclared identifier 'rsqrt'
+   39 |   double scale = rsqrt(3 * 3 + 4 * 4);
+      |                  ^~~~~
+10 errors generated.

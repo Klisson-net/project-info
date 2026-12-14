@@ -1,0 +1,8 @@
+library/free-sized/free-sized.c: In function 'destroy':
+library/free-sized/free-sized.c:46:3: error: implicit declaration of function 'free_sized' [-Wimplicit-function-declaration]
+   46 |   free_sized(list->items, list->capacity * sizeof *list->items);
+      |   ^~~~~~~~~~
+library/free-sized/free-sized.c: In function 'main':
+library/free-sized/free-sized.c:69:3: error: implicit declaration of function 'free_aligned_sized' [-Wimplicit-function-declaration]
+   69 |   free_aligned_sized(block, alignment, size);
+      |   ^~~~~~~~~~~~~~~~~~

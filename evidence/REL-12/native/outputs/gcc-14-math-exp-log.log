@@ -1,0 +1,70 @@
+library/math-exp-log/math-exp-log.c: In function 'main':
+library/math-exp-log/math-exp-log.c:29:69: error: implicit declaration of function 'exp2m1'; did you mean 'expm1'? [-Wimplicit-function-declaration]
+   29 |   printf("  exp2(x) - 1    = %-12g exp2m1(x)  = %g\n", exp2(x) - 1, exp2m1(x));
+      |                                                                     ^~~~~~
+      |                                                                     expm1
+library/math-exp-log/math-exp-log.c:29:50: error: format '%g' expects argument of type 'double', but argument 3 has type 'int' [-Werror=format=]
+   29 |   printf("  exp2(x) - 1    = %-12g exp2m1(x)  = %g\n", exp2(x) - 1, exp2m1(x));
+      |                                                 ~^                  ~~~~~~~~~
+      |                                                  |                  |
+      |                                                  double             int
+      |                                                 %d
+library/math-exp-log/math-exp-log.c:30:70: error: implicit declaration of function 'exp10m1'; did you mean 'exp10l'? [-Wimplicit-function-declaration]
+   30 |   printf("  exp10(x) - 1   = %-12g exp10m1(x) = %g\n", exp10(x) - 1, exp10m1(x));
+      |                                                                      ^~~~~~~
+      |                                                                      exp10l
+library/math-exp-log/math-exp-log.c:30:50: error: format '%g' expects argument of type 'double', but argument 3 has type 'int' [-Werror=format=]
+   30 |   printf("  exp10(x) - 1   = %-12g exp10m1(x) = %g\n", exp10(x) - 1, exp10m1(x));
+      |                                                 ~^                   ~~~~~~~~~~
+      |                                                  |                   |
+      |                                                  double              int
+      |                                                 %d
+library/math-exp-log/math-exp-log.c:31:68: error: implicit declaration of function 'logp1'; did you mean 'log1p'? [-Wimplicit-function-declaration]
+   31 |   printf("  log(1 + x)     = %-12g logp1(x)   = %g\n", log(1 + x), logp1(x));
+      |                                                                    ^~~~~
+      |                                                                    log1p
+library/math-exp-log/math-exp-log.c:31:50: error: format '%g' expects argument of type 'double', but argument 3 has type 'int' [-Werror=format=]
+   31 |   printf("  log(1 + x)     = %-12g logp1(x)   = %g\n", log(1 + x), logp1(x));
+      |                                                 ~^                 ~~~~~~~~
+      |                                                  |                 |
+      |                                                  double            int
+      |                                                 %d
+library/math-exp-log/math-exp-log.c:32:69: error: implicit declaration of function 'log2p1'; did you mean 'log2l'? [-Wimplicit-function-declaration]
+   32 |   printf("  log2(1 + x)    = %-12g log2p1(x)  = %g\n", log2(1 + x), log2p1(x));
+      |                                                                     ^~~~~~
+      |                                                                     log2l
+library/math-exp-log/math-exp-log.c:32:50: error: format '%g' expects argument of type 'double', but argument 3 has type 'int' [-Werror=format=]
+   32 |   printf("  log2(1 + x)    = %-12g log2p1(x)  = %g\n", log2(1 + x), log2p1(x));
+      |                                                 ~^                  ~~~~~~~~~
+      |                                                  |                  |
+      |                                                  double             int
+      |                                                 %d
+library/math-exp-log/math-exp-log.c:33:70: error: implicit declaration of function 'log10p1'; did you mean 'log1pl'? [-Wimplicit-function-declaration]
+   33 |   printf("  log10(1 + x)   = %-12g log10p1(x) = %g\n", log10(1 + x), log10p1(x));
+      |                                                                      ^~~~~~~
+      |                                                                      log1pl
+library/math-exp-log/math-exp-log.c:33:50: error: format '%g' expects argument of type 'double', but argument 3 has type 'int' [-Werror=format=]
+   33 |   printf("  log10(1 + x)   = %-12g log10p1(x) = %g\n", log10(1 + x), log10p1(x));
+      |                                                 ~^                   ~~~~~~~~~~
+      |                                                  |                   |
+      |                                                  double              int
+      |                                                 %d
+library/math-exp-log/math-exp-log.c:36:25: error: format '%g' expects argument of type 'double', but argument 2 has type 'int' [-Werror=format=]
+   36 |   printf("exp2m1(10) = %g, log2p1(1) = %g, log10p1(99) = %g\n", exp2m1(10), log2p1(1), log10p1(99));
+      |                        ~^                                       ~~~~~~~~~~
+      |                         |                                       |
+      |                         double                                  int
+      |                        %d
+library/math-exp-log/math-exp-log.c:36:41: error: format '%g' expects argument of type 'double', but argument 3 has type 'int' [-Werror=format=]
+   36 |   printf("exp2m1(10) = %g, log2p1(1) = %g, log10p1(99) = %g\n", exp2m1(10), log2p1(1), log10p1(99));
+      |                                        ~^                                   ~~~~~~~~~
+      |                                         |                                   |
+      |                                         double                              int
+      |                                        %d
+library/math-exp-log/math-exp-log.c:36:59: error: format '%g' expects argument of type 'double', but argument 4 has type 'int' [-Werror=format=]
+   36 |   printf("exp2m1(10) = %g, log2p1(1) = %g, log10p1(99) = %g\n", exp2m1(10), log2p1(1), log10p1(99));
+      |                                                          ~^                            ~~~~~~~~~~~
+      |                                                           |                            |
+      |                                                           double                       int
+      |                                                          %d
+cc1: all warnings being treated as errors

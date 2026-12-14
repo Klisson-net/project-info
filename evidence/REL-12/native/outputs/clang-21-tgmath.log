@@ -1,0 +1,85 @@
+library/tgmath/tgmath.c:33:38: error: use of undeclared identifier 'sinpi'
+   33 |   printf("sinpi(0.5f) = %g, a %s\n", sinpi(0.5f), TYPE_NAME(sinpi(0.5f)));
+      |                                      ^~~~~
+library/tgmath/tgmath.c:33:61: error: use of undeclared identifier 'sinpi'
+   33 |   printf("sinpi(0.5f) = %g, a %s\n", sinpi(0.5f), TYPE_NAME(sinpi(0.5f)));
+      |                                                             ^~~~~
+library/tgmath/tgmath.c:41:39: error: use of undeclared identifier 'dsqrt'
+   41 |          TYPE_NAME(fadd(1.0L, 2.0L)), dsqrt(4.0L), TYPE_NAME(dsqrt(4.0L)));
+      |                                       ^~~~~
+library/tgmath/tgmath.c:41:62: error: use of undeclared identifier 'dsqrt'
+   41 |          TYPE_NAME(fadd(1.0L, 2.0L)), dsqrt(4.0L), TYPE_NAME(dsqrt(4.0L)));
+      |                                                              ^~~~~
+library/tgmath/tgmath.c:44:64: error: call to '__tg_promote' is ambiguous
+   44 |   printf("sqrt(2^38 as an unsigned _BitInt(40)) = %g, a %s\n", sqrt(big), TYPE_NAME(sqrt(big)));
+      |                                                                ^~~~~~~~~
+/usr/lib/llvm-21/lib/clang/21/include/tgmath.h:520:29: note: expanded from macro 'sqrt'
+  520 | #define sqrt(__x) __tg_sqrt(__tg_promote1((__x))(__x))
+      |                             ^~~~~~~~~~~~~~~~~~~~
+/usr/lib/llvm-21/lib/clang/21/include/tgmath.h:49:50: note: expanded from macro '__tg_promote1'
+   49 | #define __tg_promote1(__x)           (__typeof__(__tg_promote(__x)))
+      |                                                  ^~~~~~~~~~~~
+/usr/lib/llvm-21/lib/clang/21/include/tgmath.h:36:40: note: candidate function
+   36 | static double               _TG_ATTRSp __tg_promote(int);
+      |                                        ^
+/usr/lib/llvm-21/lib/clang/21/include/tgmath.h:37:40: note: candidate function
+   37 | static double               _TG_ATTRSp __tg_promote(unsigned int);
+      |                                        ^
+/usr/lib/llvm-21/lib/clang/21/include/tgmath.h:38:40: note: candidate function
+   38 | static double               _TG_ATTRSp __tg_promote(long);
+      |                                        ^
+/usr/lib/llvm-21/lib/clang/21/include/tgmath.h:39:40: note: candidate function
+   39 | static double               _TG_ATTRSp __tg_promote(unsigned long);
+      |                                        ^
+/usr/lib/llvm-21/lib/clang/21/include/tgmath.h:40:40: note: candidate function
+   40 | static double               _TG_ATTRSp __tg_promote(long long);
+      |                                        ^
+/usr/lib/llvm-21/lib/clang/21/include/tgmath.h:41:40: note: candidate function
+   41 | static double               _TG_ATTRSp __tg_promote(unsigned long long);
+      |                                        ^
+/usr/lib/llvm-21/lib/clang/21/include/tgmath.h:42:40: note: candidate function
+   42 | static float                _TG_ATTRSp __tg_promote(float);
+      |                                        ^
+/usr/lib/llvm-21/lib/clang/21/include/tgmath.h:43:40: note: candidate function
+   43 | static double               _TG_ATTRSp __tg_promote(double);
+      |                                        ^
+/usr/lib/llvm-21/lib/clang/21/include/tgmath.h:44:40: note: candidate function
+   44 | static long double          _TG_ATTRSp __tg_promote(long double);
+      |                                        ^
+library/tgmath/tgmath.c:44:85: error: call to '__tg_promote' is ambiguous
+   44 |   printf("sqrt(2^38 as an unsigned _BitInt(40)) = %g, a %s\n", sqrt(big), TYPE_NAME(sqrt(big)));
+      |                                                                                     ^~~~~~~~~
+/usr/lib/llvm-21/lib/clang/21/include/tgmath.h:520:29: note: expanded from macro 'sqrt'
+  520 | #define sqrt(__x) __tg_sqrt(__tg_promote1((__x))(__x))
+      |                             ^~~~~~~~~~~~~~~~~~~~
+/usr/lib/llvm-21/lib/clang/21/include/tgmath.h:49:50: note: expanded from macro '__tg_promote1'
+   49 | #define __tg_promote1(__x)           (__typeof__(__tg_promote(__x)))
+      |                                                  ^~~~~~~~~~~~
+/usr/lib/llvm-21/lib/clang/21/include/tgmath.h:36:40: note: candidate function
+   36 | static double               _TG_ATTRSp __tg_promote(int);
+      |                                        ^
+/usr/lib/llvm-21/lib/clang/21/include/tgmath.h:37:40: note: candidate function
+   37 | static double               _TG_ATTRSp __tg_promote(unsigned int);
+      |                                        ^
+/usr/lib/llvm-21/lib/clang/21/include/tgmath.h:38:40: note: candidate function
+   38 | static double               _TG_ATTRSp __tg_promote(long);
+      |                                        ^
+/usr/lib/llvm-21/lib/clang/21/include/tgmath.h:39:40: note: candidate function
+   39 | static double               _TG_ATTRSp __tg_promote(unsigned long);
+      |                                        ^
+/usr/lib/llvm-21/lib/clang/21/include/tgmath.h:40:40: note: candidate function
+   40 | static double               _TG_ATTRSp __tg_promote(long long);
+      |                                        ^
+/usr/lib/llvm-21/lib/clang/21/include/tgmath.h:41:40: note: candidate function
+   41 | static double               _TG_ATTRSp __tg_promote(unsigned long long);
+      |                                        ^
+/usr/lib/llvm-21/lib/clang/21/include/tgmath.h:42:40: note: candidate function
+   42 | static float                _TG_ATTRSp __tg_promote(float);
+      |                                        ^
+/usr/lib/llvm-21/lib/clang/21/include/tgmath.h:43:40: note: candidate function
+   43 | static double               _TG_ATTRSp __tg_promote(double);
+      |                                        ^
+/usr/lib/llvm-21/lib/clang/21/include/tgmath.h:44:40: note: candidate function
+   44 | static long double          _TG_ATTRSp __tg_promote(long double);
+      |                                        ^
+6 errors generated.

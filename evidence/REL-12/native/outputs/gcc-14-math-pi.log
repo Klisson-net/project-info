@@ -1,0 +1,75 @@
+library/math-pi/math-pi.c: In function 'main':
+library/math-pi/math-pi.c:30:55: error: implicit declaration of function 'cospi' [-Wimplicit-function-declaration]
+   30 |     printf("%7d  %-20s (%g, %g)\n", degrees, with_pi, cospi(half_turns), sinpi(half_turns));
+      |                                                       ^~~~~
+library/math-pi/math-pi.c:30:74: error: implicit declaration of function 'sinpi' [-Wimplicit-function-declaration]
+   30 |     printf("%7d  %-20s (%g, %g)\n", degrees, with_pi, cospi(half_turns), sinpi(half_turns));
+      |                                                                          ^~~~~
+library/math-pi/math-pi.c:30:26: error: format '%g' expects argument of type 'double', but argument 4 has type 'int' [-Werror=format=]
+   30 |     printf("%7d  %-20s (%g, %g)\n", degrees, with_pi, cospi(half_turns), sinpi(half_turns));
+      |                         ~^                            ~~~~~~~~~~~~~~~~~
+      |                          |                            |
+      |                          double                       int
+      |                         %d
+library/math-pi/math-pi.c:30:30: error: format '%g' expects argument of type 'double', but argument 5 has type 'int' [-Werror=format=]
+   30 |     printf("%7d  %-20s (%g, %g)\n", degrees, with_pi, cospi(half_turns), sinpi(half_turns));
+      |                             ~^                                           ~~~~~~~~~~~~~~~~~
+      |                              |                                           |
+      |                              double                                      int
+      |                             %d
+library/math-pi/math-pi.c:33:82: error: implicit declaration of function 'tanpi' [-Wimplicit-function-declaration]
+   33 |   printf("tanpi(0.25) = %g, asinpi(1) = %g, acospi(0.5) = %g, atanpi(1) = %g\n", tanpi(0.25),
+      |                                                                                  ^~~~~
+library/math-pi/math-pi.c:34:10: error: implicit declaration of function 'asinpi'; did you mean 'asinhl'? [-Wimplicit-function-declaration]
+   34 |          asinpi(1), acospi(0.5), atanpi(1));
+      |          ^~~~~~
+      |          asinhl
+library/math-pi/math-pi.c:34:21: error: implicit declaration of function 'acospi'; did you mean 'acoshl'? [-Wimplicit-function-declaration]
+   34 |          asinpi(1), acospi(0.5), atanpi(1));
+      |                     ^~~~~~
+      |                     acoshl
+library/math-pi/math-pi.c:34:34: error: implicit declaration of function 'atanpi'; did you mean 'atanhl'? [-Wimplicit-function-declaration]
+   34 |          asinpi(1), acospi(0.5), atanpi(1));
+      |                                  ^~~~~~
+      |                                  atanhl
+library/math-pi/math-pi.c:33:26: error: format '%g' expects argument of type 'double', but argument 2 has type 'int' [-Werror=format=]
+   33 |   printf("tanpi(0.25) = %g, asinpi(1) = %g, acospi(0.5) = %g, atanpi(1) = %g\n", tanpi(0.25),
+      |                         ~^                                                       ~~~~~~~~~~~
+      |                          |                                                       |
+      |                          double                                                  int
+      |                         %d
+library/math-pi/math-pi.c:33:42: error: format '%g' expects argument of type 'double', but argument 3 has type 'int' [-Werror=format=]
+   33 |   printf("tanpi(0.25) = %g, asinpi(1) = %g, acospi(0.5) = %g, atanpi(1) = %g\n", tanpi(0.25),
+      |                                         ~^
+      |                                          |
+      |                                          double
+      |                                         %d
+   34 |          asinpi(1), acospi(0.5), atanpi(1));
+      |          ~~~~~~~~~                        
+      |          |
+      |          int
+library/math-pi/math-pi.c:33:60: error: format '%g' expects argument of type 'double', but argument 4 has type 'int' [-Werror=format=]
+   33 |   printf("tanpi(0.25) = %g, asinpi(1) = %g, acospi(0.5) = %g, atanpi(1) = %g\n", tanpi(0.25),
+      |                                                           ~^
+      |                                                            |
+      |                                                            double
+      |                                                           %d
+   34 |          asinpi(1), acospi(0.5), atanpi(1));
+      |                     ~~~~~~~~~~~                             
+      |                     |
+      |                     int
+library/math-pi/math-pi.c:33:76: error: format '%g' expects argument of type 'double', but argument 5 has type 'int' [-Werror=format=]
+   33 |   printf("tanpi(0.25) = %g, asinpi(1) = %g, acospi(0.5) = %g, atanpi(1) = %g\n", tanpi(0.25),
+      |                                                                           ~^
+      |                                                                            |
+      |                                                                            double
+      |                                                                           %d
+   34 |          asinpi(1), acospi(0.5), atanpi(1));
+      |                                  ~~~~~~~~~                                  
+      |                                  |
+      |                                  int
+library/math-pi/math-pi.c:37:22: error: implicit declaration of function 'atan2pi'; did you mean 'atan2l'? [-Wimplicit-function-declaration]
+   37 |   double direction = atan2pi(1, -1);
+      |                      ^~~~~~~
+      |                      atan2l
+cc1: all warnings being treated as errors

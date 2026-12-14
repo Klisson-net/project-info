@@ -1,0 +1,21 @@
+$ cd packages/c23-compat/labs
+$ sh /tmp/rel12/native.sh language/* library/* > /tmp/rel12/native-all.log 2>&1
+$ python3 /tmp/rel12/native-summary.py /tmp/rel12/native-all.log /tmp/rel12/native
+Labs built natively: 71. Exact expected output with both compilers: 57.
+GCC 14.2: 59 pass. Clang 21.1.8: 59 pass. Both on glibc 2.39, x86-64.
+
+lab                      gcc-14      clang-21    first error
+embed                    BUILD-FAIL  PASS        gcc-14: invalid preprocessing directive #embed
+feature-tests            DIFF        PASS        gcc-14: different output
+call-once                BUILD-FAIL  BUILD-FAIL  gcc-14: unknown type name 'once_flag' | clang-21: unknown type name 'once_flag'
+float-characteristics    PASS        BUILD-FAIL  clang-21: use of undeclared identifier 'FLT_IS_IEC_60559'
+free-sized               BUILD-FAIL  BUILD-FAIL  gcc-14: implicit declaration of function 'free_sized' [-Wimplicit-function-declaration] | clang-21: use of undeclared identifier 'free_sized'
+header-versions          DIFF        DIFF        gcc-14: different output | clang-21: different output
+math-classification      PASS        BUILD-FAIL  clang-21: use of undeclared identifier 'DBL_SNAN'
+math-exp-log             BUILD-FAIL  BUILD-FAIL  gcc-14: implicit declaration of function 'exp2m1'; did you mean 'expm1'? [-Wimplicit-function-declaration] | clang-21: use of undeclared identifier 'e
+math-pi                  BUILD-FAIL  BUILD-FAIL  gcc-14: implicit declaration of function 'cospi' [-Wimplicit-function-declaration] | clang-21: use of undeclared identifier 'cospi'
+math-powers              BUILD-FAIL  BUILD-FAIL  gcc-14: implicit declaration of function 'compoundn' [-Wimplicit-function-declaration] | clang-21: use of undeclared identifier 'compoundn'
+math-rounding            BUILD-FAIL  BUILD-FAIL  gcc-14: format '%g' expects argument of type 'double', but argument 3 has type '__intmax_t' {aka 'long int'} [-Werror=format=] | clang-21: format spec
+memalignment             BUILD-FAIL  BUILD-FAIL  gcc-14: implicit declaration of function 'memalignment' [-Wimplicit-function-declaration] | clang-21: use of undeclared identifier 'memalignment'
+memset-explicit          BUILD-FAIL  BUILD-FAIL  gcc-14: implicit declaration of function 'memset_explicit' [-Wimplicit-function-declaration] | clang-21: use of undeclared identifier 'memset_explicit
+tgmath                   BUILD-FAIL  BUILD-FAIL  gcc-14: implicit declaration of function 'sinpi' [-Wimplicit-function-declaration] | clang-21: use of undeclared identifier 'sinpi'

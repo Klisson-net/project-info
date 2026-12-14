@@ -1,0 +1,13 @@
+library/float-characteristics/float-characteristics.c:27:15: error: use of undeclared identifier 'FLT_IS_IEC_60559'
+   27 | static_assert(FLT_IS_IEC_60559 && DBL_IS_IEC_60559);
+      |               ^~~~~~~~~~~~~~~~
+library/float-characteristics/float-characteristics.c:27:35: error: use of undeclared identifier 'DBL_IS_IEC_60559'
+   27 | static_assert(FLT_IS_IEC_60559 && DBL_IS_IEC_60559);
+      |                                   ^~~~~~~~~~~~~~~~
+library/float-characteristics/float-characteristics.c:31:10: error: use of undeclared identifier 'FLT_IS_IEC_60559'
+   31 |          FLT_IS_IEC_60559 && DBL_IS_IEC_60559 ? "yes" : "no");
+      |          ^~~~~~~~~~~~~~~~
+library/float-characteristics/float-characteristics.c:31:30: error: use of undeclared identifier 'DBL_IS_IEC_60559'
+   31 |          FLT_IS_IEC_60559 && DBL_IS_IEC_60559 ? "yes" : "no");
+      |                              ^~~~~~~~~~~~~~~~
+4 errors generated.

@@ -1,0 +1,14 @@
+# Pinned Clang (@yowasp/clang 21.1.4-3, wasm32-wasip1, wasi-libc headers without the overlay)
+# flags: -std=c23 -pedantic-errors -Wall -Wextra -Werror -c
+=== k2.c: refused or crashed: Error: Exited with status 1
+main.c:1:13: error: redeclaration of C++ built-in type 'bool'
+    1 | typedef int bool;
+      |             ^
+1 error generated.
+=== r03_fallthrough.c: compiles
+=== nullptr-to-bool.c: refused or crashed: Error: Exited with status 1
+main.c:3:12: error: implicit conversion of nullptr constant to 'bool' [-Werror,-Wnull-conversion]
+    3 |   bool b = nullptr;
+      |        ~   ^~~~~~~
+      |            0
+1 error generated.

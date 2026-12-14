@@ -1,0 +1,72 @@
+library/math-powers/math-powers.c: In function 'main':
+library/math-powers/math-powers.c:26:60: error: implicit declaration of function 'compoundn' [-Wimplicit-function-declaration]
+   26 |   printf("1000 at 5%% a year for 10 years: %.2f\n", 1000 * compoundn(0.05, 10));
+      |                                                            ^~~~~~~~~
+library/math-powers/math-powers.c:26:47: error: format '%f' expects argument of type 'double', but argument 2 has type 'int' [-Werror=format=]
+   26 |   printf("1000 at 5%% a year for 10 years: %.2f\n", 1000 * compoundn(0.05, 10));
+      |                                            ~~~^     ~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                               |          |
+      |                                               double     int
+      |                                            %.2d
+library/math-powers/math-powers.c:27:70: error: implicit declaration of function 'pown'; did you mean 'powl'? [-Wimplicit-function-declaration]
+   27 |   printf("pown(2, 10) = %g, pown(-2, 3) = %g, pown(0.5, -2) = %g\n", pown(2, 10), pown(-2, 3),
+      |                                                                      ^~~~
+      |                                                                      powl
+library/math-powers/math-powers.c:27:26: error: format '%g' expects argument of type 'double', but argument 2 has type 'int' [-Werror=format=]
+   27 |   printf("pown(2, 10) = %g, pown(-2, 3) = %g, pown(0.5, -2) = %g\n", pown(2, 10), pown(-2, 3),
+      |                         ~^                                           ~~~~~~~~~~~
+      |                          |                                           |
+      |                          double                                      int
+      |                         %d
+library/math-powers/math-powers.c:27:44: error: format '%g' expects argument of type 'double', but argument 3 has type 'int' [-Werror=format=]
+   27 |   printf("pown(2, 10) = %g, pown(-2, 3) = %g, pown(0.5, -2) = %g\n", pown(2, 10), pown(-2, 3),
+      |                                           ~^                                      ~~~~~~~~~~~
+      |                                            |                                      |
+      |                                            double                                 int
+      |                                           %d
+library/math-powers/math-powers.c:27:64: error: format '%g' expects argument of type 'double', but argument 4 has type 'int' [-Werror=format=]
+   27 |   printf("pown(2, 10) = %g, pown(-2, 3) = %g, pown(0.5, -2) = %g\n", pown(2, 10), pown(-2, 3),
+      |                                                               ~^
+      |                                                                |
+      |                                                                double
+      |                                                               %d
+   28 |          pown(0.5, -2));
+      |          ~~~~~~~~~~~~~                                          
+      |          |
+      |          int
+library/math-powers/math-powers.c:31:63: error: implicit declaration of function 'rootn' [-Wimplicit-function-declaration]
+   31 |   printf("rootn(-8, 3) = %g, while pow(-8, 1.0 / 3) is %s\n", rootn(-8, 3),
+      |                                                               ^~~~~
+library/math-powers/math-powers.c:31:27: error: format '%g' expects argument of type 'double', but argument 2 has type 'int' [-Werror=format=]
+   31 |   printf("rootn(-8, 3) = %g, while pow(-8, 1.0 / 3) is %s\n", rootn(-8, 3),
+      |                          ~^                                   ~~~~~~~~~~~~
+      |                           |                                   |
+      |                           double                              int
+      |                          %d
+library/math-powers/math-powers.c:33:27: error: format '%g' expects argument of type 'double', but argument 2 has type 'int' [-Werror=format=]
+   33 |   printf("rootn(16, 4) = %g, rootn(2, 2) = %g\n", rootn(16, 4), rootn(2, 2));
+      |                          ~^                       ~~~~~~~~~~~~
+      |                           |                       |
+      |                           double                  int
+      |                          %d
+library/math-powers/math-powers.c:33:45: error: format '%g' expects argument of type 'double', but argument 3 has type 'int' [-Werror=format=]
+   33 |   printf("rootn(16, 4) = %g, rootn(2, 2) = %g\n", rootn(16, 4), rootn(2, 2));
+      |                                            ~^                   ~~~~~~~~~~~
+      |                                             |                   |
+      |                                             double              int
+      |                                            %d
+library/math-powers/math-powers.c:35:67: error: implicit declaration of function 'powr'; did you mean 'powl'? [-Wimplicit-function-declaration]
+   35 |   printf("powr(2, 0.5) = %g, powr(0, 0) is %s, pow(0, 0) = %g\n", powr(2, 0.5),
+      |                                                                   ^~~~
+      |                                                                   powl
+library/math-powers/math-powers.c:35:27: error: format '%g' expects argument of type 'double', but argument 2 has type 'int' [-Werror=format=]
+   35 |   printf("powr(2, 0.5) = %g, powr(0, 0) is %s, pow(0, 0) = %g\n", powr(2, 0.5),
+      |                          ~^                                       ~~~~~~~~~~~~
+      |                           |                                       |
+      |                           double                                  int
+      |                          %d
+library/math-powers/math-powers.c:39:18: error: implicit declaration of function 'rsqrt'; did you mean 'fsqrt'? [-Wimplicit-function-declaration]
+   39 |   double scale = rsqrt(3 * 3 + 4 * 4);
+      |                  ^~~~~
+      |                  fsqrt
+cc1: all warnings being treated as errors

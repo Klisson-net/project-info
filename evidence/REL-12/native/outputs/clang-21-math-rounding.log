@@ -1,0 +1,53 @@
+library/math-rounding/math-rounding.c:52:10: error: format specifies type 'double' but the argument has type '__intmax_t' (aka 'long') [-Werror,-Wformat]
+   51 |   printf("%g rounded up: %g, down: %g, toward zero: %g, to nearest: %g or %g (even)\n", x,
+      |                          ~~
+      |                          %ld
+   52 |          fromfp(x, FP_INT_UPWARD, 8), fromfp(x, FP_INT_DOWNWARD, 8),
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+library/math-rounding/math-rounding.c:52:39: error: format specifies type 'double' but the argument has type '__intmax_t' (aka 'long') [-Werror,-Wformat]
+   51 |   printf("%g rounded up: %g, down: %g, toward zero: %g, to nearest: %g or %g (even)\n", x,
+      |                                    ~~
+      |                                    %ld
+   52 |          fromfp(x, FP_INT_UPWARD, 8), fromfp(x, FP_INT_DOWNWARD, 8),
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+library/math-rounding/math-rounding.c:53:10: error: format specifies type 'double' but the argument has type '__intmax_t' (aka 'long') [-Werror,-Wformat]
+   51 |   printf("%g rounded up: %g, down: %g, toward zero: %g, to nearest: %g or %g (even)\n", x,
+      |                                                     ~~
+      |                                                     %ld
+   52 |          fromfp(x, FP_INT_UPWARD, 8), fromfp(x, FP_INT_DOWNWARD, 8),
+   53 |          fromfp(x, FP_INT_TOWARDZERO, 8), fromfp(x, FP_INT_TONEARESTFROMZERO, 8),
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+library/math-rounding/math-rounding.c:53:43: error: format specifies type 'double' but the argument has type '__intmax_t' (aka 'long') [-Werror,-Wformat]
+   51 |   printf("%g rounded up: %g, down: %g, toward zero: %g, to nearest: %g or %g (even)\n", x,
+      |                                                                     ~~
+      |                                                                     %ld
+   52 |          fromfp(x, FP_INT_UPWARD, 8), fromfp(x, FP_INT_DOWNWARD, 8),
+   53 |          fromfp(x, FP_INT_TOWARDZERO, 8), fromfp(x, FP_INT_TONEARESTFROMZERO, 8),
+      |                                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+library/math-rounding/math-rounding.c:54:10: error: format specifies type 'double' but the argument has type '__intmax_t' (aka 'long') [-Werror,-Wformat]
+   51 |   printf("%g rounded up: %g, down: %g, toward zero: %g, to nearest: %g or %g (even)\n", x,
+      |                                                                           ~~
+      |                                                                           %ld
+   52 |          fromfp(x, FP_INT_UPWARD, 8), fromfp(x, FP_INT_DOWNWARD, 8),
+   53 |          fromfp(x, FP_INT_TOWARDZERO, 8), fromfp(x, FP_INT_TONEARESTFROMZERO, 8),
+   54 |          fromfp(x, FP_INT_TONEAREST, 8));
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+library/math-rounding/math-rounding.c:68:16: error: floating point classification requires argument of floating point type (passed in '__uintmax_t' (aka 'unsigned long'))
+   68 |          isnan(ufromfp(-3, FP_INT_UPWARD, 8)) ? "does not fit" : "fits");
+      |          ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/math.h:1011:37: note: expanded from macro 'isnan'
+ 1011 | #  define isnan(x) __builtin_isnan (x)
+      |                                     ^
+library/math-rounding/math-rounding.c:70:10: error: format specifies type 'double' but the argument has type '__intmax_t' (aka 'long') [-Werror,-Wformat]
+   69 |   printf("fromfpx(2.5, FP_INT_TONEAREST, 8) = %g, ufromfpx(2.5, FP_INT_UPWARD, 8) = %g\n",
+      |                                               ~~
+      |                                               %ld
+   70 |          fromfpx(2.5, FP_INT_TONEAREST, 8), ufromfpx(2.5, FP_INT_UPWARD, 8));
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+library/math-rounding/math-rounding.c:70:45: error: format specifies type 'double' but the argument has type '__uintmax_t' (aka 'unsigned long') [-Werror,-Wformat]
+   69 |   printf("fromfpx(2.5, FP_INT_TONEAREST, 8) = %g, ufromfpx(2.5, FP_INT_UPWARD, 8) = %g\n",
+      |                                                                                     ~~
+      |                                                                                     %lu
+   70 |          fromfpx(2.5, FP_INT_TONEAREST, 8), ufromfpx(2.5, FP_INT_UPWARD, 8));
+      |                                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+8 errors generated.

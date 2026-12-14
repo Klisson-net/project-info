@@ -1,0 +1,22 @@
+library/math-pi/math-pi.c:30:55: error: use of undeclared identifier 'cospi'
+   30 |     printf("%7d  %-20s (%g, %g)\n", degrees, with_pi, cospi(half_turns), sinpi(half_turns));
+      |                                                       ^~~~~
+library/math-pi/math-pi.c:30:74: error: use of undeclared identifier 'sinpi'
+   30 |     printf("%7d  %-20s (%g, %g)\n", degrees, with_pi, cospi(half_turns), sinpi(half_turns));
+      |                                                                          ^~~~~
+library/math-pi/math-pi.c:33:82: error: use of undeclared identifier 'tanpi'
+   33 |   printf("tanpi(0.25) = %g, asinpi(1) = %g, acospi(0.5) = %g, atanpi(1) = %g\n", tanpi(0.25),
+      |                                                                                  ^~~~~
+library/math-pi/math-pi.c:34:10: error: use of undeclared identifier 'asinpi'
+   34 |          asinpi(1), acospi(0.5), atanpi(1));
+      |          ^~~~~~
+library/math-pi/math-pi.c:34:21: error: use of undeclared identifier 'acospi'
+   34 |          asinpi(1), acospi(0.5), atanpi(1));
+      |                     ^~~~~~
+library/math-pi/math-pi.c:34:34: error: use of undeclared identifier 'atanpi'
+   34 |          asinpi(1), acospi(0.5), atanpi(1));
+      |                                  ^~~~~~
+library/math-pi/math-pi.c:37:22: error: use of undeclared identifier 'atan2pi'
+   37 |   double direction = atan2pi(1, -1);
+      |                      ^~~~~~~
+7 errors generated.

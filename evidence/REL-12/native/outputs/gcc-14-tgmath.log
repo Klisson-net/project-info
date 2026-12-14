@@ -1,0 +1,11 @@
+library/tgmath/tgmath.c: In function 'main':
+library/tgmath/tgmath.c:33:38: error: implicit declaration of function 'sinpi' [-Wimplicit-function-declaration]
+   33 |   printf("sinpi(0.5f) = %g, a %s\n", sinpi(0.5f), TYPE_NAME(sinpi(0.5f)));
+      |                                      ^~~~~
+library/tgmath/tgmath.c:33:26: error: format '%g' expects argument of type 'double', but argument 2 has type 'int' [-Werror=format=]
+   33 |   printf("sinpi(0.5f) = %g, a %s\n", sinpi(0.5f), TYPE_NAME(sinpi(0.5f)));
+      |                         ~^           ~~~~~~~~~~~
+      |                          |           |
+      |                          double      int
+      |                         %d
+cc1: all warnings being treated as errors

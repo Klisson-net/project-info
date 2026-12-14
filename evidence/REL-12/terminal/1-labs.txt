@@ -1,0 +1,32 @@
+$ cd packages/c23-compat
+$ node scripts/labs.ts --markdown > /tmp/rel12/COVERAGE.final.md
+Labs: 71, built with -std=c23 -pedantic-errors -Wall -Wextra -Werror and the overlay (clang version 21.1.4 (https://github.com/YoWASP/llvm-project c37f6c36d202f1454181a98a68fda9fb44b45671)); fail-*.c programs: 39; unsupported language features checked: 6. 17.4 s.
+Coverage: 41 of 47 language features and 110 of 145 library items have labs; labs/COVERAGE.md lists the others, with the reason.
+All labs passed.
+$ cmp -s /tmp/rel12/COVERAGE.final.md labs/COVERAGE.md && echo "labs/COVERAGE.md identical to pnpm labs --markdown"
+labs/COVERAGE.md identical to pnpm labs --markdown
+$ node scripts/labs.ts call-once checked-arithmetic unreachable atomic-char8
+--- labs/library/atomic-char8
+status w
+status r, was w
+running to done: changed, status d
+running to done again: unchanged, status was d
+atomic_char8_t is always lock-free here
+
+--- labs/library/call-once
+square(3) = 9, square(9) = 81, square(4) = 16
+table computed 1 time
+
+--- labs/library/checked-arithmetic
+INT_MAX + 1 in an int: overflow yes, result is INT_MIN: yes
+200 + 100 in a uint8_t: overflow yes, result 44
+0u - 1 in an int: overflow no, result -1
+plain (SIZE_MAX / 4 + 2) * 4: 4
+allocate_array(SIZE_MAX / 4 + 2, 4): null pointer
+allocate_array(1000, 4): memory
+
+--- labs/library/unreachable
+red green blue red green blue red
+
+Labs: 4, built with -std=c23 -pedantic-errors -Wall -Wextra -Werror and the overlay (clang version 21.1.4 (https://github.com/YoWASP/llvm-project c37f6c36d202f1454181a98a68fda9fb44b45671)); fail-*.c programs: 1; unsupported language features checked: 0. 7.7 s.
+All labs passed.

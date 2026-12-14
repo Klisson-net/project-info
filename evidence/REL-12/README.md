@@ -1,6 +1,6 @@
 # REL-12 evidence (2026-12-14)
 
-> **Archived** on 2026-12-14 from the project's working files, while website_ide PR #27 awaited review. Apart from this note, the files are unchanged; the images are the same 256-colour PNGs as there, without the metadata chunk that the working files' folder adds to images.
+> **Archived** on 2026-12-14 from the project's working files, while website_ide PR #27 awaited review. Apart from this note, the files are unchanged; the images are the same 256-colour PNGs as there, without the metadata chunk that the working files' folder adds to images. PR #27 was merged on 2026-12-14 by rebase onto WEB-09 ([`8e6b532`](https://github.com/Klisson-net/website_ide/commit/8e6b53228fd9f17e9c60f95a5d047b8fd7b649a89dadddc094dd47ed8806d68a)), as website_ide [`70c7e4c`](https://github.com/Klisson-net/website_ide/commit/70c7e4c831708245321ac59f4451045a5a405d49744be0446858039cfb20808e) to [`dd9621f`](https://github.com/Klisson-net/website_ide/commit/dd9621f12e9774f01f93934c0b92a00c478082e5a8a9981dfae3064cc2fed245) (17 commits); `7b9a543` below is the branch commit of the last one.
 
 Task: REL-12, a runnable C23 test suite with a lab for each new feature. Each lab is a short, commented C23 program with its exact expected output and a few lines on when to use the feature, under MIT-0 so that other projects can copy it. The labs are also the suite: `pnpm labs` builds each one as strict C23 with the C23 compatibility overlay, runs it and compares its output byte for byte, in CI on every pull request.
 

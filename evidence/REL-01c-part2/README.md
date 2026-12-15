@@ -1,13 +1,13 @@
 # REL-01c part 2 evidence (2026-12-09 to 2026-12-13)
 
-> **Archived** on 2026-12-13 from the project's working files, while website_ide PR #21 awaited review. Apart from this note, the README's links and its last section, "Left out", the files are unchanged.
+> **Archived** on 2026-12-13 from the project's working files, while website_ide PR #21 awaited review. Apart from this note, the README's links and its last section, "Left out", the files are unchanged. On 2026-12-16, after REL-11 moved the module to [`S-L-A-K-E-R/C23_compat`](https://github.com/S-L-A-K-E-R/C23_compat) and removed it from website_ide's `main`, the link below to `CONFORMANCE.md` on `main` was pinned to `c88e370`, the last REL-01c commit.
 
 Task: REL-01c, second part, which completes it: the C23 `<math.h>` functions that round a result (narrowing operations, π functions, exponentials, logarithms and powers), `iseqsig`, the `<tgmath.h>` macros for them, two fixes to the `<tgmath.h>` macros Clang already had, and the version macros `__STDC_VERSION_MATH_H__` and `__STDC_VERSION_TGMATH_H__`. Part 1 (exact functions, `<float.h>` macros) has its own record, [REL-01c-part1](../REL-01c-part1/README.md).
 
 Pull request: https://github.com/Klisson-net/website_ide/pull/21 (branch `claude/project-thread-a3loo9`, 13 commits, listed in `commits.txt`).
 Toolchain: `@yowasp/clang` 21.1.4-3 (wasi-libc `93bd1f60`), Node 26.14.0, pnpm 12.26.0. Native reference: Ubuntu clang 18.1.3 and GCC 13.3 with glibc 2.39, GNU MPFR 4.2.1. C23 text: N3220.
 
-The tables in website_ide [`packages/c23-compat/CONFORMANCE.md`](https://github.com/Klisson-net/website_ide/blob/main/packages/c23-compat/CONFORMANCE.md) say what each fault was and what caught it; this folder holds the raw inputs, outputs and scripts behind them.
+The tables in website_ide [`packages/c23-compat/CONFORMANCE.md`](https://github.com/Klisson-net/website_ide/blob/c88e37069b9fa8b4f9eb58458dbf728fd0073a8398e24e0f2f3cdad2d3b867fd/packages/c23-compat/CONFORMANCE.md) say what each fault was and what caught it; this folder holds the raw inputs, outputs and scripts behind them.
 
 ## Final state (last code commit `49d0ea7`)
 

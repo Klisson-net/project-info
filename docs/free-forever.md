@@ -95,7 +95,7 @@ This table is the "founder-approved list" that F-07a's CI check uses. The check 
 
 ### 2. Each file says its licence and owner
 
-**Why.** Today the licence of a file follows from its repository and folder. One package, `@klisson/c23-compat`, already mixes AGPL and MIT-0 files, and REL-11 will move part of it to another repository under MIT-0. The AGPL source offer, the third-party notices and every future move of a package depend on knowing which files are whose, under which licence. A short header added when a file is created is free; rebuilding that knowledge from the history of thousands of files is not.
+**Why.** Today the licence of a file follows from its repository and folder. One package, `@klisson/c23-compat`, mixed AGPL and MIT-0 files until REL-11 moved it to a repository of its own under MIT-0. The AGPL source offer, the third-party notices and every future move of a package depend on knowing which files are whose, under which licence. A short header added when a file is created is free; rebuilding that knowledge from the history of thousands of files is not.
 
 **Proposal.** Adopt the [REUSE specification](https://reuse.software/spec/) from the Free Software Foundation Europe. Each file carries an `SPDX-License-Identifier` and an `SPDX-FileCopyrightText` line. Files that cannot hold a comment are covered by a `REUSE.toml` file instead. A check in CI fails when a file has no licence. Third-party files keep their own licence lines. Adding the tool is a dependency change that needs its own review.
 

@@ -1,0 +1,54 @@
+== chromium 159.0.8154.6
+Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36
+15 of 15 passed
+PASS random IDs from Web Crypto
+PASS create and read back non-Latin text
+PASS older record (Klisson 0.1.0) migrates and commits
+PASS crash at swap 0 keeps the original, then migrates
+PASS crash at swap 1 keeps the original, then migrates
+PASS crash at swap 2 keeps the original, then migrates
+PASS crash at swap 0 (torn write) keeps the original, then migrates
+PASS crash at swap 1 (torn write) keeps the original, then migrates
+PASS crash at swap 2 (torn write) keeps the original, then migrates
+PASS note-v3-future.json kept byte for byte and reported
+PASS envelope-v1-future.json kept byte for byte and reported
+PASS unknown-kind.json kept byte for byte and reported
+PASS invalid UTF-8 reported, not replaced
+PASS unregistered store rejected
+PASS Klisson inventory lists the toolchain cache
+== firefox 159.0
+Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+15 of 15 passed
+PASS random IDs from Web Crypto
+PASS create and read back non-Latin text
+PASS older record (Klisson 0.1.0) migrates and commits
+PASS crash at swap 0 keeps the original, then migrates
+PASS crash at swap 1 keeps the original, then migrates
+PASS crash at swap 2 keeps the original, then migrates
+PASS crash at swap 0 (torn write) keeps the original, then migrates
+PASS crash at swap 1 (torn write) keeps the original, then migrates
+PASS crash at swap 2 (torn write) keeps the original, then migrates
+PASS note-v3-future.json kept byte for byte and reported
+PASS envelope-v1-future.json kept byte for byte and reported
+PASS unknown-kind.json kept byte for byte and reported
+PASS invalid UTF-8 reported, not replaced
+PASS unregistered store rejected
+PASS Klisson inventory lists the toolchain cache
+== webkit 27.2
+Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+15 of 15 passed
+PASS random IDs from Web Crypto
+PASS create and read back non-Latin text
+PASS older record (Klisson 0.1.0) migrates and commits
+PASS crash at swap 0 keeps the original, then migrates
+PASS crash at swap 1 keeps the original, then migrates
+PASS crash at swap 2 keeps the original, then migrates
+PASS crash at swap 0 (torn write) keeps the original, then migrates
+PASS crash at swap 1 (torn write) keeps the original, then migrates
+PASS crash at swap 2 (torn write) keeps the original, then migrates
+PASS note-v3-future.json kept byte for byte and reported
+PASS envelope-v1-future.json kept byte for byte and reported
+PASS unknown-kind.json kept byte for byte and reported
+PASS invalid UTF-8 reported, not replaced
+PASS unregistered store rejected
+PASS Klisson inventory lists the toolchain cache

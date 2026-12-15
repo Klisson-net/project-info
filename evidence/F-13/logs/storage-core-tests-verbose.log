@@ -1,0 +1,201 @@
+
+ RUN  v5.1.2 /home/user/website_ide
+
+ ✓ |@klisson/core| test/fixtures.test.ts > fixture c17-multifile > round-trips without changing any path or byte 8ms
+ ✓ |@klisson/core| test/fixtures.test.ts > fixture c17-multifile > lists every file in the fixture folder exactly once 0ms
+ ✓ |@klisson/core| test/fixtures.test.ts > fixture cpp17-multifile > round-trips without changing any path or byte 6ms
+ ✓ |@klisson/core| test/fixtures.test.ts > fixture cpp17-multifile > lists every file in the fixture folder exactly once 0ms
+ ✓ |@klisson/core| test/fixtures.test.ts > fixture bytes that a checkout or editor could alter > keeps CRLF line endings in the C translation unit 1ms
+ ✓ |@klisson/core| test/fixtures.test.ts > fixture bytes that a checkout or editor could alter > keeps the UTF-8 byte-order mark and non-ASCII text in the C++ main file 0ms
+ ✓ |@klisson/core| test/fixtures.test.ts > fixture bytes that a checkout or editor could alter > keeps the C++ header without a final newline 0ms
+ ✓ |@klisson/core| test/fixtures.test.ts > fixture bytes that a checkout or editor could alter > keeps non-ASCII UTF-8 in the C main file 0ms
+ ✓ |@klisson/core| test/manifest.test.ts > parseProjectManifest > reads IDs and paths in manifest order 2ms
+ ✓ |@klisson/core| test/manifest.test.ts > parseProjectManifest > reports text that is not JSON 0ms
+ ✓ |@klisson/core| test/manifest.test.ts > parseProjectManifest > reports a manifest that is an array 0ms
+ ✓ |@klisson/core| test/manifest.test.ts > parseProjectManifest > reports a manifest that is a string 0ms
+ ✓ |@klisson/core| test/manifest.test.ts > parseProjectManifest > reports a manifest that is null 0ms
+ ✓ |@klisson/core| test/manifest.test.ts > parseProjectManifest > stops at a foreign format without reporting its other fields 0ms
+ ✓ |@klisson/core| test/manifest.test.ts > parseProjectManifest > refuses a newer version and names the declared version 0ms
+ ✓ |@klisson/core| test/manifest.test.ts > parseProjectManifest > refuses a version string and names the declared version 0ms
+ ✓ |@klisson/core| test/manifest.test.ts > parseProjectManifest > refuses no version and names the declared version 0ms
+ ✓ |@klisson/core| test/manifest.test.ts > parseProjectManifest > rejects unknown fields instead of dropping them on the next save 1ms
+ ✓ |@klisson/core| test/manifest.test.ts > parseProjectManifest > rejects a __proto__ key as an unknown field 0ms
+ ✓ |@klisson/core| test/manifest.test.ts > parseProjectManifest > reports every invalid ID and path together 0ms
+ ✓ |@klisson/core| test/manifest.test.ts > parseProjectManifest > reports a files field that is not an array 0ms
+ ✓ |@klisson/core| test/manifest.test.ts > parseProjectManifest > reports duplicate file IDs and duplicate paths 0ms
+ ✓ |@klisson/core| test/manifest.test.ts > parseProjectManifest > compares paths exactly, without case folding or Unicode normalization 0ms
+ ✓ |@klisson/core| test/manifest.test.ts > assembleProject > attaches each file's bytes under its stable ID 1ms
+ ✓ |@klisson/core| test/manifest.test.ts > assembleProject > reports every file whose contents are missing 0ms
+ ✓ |@klisson/core| test/manifest.test.ts > serializeProjectManifest > writes fixed field order, project file order, two-space indentation and a final newline 0ms
+ ✓ |@klisson/core| test/manifest.test.ts > serializeProjectManifest > round-trips non-ASCII and decomposed paths unchanged 0ms
+ ✓ |@klisson/core| test/manifest.test.ts > serializeProjectManifest > refuses a project that would produce an unreadable manifest 0ms
+ ✓ |@klisson/core| test/ids.test.ts > project and file IDs > encode 128 random bits as lowercase hexadecimal after a kind prefix 5ms
+ ✓ |@klisson/core| test/ids.test.ts > project and file IDs > accept the platform's Web Crypto as the random source 10ms
+ ✓ |@klisson/core| test/ids.test.ts > project and file IDs > keep project and file IDs distinct 0ms
+ ✓ |@klisson/core| test/ids.test.ts > project and file IDs > reject a file ID with uppercase hexadecimal 0ms
+ ✓ |@klisson/core| test/ids.test.ts > project and file IDs > reject a file ID with too short 0ms
+ ✓ |@klisson/core| test/ids.test.ts > project and file IDs > reject a file ID with too long 0ms
+ ✓ |@klisson/core| test/ids.test.ts > project and file IDs > reject a file ID with no prefix 1ms
+ ✓ |@klisson/core| test/ids.test.ts > project and file IDs > reject a file ID with surrounding whitespace 0ms
+ ✓ |@klisson/core| test/ids.test.ts > project and file IDs > reject a file ID with a trailing newline 0ms
+ ✓ |@klisson/core| test/ids.test.ts > project and file IDs > reject a file ID with not a string 3ms
+ ✓ |@klisson/core| test/ids.test.ts > record and profile IDs (F-13) > encode 128 random bits as lowercase hexadecimal after their own prefix 0ms
+ ✓ |@klisson/core| test/ids.test.ts > record and profile IDs (F-13) > are recognised and differ on each call with Web Crypto 0ms
+ ✓ |@klisson/core| test/ids.test.ts > record and profile IDs (F-13) > are never mistaken for each other or for project and file IDs 0ms
+ ✓ |@klisson/core| test/ids.test.ts > record and profile IDs (F-13) > reject a record ID with uppercase hexadecimal 0ms
+ ✓ |@klisson/core| test/ids.test.ts > record and profile IDs (F-13) > reject a record ID with too short 0ms
+ ✓ |@klisson/core| test/ids.test.ts > record and profile IDs (F-13) > reject a record ID with a trailing newline 0ms
+ ✓ |@klisson/core| test/ids.test.ts > record and profile IDs (F-13) > reject a record ID with a storage counter 0ms
+ ✓ |@klisson/core| test/ids.test.ts > record and profile IDs (F-13) > reject a record ID with not a string 0ms
+ ✓ |@klisson/storage| test/kinds.test.ts > record kind definitions > accept an unbroken chain of migrations to the current version 3ms
+ ✓ |@klisson/storage| test/kinds.test.ts > record kind definitions > refuse a missing migration 1ms
+ ✓ |@klisson/storage| test/kinds.test.ts > record kind definitions > refuse a gap 0ms
+ ✓ |@klisson/storage| test/kinds.test.ts > record kind definitions > refuse migrations out of order 1ms
+ ✓ |@klisson/storage| test/kinds.test.ts > record kind definitions > refuse a migration to a version that does not exist 0ms
+ ✓ |@klisson/storage| test/kinds.test.ts > record kind definitions > refuse a migration below the oldest supported version 1ms
+ ✓ |@klisson/storage| test/kinds.test.ts > record kind definitions > refuse an invalid kind ID 0ms
+ ✓ |@klisson/storage| test/kinds.test.ts > record kind definitions > refuse a negative version 0ms
+ ✓ |@klisson/storage| test/kinds.test.ts > record kind definitions > refuse an oldest version above the current one 0ms
+ ✓ |@klisson/storage| test/kinds.test.ts > record kind definitions > refuse a catalogue that defines one kind twice 0ms
+ ✓ |@klisson/storage| test/kinds.test.ts > decoding records and exchanged files > opens a record in the current format as it is 3ms
+ ✓ |@klisson/storage| test/kinds.test.ts > decoding records and exchanged files > migrates a version 0 record written by Klisson 0.1.0 through every step 1ms
+ ✓ |@klisson/storage| test/kinds.test.ts > decoding records and exchanged files > migrates a version 1 record with only the steps it needs 1ms
+ ✓ |@klisson/storage| test/kinds.test.ts > decoding records and exchanged files > reports a newer format version with the release that wrote it 4ms
+ ✓ |@klisson/storage| test/kinds.test.ts > decoding records and exchanged files > reports a newer envelope even though its fields are unknown here 1ms
+ ✓ |@klisson/storage| test/kinds.test.ts > decoding records and exchanged files > sees a version 2 note as newer from an older release that reads up to version 1 0ms
+ ✓ |@klisson/storage| test/kinds.test.ts > decoding records and exchanged files > keeps a kind this release does not know 0ms
+ ✓ |@klisson/storage| test/kinds.test.ts > decoding records and exchanged files > refuses to open a version older than the oldest supported one 1ms
+ ✓ |@klisson/storage| test/kinds.test.ts > decoding records and exchanged files > reports a record that is cut in half as invalid 0ms
+ ✓ |@klisson/storage| test/kinds.test.ts > decoding records and exchanged files > reports a record that is not UTF-8 as invalid 0ms
+ ✓ |@klisson/storage| test/kinds.test.ts > decoding records and exchanged files > reports a record that is empty as invalid 0ms
+ ✓ |@klisson/storage| test/kinds.test.ts > decoding records and exchanged files > reports a record that is a project manifest as invalid 0ms
+ ✓ |@klisson/storage| test/kinds.test.ts > decoding records and exchanged files > checks the body of a current record against its kind 0ms
+ ✓ |@klisson/storage| test/kinds.test.ts > decoding records and exchanged files > a migration that fails > reports it by throwing and leaves the bytes alone 4ms
+ ✓ |@klisson/storage| test/kinds.test.ts > decoding records and exchanged files > a migration that fails > reports it by returning something that is not JSON and leaves the bytes alone 1ms
+ ✓ |@klisson/storage| test/kinds.test.ts > decoding records and exchanged files > a migration that fails > reports it by returning an invalid body and leaves the bytes alone 1ms
+ ✓ |@klisson/storage| test/store.test.ts > opening a record store > rejects a store that is not in the inventory, before any platform storage is opened 7ms
+ ✓ |@klisson/storage| test/store.test.ts > opening a record store > gives the backend provider the store's inventory entry 1ms
+ ✓ |@klisson/storage| test/store.test.ts > opening a record store > refuses a store of opaque bytes 0ms
+ ✓ |@klisson/storage| test/store.test.ts > opening a record store > refuses a kind the release does not define 0ms
+ ✓ |@klisson/storage| test/store.test.ts > opening a record store > refuses no profile for a profile store 0ms
+ ✓ |@klisson/storage| test/store.test.ts > opening a record store > refuses an invalid profile 0ms
+ ✓ |@klisson/storage| test/store.test.ts > opening a record store > refuses a profile for a device store 0ms
+ ✓ |@klisson/storage| test/store.test.ts > opening a record store > refuses an invalid writer version 0ms
+ ✓ |@klisson/storage| test/store.test.ts > writing and reading records > creates a record with a random ID, revision 1, the writer and the profile 11ms
+ ✓ |@klisson/storage| test/store.test.ts > writing and reading records > keeps a device record outside every profile 1ms
+ ✓ |@klisson/storage| test/store.test.ts > writing and reading records > refuses a kind that the store does not hold 1ms
+ ✓ |@klisson/storage| test/store.test.ts > writing and reading records > refuses an invalid body and writes nothing 0ms
+ ✓ |@klisson/storage| test/store.test.ts > writing and reading records > bumps the revision and the writer on every update 4ms
+ ✓ |@klisson/storage| test/store.test.ts > writing and reading records > refuses an update from a stale revision, as from a second tab, and keeps the newer write 3ms
+ ✓ |@klisson/storage| test/store.test.ts > writing and reading records > detects a write that lands between reading and swapping 0ms
+ ✓ |@klisson/storage| test/store.test.ts > writing and reading records > removes a record only at the expected revision 1ms
+ ✓ |@klisson/storage| test/store.test.ts > writing and reading records > refuses "../rec_00000000000000000000000000000a02" as a record ID before it reaches the backend 1ms
+ ✓ |@klisson/storage| test/store.test.ts > writing and reading records > refuses "" as a record ID before it reaches the backend 3ms
+ ✓ |@klisson/storage| test/store.test.ts > writing and reading records > refuses "rec_A" as a record ID before it reaches the backend 0ms
+ ✓ |@klisson/storage| test/store.test.ts > writing and reading records > does not open another profile's records 1ms
+ ✓ |@klisson/storage| test/store.test.ts > writing and reading records > reports a record copied under the wrong profile or ID, without changing it 4ms
+ ✓ |@klisson/storage| test/store.test.ts > migrating older records > migrates a record written by Klisson 0.1.0 on first read and commits it 3ms
+ ✓ |@klisson/storage| test/store.test.ts > migrating older records > migrates every record and reports each one 3ms
+ ✓ |@klisson/storage| test/store.test.ts > records from a newer release > keeps a newer format version byte for byte and reports it 2ms
+ ✓ |@klisson/storage| test/store.test.ts > records from a newer release > keeps a newer envelope byte for byte and reports it 0ms
+ ✓ |@klisson/storage| test/store.test.ts > records from a newer release > keeps an unknown kind byte for byte and reports it 3ms
+ ✓ |@klisson/storage| test/store.test.ts > records from a newer release > keeps a note written by Klisson 0.3.0 when an older 0.2.0 tab opens it 3ms
+ ✓ |@klisson/storage| test/store.test.ts > records from a newer release > keeps a damaged record byte for byte 3ms
+ ✓ |@klisson/storage| test/store.test.ts > journal recovery > puts the original back when a crash left the record missing 0ms
+ ✓ |@klisson/storage| test/store.test.ts > journal recovery > keeps a committed migration and drops the journal 0ms
+ ✓ |@klisson/storage| test/interrupted-migration.test.ts > a migration interrupted by a crash > keeps the original bytes until the migrated copy is committed (crash at swap 0, torn: false) 18ms
+ ✓ |@klisson/storage| test/interrupted-migration.test.ts > a migration interrupted by a crash > keeps the original bytes until the migrated copy is committed (crash at swap 1, torn: false) 5ms
+ ✓ |@klisson/storage| test/interrupted-migration.test.ts > a migration interrupted by a crash > keeps the original bytes until the migrated copy is committed (crash at swap 2, torn: false) 3ms
+ ✓ |@klisson/storage| test/interrupted-migration.test.ts > a migration interrupted by a crash > keeps the original bytes until the migrated copy is committed (crash at swap 0, torn: true) 5ms
+ ✓ |@klisson/storage| test/interrupted-migration.test.ts > a migration interrupted by a crash > keeps the original bytes until the migrated copy is committed (crash at swap 1, torn: true) 3ms
+ ✓ |@klisson/storage| test/interrupted-migration.test.ts > a migration interrupted by a crash > keeps the original bytes until the migrated copy is committed (crash at swap 2, torn: true) 1ms
+ ✓ |@klisson/storage| test/interrupted-migration.test.ts > a migration interrupted by a crash > leaves the original byte for byte when the crash comes before the commit 2ms
+ ✓ |@klisson/storage| test/interrupted-migration.test.ts > a migration interrupted by a crash > migrates every record of a store after a crash in the middle of the run 2ms
+ ✓ |@klisson/storage| test/envelope.test.ts > record envelope > writes a record deterministically, so that rewriting a current record keeps its bytes 3ms
+ ✓ |@klisson/storage| test/envelope.test.ts > record envelope > writes UTF-8 without a byte-order mark and ends with a newline 1ms
+ ✓ |@klisson/storage| test/envelope.test.ts > record envelope > accepts every fixture written in the current envelope 1ms
+ ✓ |@klisson/storage| test/envelope.test.ts > record envelope > reports every problem of a damaged envelope with a code and a pointer 1ms
+ ✓ |@klisson/storage| test/envelope.test.ts > record envelope > reports missing fields 0ms
+ ✓ |@klisson/storage| test/envelope.test.ts > record envelope > refuses to write a record that breaks the rules 1ms
+ ✓ |@klisson/storage| test/envelope.test.ts > record envelope > reads the frozen header of a newer envelope without judging the rest 1ms
+ ✓ |@klisson/storage| test/envelope.test.ts > record envelope > refuses a header that is an array 0ms
+ ✓ |@klisson/storage| test/envelope.test.ts > record envelope > refuses a header that is another format 1ms
+ ✓ |@klisson/storage| test/envelope.test.ts > record envelope > refuses a header that is a negative envelope 0ms
+ ✓ |@klisson/storage| test/envelope.test.ts > record envelope > refuses a header that is a fractional envelope 0ms
+ ✓ |@klisson/storage| test/envelope.test.ts > plain JSON check > accepts JSON values 0ms
+ ✓ |@klisson/storage| test/envelope.test.ts > plain JSON check > finds undefined 0ms
+ ✓ |@klisson/storage| test/envelope.test.ts > plain JSON check > finds a function 0ms
+ ✓ |@klisson/storage| test/envelope.test.ts > plain JSON check > finds NaN 0ms
+ ✓ |@klisson/storage| test/envelope.test.ts > plain JSON check > finds an infinity 0ms
+ ✓ |@klisson/storage| test/envelope.test.ts > plain JSON check > finds a bigint 0ms
+ ✓ |@klisson/storage| test/envelope.test.ts > plain JSON check > finds a date 0ms
+ ✓ |@klisson/storage| test/envelope.test.ts > plain JSON check > finds a map 0ms
+ ✓ |@klisson/storage| test/envelope.test.ts > plain JSON check > finds a typed array 0ms
+ ✓ |@klisson/storage| test/envelope.test.ts > plain JSON check > finds an array hole 0ms
+ ✓ |@klisson/storage| test/envelope.test.ts > plain JSON check > stops at a cycle instead of overflowing the stack 0ms
+ ✓ |@klisson/storage| test/envelope.test.ts > Klisson versions > accept 0.1.0 0ms
+ ✓ |@klisson/storage| test/envelope.test.ts > Klisson versions > accept 1.0.0 0ms
+ ✓ |@klisson/storage| test/envelope.test.ts > Klisson versions > accept 12.34.56 0ms
+ ✓ |@klisson/storage| test/envelope.test.ts > Klisson versions > accept 1.0.0-beta.2 1ms
+ ✓ |@klisson/storage| test/envelope.test.ts > Klisson versions > accept 1.0.0+build.7 0ms
+ ✓ |@klisson/storage| test/envelope.test.ts > Klisson versions > accept 1.0.0-rc.1+abc 0ms
+ ✓ |@klisson/storage| test/envelope.test.ts > Klisson versions > reject "1.0" 0ms
+ ✓ |@klisson/storage| test/envelope.test.ts > Klisson versions > reject "v1.0.0" 0ms
+ ✓ |@klisson/storage| test/envelope.test.ts > Klisson versions > reject "01.0.0" 0ms
+ ✓ |@klisson/storage| test/envelope.test.ts > Klisson versions > reject "1.0.0-" 0ms
+ ✓ |@klisson/storage| test/envelope.test.ts > Klisson versions > reject "1.0.0 " 0ms
+ ✓ |@klisson/storage| test/envelope.test.ts > Klisson versions > reject "latest" 0ms
+ ✓ |@klisson/storage| test/envelope.test.ts > Klisson versions > reject "" 0ms
+ ✓ |@klisson/storage| test/envelope.test.ts > Klisson versions > reject 1 0ms
+ ✓ |@klisson/storage| test/envelope.test.ts > Klisson versions > reject "1.0.0-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" 0ms
+ ✓ |@klisson/storage| test/inventory.test.ts > store inventory > lists each store with its location, content, scope and retention 2ms
+ ✓ |@klisson/storage| test/inventory.test.ts > store inventory > rejects a store that is not registered 1ms
+ ✓ |@klisson/storage| test/inventory.test.ts > store inventory > is frozen, so that code cannot register a store after the fact 0ms
+ ✓ |@klisson/storage| test/inventory.test.ts > store inventory > accepts a valid entry 0ms
+ ✓ |@klisson/storage| test/inventory.test.ts > store inventory > refuses an entry with an invalid ID 1ms
+ ✓ |@klisson/storage| test/inventory.test.ts > store inventory > refuses an entry with an empty name 0ms
+ ✓ |@klisson/storage| test/inventory.test.ts > store inventory > refuses an entry with a name with spaces around it 0ms
+ ✓ |@klisson/storage| test/inventory.test.ts > store inventory > refuses an entry with a name of another app 0ms
+ ✓ |@klisson/storage| test/inventory.test.ts > store inventory > refuses an entry with a name with a path in it 0ms
+ ✓ |@klisson/storage| test/inventory.test.ts > store inventory > refuses an entry with an unknown location 0ms
+ ✓ |@klisson/storage| test/inventory.test.ts > store inventory > refuses an entry with an unknown content 0ms
+ ✓ |@klisson/storage| test/inventory.test.ts > store inventory > refuses an entry with an unknown scope 1ms
+ ✓ |@klisson/storage| test/inventory.test.ts > store inventory > refuses an entry with an unknown retention 0ms
+ ✓ |@klisson/storage| test/inventory.test.ts > store inventory > refuses an entry with user data the browser may drop 0ms
+ ✓ |@klisson/storage| test/inventory.test.ts > store inventory > refuses an entry with a memory store that outlives the session 0ms
+ ✓ |@klisson/storage| test/inventory.test.ts > store inventory > refuses an entry with no records and no bytes 0ms
+ ✓ |@klisson/storage| test/inventory.test.ts > store inventory > refuses an entry with an invalid kind 0ms
+ ✓ |@klisson/storage| test/inventory.test.ts > store inventory > refuses two stores with one ID, one place or one kind, and reports them together 0ms
+ ✓ |@klisson/storage| test/inventory.test.ts > Klisson's data inventory > lists the toolchain cache as a replaceable, device-wide cache 0ms
+ ✓ |@klisson/storage| test/inventory.test.ts > Klisson's data inventory > never lets the browser or Klisson drop user data on its own 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |@klisson/storage| test/inventory-usage.test.ts [ packages/storage/test/inventory-usage.test.ts ]
+Error: ENOENT: no such file or directory, stat '/home/user/website_ide/packages/toolchain/test-results/bundle.e2e.ts-a-second-vis-5bd88-cache-and-downloads-nothing-firefox/profile/lock'
+ ❯ test/inventory-usage.test.ts:39:9
+     37|   return readdirSync(directory).flatMap((name) => {
+     38|     const path = join(directory, name);
+     39|     if (statSync(path).isDirectory()) {
+       |         ^
+     40|       return SKIPPED.has(name) ? [] : sourceFiles(path);
+     41|     }
+ ❯ sourceFiles test/inventory-usage.test.ts:37:33
+ ❯ test/inventory-usage.test.ts:40:39
+ ❯ sourceFiles test/inventory-usage.test.ts:37:33
+ ❯ test/inventory-usage.test.ts:40:39
+ ❯ sourceFiles test/inventory-usage.test.ts:37:33
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { errno: -2, code: 'ENOENT', syscall: 'stat', path: '/home/user/website_ide/packages/toolchain/test-results/bundle.e2e.ts-a-second-vis-5bd88-cache-and-downloads-nothing-firefox/profile/lock' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 8 passed (9)
+      Tests  167 passed (167)
+   Start at  13:45:14
+   Duration  1.01s (import 40%, tests 32%, transform 17%, worker 10%, environment 1%)
+
+    Isolate  9 workers spawned · ~206ms startup each (spawn + environment, per file)
+             at least ~412ms faster with isolate: false — reuses workers across files instead of one per file
+

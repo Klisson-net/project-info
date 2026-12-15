@@ -1,0 +1,20 @@
+no-journal CAUGHT
+journal-dropped-before-commit CAUGHT
+no-restore-of-torn-record CAUGHT
+no-restore-of-missing-record CAUGHT
+migration-keeps-revision CAUGHT
+update-ignores-revision CAUGHT
+no-profile-check CAUGHT
+no-record-id-check CAUGHT
+newer-format-treated-as-current CAUGHT
+newer-envelope-read CAUGHT
+migration-chain-unchecked CAUGHT
+migration-result-unchecked CAUGHT
+unregistered-store-opened CAUGHT
+user-data-evictable CAUGHT
+swap-ignores-expected CAUGHT
+nan-accepted CAUGHT
+encode-unchecked CAUGHT
+unknown-fields-accepted CAUGHT
+app-uses-local-storage CAUGHT
+19 of 19 planted faults caught

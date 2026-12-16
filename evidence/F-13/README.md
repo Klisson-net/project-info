@@ -1,6 +1,6 @@
 # F-13 — Define the versioned record envelope, migrations and data inventory: evidence
 
-> **Archived** on 2026-12-15 from the project's working files. Apart from this note and the CI row, text files are unchanged; the CI job logs were downloaded into `ci/`. The screenshots were re-encoded as 256-colour PNG. PR #29 was open for review when this record was archived; `bb03b3a` is its branch commit.
+> **Archived** on 2026-12-15 from the project's working files. Apart from this note and the CI row, text files are unchanged; the CI job logs were downloaded into `ci/`. The screenshots were re-encoded as 256-colour PNG. PR #29 was open for review when this record was archived; `bb03b3a` is its branch commit. PR #29 was rebased as `7764cef` (see below) and rebase-merged by Celeste on 2026-12-16 as `5b5887f`, CI green on `main`.
 
 Task: **F-13.** Done when: the storage contracts define one envelope for every stored record and exported file (kind, format version, random stable ID, revision, last writer's Klisson version, local profile ID) and a registry of every store with its location, user-data or cache status and retention; a migration runner keeps the original bytes until the migrated copy is committed; tests show an older record migrating, an interrupted migration leaving the original intact, a record from a newer version kept byte for byte and reported, and an unregistered store rejected.
 

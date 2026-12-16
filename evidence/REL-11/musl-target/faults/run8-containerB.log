@@ -1,0 +1,19 @@
+Target: aarch64-linux-musl (musl). Native reference: Alpine clang version 21.1.8, crosscheck outputs from /out/glibc-outputs
+caught  math-version: no __STDC_VERSION_MATH_H__ macro (A; 113 s)
+caught  math-version: __STDC_VERSION_MATH_H__ is 202311, without the L (B; 113 s)
+caught  math-version: __STDC_VERSION_MATH_H__ is (202311L), in parentheses (B; 130 s)
+caught  math-version: __STDC_VERSION_MATH_H__ is 202312L (A; 111 s)
+caught  memalignment: memalignment off by one in the mask (1 - address for -address): wrong at odd addresses (B; 6 s)
+caught  memset_explicit: memset_explicit declared __attribute__((pure)), so a call can vanish (A; 110 s)
+caught  printf-c23: printf: %#B prints 0b instead of 0B (B; 27 s)
+caught  printf-c23: printf: a precision no longer turns the 0 flag off (B; 28 s)
+caught  printf-c23: snprintf not redirected (asm label removed) (B; 123 s)
+caught  printf-c23: swprintf: output that fills the buffer exactly, leaving no room for the null, succeeds (B; 29 s)
+caught  scanf-c23: scanf: %i no longer reads the 0b prefix (B; 16 s)
+caught  scanf-c23: scanf: %w16 stores 4 bytes (B; 16 s)
+caught  scanf-c23: scanf: "0b" with no digit read as 0 (B; 16 s)
+caught  stdbit: stdc_bit_ceil(0) returns 0 (B; 9 s)
+caught  stdbit: the stdc_* type-generic forms drop unsigned _BitInt(64) (A; 113 s)
+caught  stdbit: <stdbit.h> includes all of <stdint.h> (D; 169 s)
+Faults: 16 planted in 6 units, 16 caught, 0 missed as recorded. 1244 s.
+Every fault is caught, or missed as recorded.

@@ -1,0 +1,12 @@
+$ node scripts/bundle.ts --update-pin
+Bundle c-yowasp-clang-21.1.4-3-91ba56976c38 (manifest SHA-256 96d4037c34d4d216ec094df267d9afce2932e9c903bce3d9e9517008b68a9152)
+  llvm.core.wasm     72.7 MB  gzip  22.1 MB
+  llvm.core2.wasm     0.0 MB  gzip   0.0 MB
+  llvm.core3.wasm     0.0 MB  gzip   0.0 MB
+  llvm.core4.wasm     0.0 MB  gzip   0.0 MB
+  sysroot-c.tar      11.0 MB  gzip   1.4 MB
+  c23-compat.tar      0.3 MB  gzip   0.1 MB
+  NOTICES.txt         0.1 MB  gzip   0.0 MB
+  C sysroot: 539 of 2462 upstream entries; 1923 C++-only entries left out
+  Total gzip 23.6 MB (budget 30.0 MB)
+Updated src/pinned.ts.

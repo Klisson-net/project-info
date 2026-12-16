@@ -1,0 +1,13 @@
+caught: replacement text read as a pattern ($& expands) (exit 1)
+    × plants text with $ signs as written 5ms
+caught: text found 0 times accepted (exit 1)
+    × refuses text that does not occur exactly once, or a change that changes nothing 6ms
+caught: any file accepted (exit 1)
+    × refuses a file outside the unit's sources and headers, or absent 6ms
+caught: a fault in include/ planted in extends/ (exit 1)
+    × each change one place of one file of their unit, in memory only 22ms
+caught: duplicate names accepted (exit 1)
+    × refuses a fault named twice, an unknown key or a missing description 5ms
+caught: an empty missed note accepted (exit 1)
+    × refuses a fault named twice, an unknown key or a missing description 9ms
+restored True

@@ -1,0 +1,13 @@
+c23-compat-0.1.0.tgz: OK
+c23-compat-0.1.0.manifest.json: OK
+SHA256SUMS
+c23-compat
+c23-compat-0.1.0.manifest.json
+c23-compat-0.1.0.tgz
+main.c
+manifest.json
+recipe.log
+recipe.sh
+yowasp-clang-21.1.4-3.tgz
+10110000 has 3 ones, 4 trailing zeros
+secret[0] = 0, sinpi(0.25) = 0.707, roundeven(2.5) = 2.0

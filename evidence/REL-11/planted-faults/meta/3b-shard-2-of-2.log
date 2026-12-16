@@ -1,0 +1,4 @@
+caught  call_once: call_once runs the function on every call (B; 0 s)
+caught  stdbit: the stdc_* type-generic forms drop unsigned _BitInt(64) (A; 5 s)
+Faults (shard 2 of 2): 2 planted in 2 units, 2 caught, 0 missed as recorded, 0 unseen without C and K. 12 s.
+Every fault is caught, or missed as recorded.

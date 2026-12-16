@@ -1,0 +1,7 @@
+Cross-check with glibc and accuracy with MPFR: success (41114 bytes)
+Planted faults (4 of 4): success (32776 bytes)
+Units and labs with the pinned wasi-libc toolchain: success (23780 bytes)
+Planted faults (1 of 4): success (33473 bytes)
+Planted faults (2 of 4): success (32669 bytes)
+Planted faults (3 of 4): success (33408 bytes)
+Format, lint, types and unit tests: success (24130 bytes)

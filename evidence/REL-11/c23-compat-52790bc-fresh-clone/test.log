@@ -1,0 +1,10 @@
+$ vitest run
+
+ RUN  v5.1.2 /tmp/rel11/fresh2
+
+
+ Test Files  6 passed (6)
+      Tests  54 passed (54)
+   Start at  18:41:05
+   Duration  546ms (transform 58%, import 20%, tests 19%, worker 3%)
+

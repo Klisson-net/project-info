@@ -1,0 +1,6 @@
+# pnpm faults free_sized --no-native, natively on x86-64 musl (Alpine 3.25, Clang 21.1.8), no emulation.
+# Scratch copy of the tree in which toolchain.ts also accepts the 80-bit long double (__LDBL_MANT_DIG__ 64), only for this run: free_sized does not use long double.
+caught  free_sized: free_sized does not free (B; 1 s)
+Faults: 1 planted in 1 units, 1 caught, 0 missed as recorded, 0 unseen without C and K. 8 s.
+Every fault is caught, or missed as recorded.
+exit=0

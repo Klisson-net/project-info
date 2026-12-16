@@ -1,0 +1,434 @@
+skip tgmath-bit-precise: musl has "bit-precise integer arguments to the type-generic macros"
+skip tgmath-conj-real: musl has "conj of a real argument"
+Overlay: 40 files, Alpine clang version 21.1.8, native aarch64-linux-musl, target aarch64-linux-musl (musl)
+FAIL units/inttypes-binary/test.c (c23): exit 0
+--- expected
+PRIb: [1] [10] [11] [100] [101] [0b110]
+PRIb: [1] [10] [11] [100]
+PRIb: [1] [10] [11] [100]
+PRIB: [0B1] [0B10] [0B11] [0B100] [0B101] [0B110]
+PRIB: [1010] [1010]
+SCNb: 14: 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+SCNb8       "hhb": 1, wrote 1 bytes
+SCNb16      "hb": 1, wrote 2 bytes
+SCNb32      "b": 1, wrote 4 bytes
+SCNb64      "llb": 1, wrote 8 bytes
+SCNbLEAST8  "hhb": 1, wrote 1 bytes
+SCNbLEAST16 "hb": 1, wrote 2 bytes
+SCNbLEAST32 "b": 1, wrote 4 bytes
+SCNbLEAST64 "llb": 1, wrote 8 bytes
+SCNbFAST8   "hhb": 1, wrote 1 bytes
+SCNbFAST16  "hb": 1, wrote 2 bytes
+SCNbFAST32  "b": 1, wrote 4 bytes
+SCNbFAST64  "llb": 1, wrote 8 bytes
+SCNbMAX     "llb": 1, wrote 8 bytes
+SCNbPTR     "lb": 1, wrote 4 bytes
+uint8_t        8 bits: 0b11111111
+uint16_t       16 bits: 0b1111111111111111
+uint32_t       32 bits: 0b11111111111111111111111111111111
+uint64_t       64 bits: 0b1111111111111111111111111111111111111111111111111111111111111111
+uint_least8_t  8 bits: 0b11111111
+uint_least16_t 16 bits: 0b1111111111111111
+uint_least32_t 32 bits: 0b11111111111111111111111111111111
+uint_least64_t 64 bits: 0b1111111111111111111111111111111111111111111111111111111111111111
+uint_fast8_t   8 bits: 0b11111111
+uint_fast16_t  16 bits: 0b1111111111111111
+uint_fast32_t  32 bits: 0b11111111111111111111111111111111
+uint_fast64_t  64 bits: 0b1111111111111111111111111111111111111111111111111111111111111111
+uintmax_t      64 bits: 0b1111111111111111111111111111111111111111111111111111111111111111
+uintptr_t      32 bits: 0b11111111111111111111111111111111
+0 failures
+--- printed
+PRIb: [1] [10] [11] [100] [101] [0b110]
+PRIb: [1] [10] [11] [100]
+PRIb: [1] [10] [11] [100]
+PRIB: [0B1] [0B10] [0B11] [0B100] [0B101] [0B110]
+PRIB: [1010] [1010]
+SCNb: 14: 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+SCNb8       "hhb": 1, wrote 1 bytes
+SCNb16      "hb": 1, wrote 2 bytes
+SCNb32      "b": 1, wrote 4 bytes
+SCNb64      "lb": 1, wrote 8 bytes
+SCNbLEAST8  "hhb": 1, wrote 1 bytes
+SCNbLEAST16 "hb": 1, wrote 2 bytes
+SCNbLEAST32 "b": 1, wrote 4 bytes
+SCNbLEAST64 "lb": 1, wrote 8 bytes
+SCNbFAST8   "hhb": 1, wrote 1 bytes
+SCNbFAST16  "b": 1, wrote 4 bytes
+SCNbFAST32  "b": 1, wrote 4 bytes
+SCNbFAST64  "lb": 1, wrote 8 bytes
+SCNbMAX     "lb": 1, wrote 8 bytes
+SCNbPTR     "lb": 1, wrote 8 bytes
+uint8_t        8 bits: 0b11111111
+uint16_t       16 bits: 0b1111111111111111
+uint32_t       32 bits: 0b11111111111111111111111111111111
+uint64_t       64 bits: 0b1111111111111111111111111111111111111111111111111111111111111111
+uint_least8_t  8 bits: 0b11111111
+uint_least16_t 16 bits: 0b1111111111111111
+uint_least32_t 32 bits: 0b11111111111111111111111111111111
+uint_least64_t 64 bits: 0b1111111111111111111111111111111111111111111111111111111111111111
+uint_fast8_t   8 bits: 0b11111111
+uint_fast16_t  32 bits: 0b11111111111111111111111111111111
+uint_fast32_t  32 bits: 0b11111111111111111111111111111111
+uint_fast64_t  64 bits: 0b1111111111111111111111111111111111111111111111111111111111111111
+uintmax_t      64 bits: 0b1111111111111111111111111111111111111111111111111111111111111111
+uintptr_t      64 bits: 0b1111111111111111111111111111111111111111111111111111111111111111
+0 failures
+
+FAIL units/inttypes-binary/test.c (c2y): exit 0
+--- expected
+PRIb: [1] [10] [11] [100] [101] [0b110]
+PRIb: [1] [10] [11] [100]
+PRIb: [1] [10] [11] [100]
+PRIB: [0B1] [0B10] [0B11] [0B100] [0B101] [0B110]
+PRIB: [1010] [1010]
+SCNb: 14: 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+SCNb8       "hhb": 1, wrote 1 bytes
+SCNb16      "hb": 1, wrote 2 bytes
+SCNb32      "b": 1, wrote 4 bytes
+SCNb64      "llb": 1, wrote 8 bytes
+SCNbLEAST8  "hhb": 1, wrote 1 bytes
+SCNbLEAST16 "hb": 1, wrote 2 bytes
+SCNbLEAST32 "b": 1, wrote 4 bytes
+SCNbLEAST64 "llb": 1, wrote 8 bytes
+SCNbFAST8   "hhb": 1, wrote 1 bytes
+SCNbFAST16  "hb": 1, wrote 2 bytes
+SCNbFAST32  "b": 1, wrote 4 bytes
+SCNbFAST64  "llb": 1, wrote 8 bytes
+SCNbMAX     "llb": 1, wrote 8 bytes
+SCNbPTR     "lb": 1, wrote 4 bytes
+uint8_t        8 bits: 0b11111111
+uint16_t       16 bits: 0b1111111111111111
+uint32_t       32 bits: 0b11111111111111111111111111111111
+uint64_t       64 bits: 0b1111111111111111111111111111111111111111111111111111111111111111
+uint_least8_t  8 bits: 0b11111111
+uint_least16_t 16 bits: 0b1111111111111111
+uint_least32_t 32 bits: 0b11111111111111111111111111111111
+uint_least64_t 64 bits: 0b1111111111111111111111111111111111111111111111111111111111111111
+uint_fast8_t   8 bits: 0b11111111
+uint_fast16_t  16 bits: 0b1111111111111111
+uint_fast32_t  32 bits: 0b11111111111111111111111111111111
+uint_fast64_t  64 bits: 0b1111111111111111111111111111111111111111111111111111111111111111
+uintmax_t      64 bits: 0b1111111111111111111111111111111111111111111111111111111111111111
+uintptr_t      32 bits: 0b11111111111111111111111111111111
+0 failures
+--- printed
+PRIb: [1] [10] [11] [100] [101] [0b110]
+PRIb: [1] [10] [11] [100]
+PRIb: [1] [10] [11] [100]
+PRIB: [0B1] [0B10] [0B11] [0B100] [0B101] [0B110]
+PRIB: [1010] [1010]
+SCNb: 14: 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+SCNb8       "hhb": 1, wrote 1 bytes
+SCNb16      "hb": 1, wrote 2 bytes
+SCNb32      "b": 1, wrote 4 bytes
+SCNb64      "lb": 1, wrote 8 bytes
+SCNbLEAST8  "hhb": 1, wrote 1 bytes
+SCNbLEAST16 "hb": 1, wrote 2 bytes
+SCNbLEAST32 "b": 1, wrote 4 bytes
+SCNbLEAST64 "lb": 1, wrote 8 bytes
+SCNbFAST8   "hhb": 1, wrote 1 bytes
+SCNbFAST16  "b": 1, wrote 4 bytes
+SCNbFAST32  "b": 1, wrote 4 bytes
+SCNbFAST64  "lb": 1, wrote 8 bytes
+SCNbMAX     "lb": 1, wrote 8 bytes
+SCNbPTR     "lb": 1, wrote 8 bytes
+uint8_t        8 bits: 0b11111111
+uint16_t       16 bits: 0b1111111111111111
+uint32_t       32 bits: 0b11111111111111111111111111111111
+uint64_t       64 bits: 0b1111111111111111111111111111111111111111111111111111111111111111
+uint_least8_t  8 bits: 0b11111111
+uint_least16_t 16 bits: 0b1111111111111111
+uint_least32_t 32 bits: 0b11111111111111111111111111111111
+uint_least64_t 64 bits: 0b1111111111111111111111111111111111111111111111111111111111111111
+uint_fast8_t   8 bits: 0b11111111
+uint_fast16_t  32 bits: 0b11111111111111111111111111111111
+uint_fast32_t  32 bits: 0b11111111111111111111111111111111
+uint_fast64_t  64 bits: 0b1111111111111111111111111111111111111111111111111111111111111111
+uintmax_t      64 bits: 0b1111111111111111111111111111111111111111111111111111111111111111
+uintptr_t      64 bits: 0b1111111111111111111111111111111111111111111111111111111111111111
+0 failures
+
+FAIL units/math-ieee-bits/test.c (c23): exit 0
+--- expected
+FP_LLOGB0 -2147483648, FP_LLOGBNAN -2147483648
+nextup: 0x1.0000000000001p+0 0x1p-1074 -0x1.fffffffffffffp+1023 inf 0x1.000002p+0 0x1.0000000000000000000000000001p+0
+nextdown: 0x1.fffffffffffffp-1 -0x1p-1074 -inf 0x1.fffffffffffffffffffffffffffep-16383
+llogb: 0 -1074 100 -16494 -2147483648 2147483647 -2147483648
+canonicalize: 0 qnan, in place 0 qnan
+classify 0, -0, min subnormal, 1, inf, qnan, snan (float, double, long double):
+ 1001 1001 1001
+ 1001 1001 1001
+ 1010 1010 1010
+ 1000 1000 1000
+ 1000 1000 1000
+ 1000 1000 1000
+ 1100 1100 1100
+arguments evaluated: 4 (sum 1)
+float: 200022 encodings correct
+double: 200022 encodings correct
+long double: 200022 encodings correct
+0 failures
+--- printed
+FP_LLOGB0 -9223372036854775808, FP_LLOGBNAN -9223372036854775808
+nextup: 0x1.0000000000001p+0 0x1p-1074 -0x1.fffffffffffffp+1023 inf 0x1.000002p+0 0x1.0000000000000000000000000001p+0
+nextdown: 0x1.fffffffffffffp-1 -0x1p-1074 -inf 0x1.fffffffffffffffffffffffffffep-16383
+llogb: 0 -1074 100 -16494 -9223372036854775808 9223372036854775807 -9223372036854775808
+canonicalize: 0 qnan, in place 0 qnan
+classify 0, -0, min subnormal, 1, inf, qnan, snan (float, double, long double):
+ 1001 1001 1001
+ 1001 1001 1001
+ 1010 1010 1010
+ 1000 1000 1000
+ 1000 1000 1000
+ 1000 1000 1000
+ 1100 1100 1100
+arguments evaluated: 4 (sum 1)
+float: 200022 encodings correct
+double: 200022 encodings correct
+long double: 200022 encodings correct
+0 failures
+
+FAIL units/math-ieee-bits/test.c (c2y): exit 0
+--- expected
+FP_LLOGB0 -2147483648, FP_LLOGBNAN -2147483648
+nextup: 0x1.0000000000001p+0 0x1p-1074 -0x1.fffffffffffffp+1023 inf 0x1.000002p+0 0x1.0000000000000000000000000001p+0
+nextdown: 0x1.fffffffffffffp-1 -0x1p-1074 -inf 0x1.fffffffffffffffffffffffffffep-16383
+llogb: 0 -1074 100 -16494 -2147483648 2147483647 -2147483648
+canonicalize: 0 qnan, in place 0 qnan
+classify 0, -0, min subnormal, 1, inf, qnan, snan (float, double, long double):
+ 1001 1001 1001
+ 1001 1001 1001
+ 1010 1010 1010
+ 1000 1000 1000
+ 1000 1000 1000
+ 1000 1000 1000
+ 1100 1100 1100
+arguments evaluated: 4 (sum 1)
+float: 200022 encodings correct
+double: 200022 encodings correct
+long double: 200022 encodings correct
+0 failures
+--- printed
+FP_LLOGB0 -9223372036854775808, FP_LLOGBNAN -9223372036854775808
+nextup: 0x1.0000000000001p+0 0x1p-1074 -0x1.fffffffffffffp+1023 inf 0x1.000002p+0 0x1.0000000000000000000000000001p+0
+nextdown: 0x1.fffffffffffffp-1 -0x1p-1074 -inf 0x1.fffffffffffffffffffffffffffep-16383
+llogb: 0 -1074 100 -16494 -9223372036854775808 9223372036854775807 -9223372036854775808
+canonicalize: 0 qnan, in place 0 qnan
+classify 0, -0, min subnormal, 1, inf, qnan, snan (float, double, long double):
+ 1001 1001 1001
+ 1001 1001 1001
+ 1010 1010 1010
+ 1000 1000 1000
+ 1000 1000 1000
+ 1000 1000 1000
+ 1100 1100 1100
+arguments evaluated: 4 (sum 1)
+float: 200022 encodings correct
+double: 200022 encodings correct
+long double: 200022 encodings correct
+0 failures
+
+FAIL units/math-rounding/test.c (c23) does not build cleanly:
+main.c:218:37: error: use of undeclared identifier 'UINT_WIDTH'
+  218 |   show(ufromfp(-3.0, FP_INT_UPWARD, UINT_WIDTH));
+      |                                     ^~~~~~~~~~
+main.c:223:63: error: use of undeclared identifier 'INT_WIDTH'
+  223 |   printf("example: %d %d\n", (int)fromfp(-2.5, FP_INT_UPWARD, INT_WIDTH),
+      |                                                               ^~~~~~~~~
+main.c:224:47: error: use of undeclared identifier 'INT_WIDTH'
+  224 |          (int)fromfp(2.000001, FP_INT_UPWARD, INT_WIDTH));
+      |                                               ^~~~~~~~~
+3 errors generated.
+
+FAIL units/math-rounding/test.c (c2y) does not build cleanly:
+main.c:218:37: error: use of undeclared identifier 'UINT_WIDTH'
+  218 |   show(ufromfp(-3.0, FP_INT_UPWARD, UINT_WIDTH));
+      |                                     ^~~~~~~~~~
+main.c:223:63: error: use of undeclared identifier 'INT_WIDTH'
+  223 |   printf("example: %d %d\n", (int)fromfp(-2.5, FP_INT_UPWARD, INT_WIDTH),
+      |                                                               ^~~~~~~~~
+main.c:224:47: error: use of undeclared identifier 'INT_WIDTH'
+  224 |          (int)fromfp(2.000001, FP_INT_UPWARD, INT_WIDTH));
+      |                                               ^~~~~~~~~
+3 errors generated.
+
+FAIL units/memset_explicit/asm-kept.c: the -O2 assembly does not match /call\s+memset_explicit/
+
+FAIL units/printf-c23/test.c (c23) does not build cleanly:
+main.c:222:44: error: use of undeclared identifier 'ptrdiff_t'
+  222 |          ~0ull, (uintmax_t)9, (size_t)10, (ptrdiff_t)11);
+      |                                            ^~~~~~~~~
+main.c:283:3: error: use of undeclared identifier 'ptrdiff_t'
+  283 |   ptrdiff_t nt;
+      |   ^~~~~~~~~
+main.c:285:43: error: use of undeclared identifier 'nt'
+  285 |                     &ns, &nl, &nll, &nj, &nt, &nt, 0u);
+      |                                           ^~
+main.c:285:48: error: use of undeclared identifier 'nt'
+  285 |                     &ns, &nl, &nll, &nj, &nt, &nt, 0u);
+      |                                                ^~
+main.c:286:96: error: use of undeclared identifier 'nt'
+  286 |   printf("%%n: %d %d %d %d %ld %lld %jd %td \"%s\"\n", length, counts[0], nc, ns, nl, nll, nj, nt, full);
+      |                                                                                                ^~
+5 errors generated.
+
+FAIL units/printf-c23/test.c (c2y) does not build cleanly:
+main.c:222:44: error: use of undeclared identifier 'ptrdiff_t'
+  222 |          ~0ull, (uintmax_t)9, (size_t)10, (ptrdiff_t)11);
+      |                                            ^~~~~~~~~
+main.c:283:3: error: use of undeclared identifier 'ptrdiff_t'
+  283 |   ptrdiff_t nt;
+      |   ^~~~~~~~~
+main.c:285:43: error: use of undeclared identifier 'nt'
+  285 |                     &ns, &nl, &nll, &nj, &nt, &nt, 0u);
+      |                                           ^~
+main.c:285:48: error: use of undeclared identifier 'nt'
+  285 |                     &ns, &nl, &nll, &nj, &nt, &nt, 0u);
+      |                                                ^~
+main.c:286:96: error: use of undeclared identifier 'nt'
+  286 |   printf("%%n: %d %d %d %d %ld %lld %jd %td \"%s\"\n", length, counts[0], nc, ns, nl, nll, nj, nt, full);
+      |                                                                                                ^~
+5 errors generated.
+
+FAIL units/scanf-c23/test.c (c23) does not build cleanly:
+main.c:200:5: error: unknown type name 'ptrdiff_t'
+  200 |     ptrdiff_t t;
+      |     ^
+1 error generated.
+
+FAIL units/scanf-c23/test.c (c2y) does not build cleanly:
+main.c:200:5: error: unknown type name 'ptrdiff_t'
+  200 |     ptrdiff_t t;
+      |     ^
+1 error generated.
+
+FAIL units/stdbit/test.c (c23) does not build cleanly:
+main.c:174:75: error: use of undeclared identifier 'UCHAR_WIDTH'
+  174 |   for (unsigned n = 0; n <= UCHAR_MAX; n++) CHECK_TYPE(uc, unsigned char, UCHAR_WIDTH, n);
+      |                                                                           ^~~~~~~~~~~
+main.c:175:76: error: use of undeclared identifier 'USHRT_WIDTH'
+  175 |   for (unsigned n = 0; n <= USHRT_MAX; n++) CHECK_TYPE(us, unsigned short, USHRT_WIDTH, n);
+      |                                                                            ^~~~~~~~~~~
+main.c:177:34: error: use of undeclared identifier 'UINT_WIDTH'
+  177 |     CHECK_TYPE(ui, unsigned int, UINT_WIDTH, sample(i));
+      |                                  ^~~~~~~~~~
+main.c:178:35: error: use of undeclared identifier 'ULONG_WIDTH'
+  178 |     CHECK_TYPE(ul, unsigned long, ULONG_WIDTH, sample(i));
+      |                                   ^~~~~~~~~~~
+main.c:179:41: error: use of undeclared identifier 'ULLONG_WIDTH'
+  179 |     CHECK_TYPE(ull, unsigned long long, ULLONG_WIDTH, sample(i));
+      |                                         ^~~~~~~~~~~~
+5 errors generated.
+
+FAIL units/stdbit/test.c (c2y) does not build cleanly:
+main.c:174:75: error: use of undeclared identifier 'UCHAR_WIDTH'
+  174 |   for (unsigned n = 0; n <= UCHAR_MAX; n++) CHECK_TYPE(uc, unsigned char, UCHAR_WIDTH, n);
+      |                                                                           ^~~~~~~~~~~
+main.c:175:76: error: use of undeclared identifier 'USHRT_WIDTH'
+  175 |   for (unsigned n = 0; n <= USHRT_MAX; n++) CHECK_TYPE(us, unsigned short, USHRT_WIDTH, n);
+      |                                                                            ^~~~~~~~~~~
+main.c:177:34: error: use of undeclared identifier 'UINT_WIDTH'
+  177 |     CHECK_TYPE(ui, unsigned int, UINT_WIDTH, sample(i));
+      |                                  ^~~~~~~~~~
+main.c:178:35: error: use of undeclared identifier 'ULONG_WIDTH'
+  178 |     CHECK_TYPE(ul, unsigned long, ULONG_WIDTH, sample(i));
+      |                                   ^~~~~~~~~~~
+main.c:179:41: error: use of undeclared identifier 'ULLONG_WIDTH'
+  179 |     CHECK_TYPE(ull, unsigned long long, ULLONG_WIDTH, sample(i));
+      |                                         ^~~~~~~~~~~~
+5 errors generated.
+
+FAIL units/stdint-widths/test.c (c23) does not build cleanly:
+main.c:37:1: error: static assertion failed due to requirement '(16) == sizeof(int) * 8': INT_FAST16_WIDTH
+   37 | SIGNED(int_fast16_t, INT_FAST16_WIDTH, INT_FAST16_MAX);
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+main.c:17:17: note: expanded from macro 'SIGNED'
+   17 |   static_assert((width) == sizeof(type) * CHAR_BIT && (unsigned long long)(max) == UMAX((width) - 1), #width)
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+main.c:37:1: note: expression evaluates to '16 == 32'
+   37 | SIGNED(int_fast16_t, INT_FAST16_WIDTH, INT_FAST16_MAX);
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+main.c:17:25: note: expanded from macro 'SIGNED'
+   17 |   static_assert((width) == sizeof(type) * CHAR_BIT && (unsigned long long)(max) == UMAX((width) - 1), #width)
+      |                 ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+main.c:38:1: error: static assertion failed due to requirement '(16) == sizeof(unsigned int) * 8': UINT_FAST16_WIDTH
+   38 | UNSIGNED(uint_fast16_t, UINT_FAST16_WIDTH, UINT_FAST16_MAX);
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+main.c:15:17: note: expanded from macro 'UNSIGNED'
+   15 |   static_assert((width) == sizeof(type) * CHAR_BIT && (max) == UMAX(width), #width)
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+main.c:38:1: note: expression evaluates to '16 == 32'
+   38 | UNSIGNED(uint_fast16_t, UINT_FAST16_WIDTH, UINT_FAST16_MAX);
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+main.c:15:25: note: expanded from macro 'UNSIGNED'
+   15 |   static_assert((width) == sizeof(type) * CHAR_BIT && (max) == UMAX(width), #width)
+      |                 ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+2 errors generated.
+
+FAIL units/stdint-widths/test.c (c2y) does not build cleanly:
+main.c:37:1: error: static assertion failed due to requirement '(16) == sizeof(int) * 8': INT_FAST16_WIDTH
+   37 | SIGNED(int_fast16_t, INT_FAST16_WIDTH, INT_FAST16_MAX);
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+main.c:17:17: note: expanded from macro 'SIGNED'
+   17 |   static_assert((width) == sizeof(type) * CHAR_BIT && (unsigned long long)(max) == UMAX((width) - 1), #width)
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+main.c:37:1: note: expression evaluates to '16 == 32'
+   37 | SIGNED(int_fast16_t, INT_FAST16_WIDTH, INT_FAST16_MAX);
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+main.c:17:25: note: expanded from macro 'SIGNED'
+   17 |   static_assert((width) == sizeof(type) * CHAR_BIT && (unsigned long long)(max) == UMAX((width) - 1), #width)
+      |                 ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+main.c:38:1: error: static assertion failed due to requirement '(16) == sizeof(unsigned int) * 8': UINT_FAST16_WIDTH
+   38 | UNSIGNED(uint_fast16_t, UINT_FAST16_WIDTH, UINT_FAST16_MAX);
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+main.c:15:17: note: expanded from macro 'UNSIGNED'
+   15 |   static_assert((width) == sizeof(type) * CHAR_BIT && (max) == UMAX(width), #width)
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+main.c:38:1: note: expression evaluates to '16 == 32'
+   38 | UNSIGNED(uint_fast16_t, UINT_FAST16_WIDTH, UINT_FAST16_MAX);
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+main.c:15:25: note: expanded from macro 'UNSIGNED'
+   15 |   static_assert((width) == sizeof(type) * CHAR_BIT && (max) == UMAX(width), #width)
+      |                 ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+2 errors generated.
+
+FAIL units/string-posix-names/test.c (c23) does not build cleanly:
+main.c:13:25: error: use of undeclared identifier 'strdup'; did you mean 'strndup'?
+   13 | static_assert(_Generic(&strdup, char *(*)(const char *): 1, default: 0), "char *strdup(const char *s)");
+      |                         ^~~~~~
+      |                         strndup
+c23-compat/include/__klisson_c23compat/string-posix-names/string.h:9:7: note: 'strndup' declared here
+    9 | char *strndup(const char *, size_t);
+      |       ^
+main.c:13:15: error: static assertion failed: char *strdup(const char *s)
+   13 | static_assert(_Generic(&strdup, char *(*)(const char *): 1, default: 0), "char *strdup(const char *s)");
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2 errors generated.
+
+FAIL units/string-posix-names/test.c (c2y) does not build cleanly:
+main.c:13:25: error: use of undeclared identifier 'strdup'; did you mean 'strndup'?
+   13 | static_assert(_Generic(&strdup, char *(*)(const char *): 1, default: 0), "char *strdup(const char *s)");
+      |                         ^~~~~~
+      |                         strndup
+c23-compat/include/__klisson_c23compat/string-posix-names/string.h:9:7: note: 'strndup' declared here
+    9 | char *strndup(const char *, size_t);
+      |       ^
+main.c:13:15: error: static assertion failed: char *strdup(const char *s)
+   13 | static_assert(_Generic(&strdup, char *(*)(const char *): 1, default: 0), "char *strdup(const char *s)");
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2 errors generated.
+
+FAIL units/tgmath-c23/asm-fromfpx.c: the -O2 assembly does not match /^(?=[\s\S]*call\s+fromfpxf\b)(?=[\s\S]*call\s+fromfpx\b)(?=[\s\S]*call\s+ufromfpxl\b)/
+
+Include order: checked with every other standard header except .
+FAIL units/printf-c23/same-classic.c does not build and run cleanly:
+main.c:42:107: error: use of undeclared identifier 'ptrdiff_t'
+   42 |     case 2: n = snprintf(out, sizeof out, formats[i], 300, 70000, -5L, LLONG_MIN, INTMAX_MAX, (size_t)9, (ptrdiff_t)-9); break;
+      |                                                                                                           ^~~~~~~~~
+1 error generated.
+
+Inventory: 145 items. musl: 6 provided, 7 hidden, 132 missing. With the overlay: 103 provided.
+Units: 25, each tested in c23 and c2y. 1263.31231561 s.
+
+19 check(s) failed.

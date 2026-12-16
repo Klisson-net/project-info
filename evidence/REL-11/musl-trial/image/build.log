@@ -1,0 +1,56 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 117B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/alpine:3.25
+#2 DONE 0.6s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/2] FROM docker.io/library/alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+#4 resolve docker.io/library/alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc 0.0s done
+#4 extracting sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b 0.1s done
+#4 DONE 0.2s
+
+#5 [2/2] RUN apk add --no-cache clang musl-dev lld compiler-rt binutils
+#5 1.066 ( 1/21) Installing libgcc (15.2.0-r9)
+#5 1.103 ( 2/21) Installing jansson (2.15.1-r0)
+#5 1.140 ( 3/21) Installing libstdc++ (15.2.0-r9)
+#5 1.202 ( 4/21) Installing zstd-libs (1.6.0-r1)
+#5 1.246 ( 5/21) Installing binutils (2.45.1-r1)
+#5 1.404 ( 6/21) Installing clang23-headers (23.1.6-r0)
+#5 1.544 ( 7/21) Installing libffi (3.8.3-r0)
+#5 1.584 ( 8/21) Installing xz-libs (5.8.5-r0)
+#5 1.622 ( 9/21) Installing libxml2 (2.13.9-r5)
+#5 1.672 (10/21) Installing llvm23-libs (23.1.6-r0)
+#5 4.222 (11/21) Installing clang23-libs (23.1.6-r0)
+#5 5.778 (12/21) Installing fortify-headers (3.0.2-r0)
+#5 5.817 (13/21) Installing libgcc-static (15.2.0-r9)
+#5 5.930 (14/21) Installing libstdc++-dev (15.2.0-r9)
+#5 6.124 (15/21) Installing llvm23-linker-tools (23.1.6-r0)
+#5 6.162 (16/21) Installing musl-dev (1.2.6-r7)
+#5 6.334 (17/21) Installing clang23 (23.1.6-r0)
+#5 6.403 (18/21) Installing compiler-rt (23.1.6-r0)
+#5 7.091 (19/21) Installing lld23-libs (23.1.6-r0)
+#5 7.221 (20/21) Installing scudo-malloc (23.1.6-r0)
+#5 7.259 (21/21) Installing lld23 (23.1.6-r0)
+#5 7.303 Executing busybox-1.38.0-r9.trigger
+#5 7.309 OK: 418.1 MiB in 37 packages
+#5 DONE 7.7s
+
+#6 exporting to image
+#6 exporting layers
+#6 exporting layers 20.4s done
+#6 exporting manifest sha256:870b77bdfd616804b258c7487d5eecc95a38b1d76af38ad8763306cf9fd2dbf9
+#6 exporting manifest sha256:870b77bdfd616804b258c7487d5eecc95a38b1d76af38ad8763306cf9fd2dbf9 done
+#6 exporting config sha256:a20968eebaeb96232c0ce81f5077fc7ffc25f85790d6f7b8b9a4863a19c59fe9 done
+#6 exporting attestation manifest sha256:ead514988079f4edce584ef92ffc1343222f150eee9872cb0a485a75a3e7fc18 0.0s done
+#6 exporting manifest list sha256:89b353560eadd998756d34e593a032dab91a6ac04bab1e5d9962e69b58a33802 0.0s done
+#6 naming to docker.io/library/c23-musl-explore:latest done
+#6 unpacking to docker.io/library/c23-musl-explore:latest
+#6 unpacking to docker.io/library/c23-musl-explore:latest 2.7s done
+#6 DONE 23.2s

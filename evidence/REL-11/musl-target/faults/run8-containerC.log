@@ -1,0 +1,16 @@
+Target: aarch64-linux-musl (musl). Native reference: Alpine clang version 21.1.8, crosscheck outputs from /out/glibc-outputs
+caught  stdint-widths: INT_FAST16_WIDTH's 16-bit case compares with INT32_MAX (A; 113 s)
+caught  stdint-widths: INT_FAST32_WIDTH's 32-bit case compares with INT64_MAX (A; 111 s)
+caught  stdint-widths: INT_FAST16_WIDTH is 16 where int_fast16_t has 32 bits (A; 129 s)
+caught  strfrom: strfromd accepts a field width (B; 9 s)
+caught  strfrom: strfromf ignores the precision (B; 9 s)
+caught  string-posix-names: memccpy declared with a char for its int argument c (A; 110 s)
+missed  string-posix-names: memccpy declared without restrict (167 s), as recorded: C ignores qualifiers such as restrict on parameters when it compares function types (C23 6.7.6.3), so no check and no program can see it: the declarations are reviewed by hand (CONFORMANCE.md, "What the checks cannot prove").
+caught  strtol-binary: strtol: 0B (capital) prefix not recognised (B; 11 s)
+caught  strtol-binary: strtol: the most negative value reported as overflow (B; 11 s)
+caught  tgmath-version: no __STDC_VERSION_TGMATH_H__ macro (A; 110 s)
+caught  tgmath-version: __STDC_VERSION_TGMATH_H__ is 202311, without the L (B; 112 s)
+caught  time-posix-names: timegm takes a const struct tm * (A; 116 s)
+caught  timespec_getres: timespec_getres accepts any non-zero base (B; 7 s)
+Faults: 13 planted in 7 units, 12 caught, 1 missed as recorded. 1130 s.
+Every fault is caught, or missed as recorded.

@@ -1,0 +1,35 @@
+Target: aarch64-linux-musl (musl). Native reference: Alpine clang version 21.1.8, crosscheck outputs from /out/glibc-outputs
+missed  call_once: call_once runs the function on every call (22 s), as recorded: musl defines call_once itself, so the unit's definition, for wasm32-wasip1 only, is not compiled there.
+caught  inttypes-binary: SCNb16 is "b" (writes an int) (A; 159 s)
+missed  math-exp-log-pow: the double exponential series stops at z^5/5! instead of z^6/6! (76 s), as recorded: The dropped term is below 2^-90 of the result, so it can change a double result only within 2^-37 ulp of halfway. REL-13 tracks it.
+caught  math-exp-log-pow: a table entry of 2^(i/64) with one wrong hex digit (in the 20th place) (B; 29 s)
+caught  math-exp-log-pow: exp10m1 subtracts 1 from 5^n instead of 2^-n (B; 31 s)
+caught  math-exp-log-pow: exp2m1 rounds to -1 from 2^-(p-3) instead of 2^-(p+3) (B; 34 s)
+caught  math-exp-log-pow: exp10 overflows from 10^307.6 instead of 10^308.25 (B; 30 s)
+caught  math-exp-log-pow: log10p1 multiplies by log10(e) instead of log10(2) (B; 14 s)
+caught  math-exp-log-pow: rsqrt without its Newton step: 1/sqrt(m) rounded twice (B; 31 s)
+caught  math-exp-log-pow: rootn's t computed as before the split: (1/n) log2(|x|), one pair (B; 34 s)
+caught  math-exp-log-pow: no exact path: representable and halfway results computed like the others (B; 34 s)
+caught  math-exp-log-pow: powr of a negative x computed from |x| instead of a NaN (B; 40 s)
+caught  math-exp-log-pow: an integer exponent converted to T in one piece (rounded beyond 2^53 for double) (K; 117 s)
+caught  math-exp-log-pow: underflow to 0 from 2^(MIN_EXP - MANT_DIG + 1) instead of 2^(MIN_EXP - MANT_DIG - 3) (B; 40 s)
+caught  math-exp-log-pow: log2 adds n/4095 instead of n/4096 (B; 38 s)
+missed  math-exp-log-pow: the integer part of t not kept apart: A = y y0 added to B before the reduction (the method before the split) (120 s), as recorded: Changes t by about 2^-2p |t| at most, like rootn's y0/n through 1/n, which moved no tested result across a rounding boundary. REL-13 tracks it.
+caught  math-ieee-bits: issubnormal misses positive subnormals (B; 152 s)
+caught  math-ieee-bits: llogb(±inf) not special-cased, so it returns ilogb's INT_MAX (B; 20 s)
+caught  math-iseqsig: each argument evaluated twice (the type check outside sizeof) (B; 156 s)
+caught  math-iseqsig: -0 and +0 unequal for double (B; 156 s)
+caught  math-iseqsig: == in the macro itself (the first version of the unit) (A; 153 s)
+caught  math-iseqsig: long double arguments compared as double (B; 136 s)
+caught  math-minmax: fmaximum_num family: NaN returned when only one argument is a NaN (B; 15 s)
+caught  math-narrowing: round-to-odd moves the wide result away from the exact value (B; 20 s)
+caught  math-narrowing: fsqrt reads the residual with the wrong sign (B; 18 s)
+missed  math-narrowing: ffma drops the last error term (50 s), as recorded: May never change a result: the term decides the rounding only when the larger parts of the result add up exactly, and none of 20 million cases built near ties changed. REL-13 tracks it.
+caught  math-pi: cospi(n + 1/2) returns -0 when n mod 4 is 3 (B; 28 s)
+caught  math-pi: sine series divides t^5 by 4! instead of 5! (B; 29 s)
+caught  math-pi: sinpi without its scaled path for tiny arguments (B; 29 s)
+missed  math-pi: 1/pi held in one part (60 s), as recorded: Off by 2^-113, far below the precision of a float or double result; the long double arc functions stay within their 2-ulp bound. REL-13 tracks it.
+caught  math-pi: atan2pi(y, -y) returns 1/4 instead of 3/4 (B; 29 s)
+caught  math-rounding: fromfp: 2^(width-1) accepted as in range (B; 36 s)
+caught  math-rounding: FP_INT_UPWARD not defined (build; 62 s)
+caught  math-version: __STDC_VERSION_MATH_H__ is (202311L), in parentheses (B; 113 s)

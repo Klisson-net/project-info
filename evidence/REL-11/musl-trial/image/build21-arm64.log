@@ -1,0 +1,61 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 125B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/alpine:3.25
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/2] FROM docker.io/library/alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+#4 resolve docker.io/library/alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc 0.0s done
+#4 extracting sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39
+#4 extracting sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39 0.1s done
+#4 DONE 0.2s
+
+#5 [2/2] RUN apk add --no-cache clang21 musl-dev lld21 compiler-rt binutils gcc
+#5 2.467 ( 1/28) Installing libgcc (15.2.0-r9)
+#5 2.546 ( 2/28) Installing jansson (2.15.1-r0)
+#5 2.585 ( 3/28) Installing libstdc++ (15.2.0-r9)
+#5 2.713 ( 4/28) Installing zstd-libs (1.6.0-r1)
+#5 2.776 ( 5/28) Installing binutils (2.45.1-r1)
+#5 3.197 ( 6/28) Installing clang21-headers (21.1.8-r3)
+#5 3.418 ( 7/28) Installing libffi (3.8.3-r0)
+#5 3.458 ( 8/28) Installing xz-libs (5.8.5-r0)
+#5 3.510 ( 9/28) Installing libxml2 (2.13.9-r5)
+#5 3.585 (10/28) Installing llvm21-libs (21.1.8-r1)
+#5 7.582 (11/28) Installing clang21-libs (21.1.8-r3)
+#5 9.796 (12/28) Installing fortify-headers (3.0.2-r0)
+#5 9.832 (13/28) Installing libgcc-static (15.2.0-r9)
+#5 9.975 (14/28) Installing libstdc++-dev (15.2.0-r9)
+#5 10.42 (15/28) Installing llvm21-linker-tools (21.1.8-r1)
+#5 10.49 (16/28) Installing musl-dev (1.2.6-r7)
+#5 10.79 (17/28) Installing clang21 (21.1.8-r3)
+#5 10.87 (18/28) Installing compiler-rt (23.1.6-r0)
+#5 11.88 (19/28) Installing libgomp (15.2.0-r9)
+#5 11.93 (20/28) Installing libatomic (15.2.0-r9)
+#5 11.98 (21/28) Installing gmp (6.3.0-r4)
+#5 12.04 (22/28) Installing isl26 (0.26-r2)
+#5 12.14 (23/28) Installing mpfr4 (4.2.2-r0)
+#5 12.21 (24/28) Installing mpc1 (1.3.1-r1)
+#5 12.25 (25/28) Installing gcc (15.2.0-r9)
+#5 16.50 (26/28) Installing lld21-libs (21.1.8-r1)
+#5 16.87 (27/28) Installing scudo-malloc (23.1.6-r0)
+#5 16.91 (28/28) Installing lld21 (21.1.8-r1)
+#5 17.15 Executing busybox-1.38.0-r9.trigger
+#5 17.25 OK: 504.3 MiB in 44 packages
+#5 DONE 17.7s
+
+#6 exporting to image
+#6 exporting layers
+#6 exporting layers 24.9s done
+#6 exporting manifest sha256:2415dc04fefeae987d703d0e47785201eda231e4e8d66df5c06752126868e2a7 done
+#6 exporting config sha256:bd0b8ce129b7d12100c2f6817eedada2f0d0d7f52bb6ff9aa3cbad1e35753d97 done
+#6 exporting attestation manifest sha256:58946adbdd18ac9900f7c40f0fbef422d01ec486b9f14ab86fe06183976d60da 0.0s done
+#6 exporting manifest list sha256:3571f115be22c21f2548b9ede45d2bdd530bee7f49ea4fc35e78148f8fc5af85 done
+#6 naming to docker.io/library/c23-musl-explore21-arm64:latest done
+#6 DONE 25.0s

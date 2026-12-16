@@ -1,0 +1,6 @@
+$ node scripts/pack-release.ts 1.0.0
+Wrote 42 files and manifest.json to dist/ (@yowasp/clang 21.1.4-3, clang version 21.1.4 (https://github.com/YoWASP/llvm-project c37f6c36d202f1454181a98a68fda9fb44b45671)).
+Wrote release/ for c23-compat 1.0.0:
+321cdbdecea18b6a03fccc946dcc1358bba3625f061ab0fc2ab9de5be0196098  c23-compat-1.0.0.tgz
+450f771dbd5da9124c5d931fb6328097a283c62616969ff8d266e3bed585b4d3  c23-compat-1.0.0.manifest.json
+c23-compat-1.0.0.tgz holds 47 files; every overlay file matches the manifest.

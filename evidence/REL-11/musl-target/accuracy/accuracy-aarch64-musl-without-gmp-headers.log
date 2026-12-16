@@ -1,0 +1,7 @@
+Cannot build the MPFR reference with "clang-21": install a C compiler and MPFR 4.2 or later with its headers (Debian and Ubuntu: apt-get install libmpfr-dev; macOS: brew install mpfr).
+In file included from /src/scripts/mpfr-reference.c:29:
+/usr/include/mpfr.h:52:10: fatal error: 'gmp.h' file not found
+   52 | #include <gmp.h>
+      |          ^~~~~~~
+1 error generated.
+

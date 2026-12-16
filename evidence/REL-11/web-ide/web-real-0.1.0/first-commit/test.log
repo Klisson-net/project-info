@@ -1,0 +1,13 @@
+$ vitest run
+
+ RUN  v5.1.2 /tmp/rel11/web-c1
+
+
+ Test Files  31 passed (31)
+      Tests  422 passed (422)
+   Start at  00:07:59
+   Duration  9.72s (tests 87%, transform 7%, import 5%, worker 1%)
+
+    Isolate  31 workers spawned · ~134ms startup each (spawn + environment, per file)
+             at least ~1.25s faster with isolate: false — reuses workers across files instead of one per file
+

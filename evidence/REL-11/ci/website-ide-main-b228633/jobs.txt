@@ -1,0 +1,3 @@
+Browser tests in WebKit on macOS: success (39243 bytes)
+Typecheck, build and browser smoke test: success (199242 bytes)
+Format, lint and unit tests: success (31116 bytes)

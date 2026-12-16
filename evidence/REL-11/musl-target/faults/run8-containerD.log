@@ -1,0 +1,12 @@
+Target: aarch64-linux-musl (musl). Native reference: Alpine clang version 21.1.8, crosscheck outputs from /out/glibc-outputs
+caught  math-narrowing: round-to-odd step removed, so results are rounded twice (B; 17 s)
+caught  math-narrowing: round-to-odd moves the wide result away from the exact value (B; 17 s)
+caught  math-narrowing: fmul ignores the rounding error of the product (B; 17 s)
+caught  math-narrowing: fdiv takes the remainder's sign without the divisor's (B; 18 s)
+caught  math-narrowing: fsqrt reads the residual with the wrong sign (B; 18 s)
+missed  math-narrowing: ffma trusts the C library's fma when the product underflows (51 s), as recorded: musl's fma on 64-bit Arm is the processor's fused multiply-add, which keeps the sign of a zero result when the product underflows, so trusting it changes no result there. wasi-libc's fma, done in software, loses that sign (README.md, known limits).
+caught  math-narrowing: ffma without the rule for an infinite addend (B; 17 s)
+missed  math-narrowing: ffma drops the last error term (50 s), as recorded: May never change a result: the term decides the rounding only when the larger parts of the result add up exactly, and none of 20 million cases built near ties changed. REL-13 tracks it.
+caught  math-narrowing: daddl declared to return float (build; 43 s)
+Faults: 9 planted in 1 units, 7 caught, 2 missed as recorded. 365 s.
+Every fault is caught, or missed as recorded.

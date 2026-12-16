@@ -1,0 +1,9 @@
+install exit=0 seconds=0
+format-check exit=0 seconds=4
+lint exit=0 seconds=10
+typecheck exit=0 seconds=4
+test exit=0 seconds=9
+build exit=0 seconds=5
+bundle exit=0 seconds=2
+e2e exit=0 seconds=371
+done

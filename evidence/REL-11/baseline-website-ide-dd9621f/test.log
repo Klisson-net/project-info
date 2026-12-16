@@ -1,0 +1,10 @@
+$ vitest run
+
+ RUN  v5.1.2 /home/user/website_ide/packages/c23-compat
+
+
+ Test Files  3 passed (3)
+      Tests  37 passed (37)
+   Start at  13:35:26
+   Duration  435ms (transform 59%, import 26%, tests 13%, worker 2%)
+

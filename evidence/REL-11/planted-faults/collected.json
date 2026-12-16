@@ -1,0 +1,1524 @@
+[
+ {
+  "source": "rel-01b",
+  "status": "ok",
+  "duplicate": false,
+  "name": "strtol: 0B (capital) prefix not recognised",
+  "unit": "strtol-binary",
+  "file": "units/strtol-binary/src/binary_prefix.h",
+  "old": "(s[1] != LITERAL('b') && s[1] != LITERAL('B'))",
+  "new": "s[1] != LITERAL('b')"
+ },
+ {
+  "source": "rel-01b",
+  "status": "ok",
+  "duplicate": false,
+  "name": "strtol: the most negative value reported as overflow",
+  "unit": "strtol-binary",
+  "file": "units/strtol-binary/src/binary_prefix.h",
+  "old": "magnitude > (uintmax_t)(MAX) + negative",
+  "new": "magnitude > (uintmax_t)(MAX)"
+ },
+ {
+  "source": "rel-01b",
+  "status": "ok",
+  "duplicate": false,
+  "name": "printf: %#B prints 0b instead of 0B",
+  "unit": "printf-c23",
+  "file": "units/printf-c23/src/format.h",
+  "old": "if (c == TEXT('B')) prefix = TEXT(\"0B\")",
+  "new": "if (c == TEXT('B')) prefix = TEXT(\"0b\")"
+ },
+ {
+  "source": "rel-01b",
+  "status": "ok",
+  "duplicate": false,
+  "name": "printf: a precision no longer turns the 0 flag off",
+  "unit": "printf-c23",
+  "file": "units/printf-c23/src/format.h",
+  "old": "  if (precision >= 0) flags &= ~(unsigned)ZERO;\n",
+  "new": ""
+ },
+ {
+  "source": "rel-01b",
+  "status": "ok",
+  "duplicate": false,
+  "name": "swprintf: truncated output returns the count instead of -1",
+  "unit": "printf-c23",
+  "file": "units/printf-c23/src/wprintf.c",
+  "old": "return out.failed ? -1 : result;",
+  "new": "return result;"
+ },
+ {
+  "source": "rel-01b",
+  "status": "ok",
+  "duplicate": false,
+  "name": "snprintf not redirected (asm label removed)",
+  "unit": "printf-c23",
+  "file": "units/printf-c23/extends/stdio.h",
+  "old": "int snprintf(char *restrict, size_t, const char *restrict, ...) __asm__(\"__klisson_c23_snprintf\");",
+  "new": "int snprintf(char *restrict, size_t, const char *restrict, ...);",
+  "vitest": true,
+  "check": true
+ },
+ {
+  "source": "rel-01b",
+  "status": "ok",
+  "duplicate": false,
+  "name": "scanf: %i no longer reads the 0b prefix",
+  "unit": "scanf-c23",
+  "file": "units/scanf-c23/src/scan.h",
+  "old": "bool binary = (c == TEXT('b') || c == TEXT('B')) && base != 16;",
+  "new": "bool binary = (c == TEXT('b') || c == TEXT('B')) && base == 2;"
+ },
+ {
+  "source": "rel-01b",
+  "status": "ok",
+  "duplicate": false,
+  "name": "scanf: %w16 stores 4 bytes",
+  "unit": "scanf-c23",
+  "file": "units/scanf-c23/src/scan.h",
+  "old": "case 16: *(int16_t *)where = (int16_t)value; break;",
+  "new": "case 16: *(int32_t *)where = (int32_t)value; break;"
+ },
+ {
+  "source": "rel-01b",
+  "status": "ok",
+  "duplicate": false,
+  "name": "scanf: \"0b\" with no digit read as 0",
+  "unit": "scanf-c23",
+  "file": "units/scanf-c23/src/scan.h",
+  "old": "  if (!digits) return false;\n",
+  "new": "  if (!digits && base != 2) return false;\n"
+ },
+ {
+  "source": "rel-01b",
+  "status": "ok",
+  "duplicate": false,
+  "name": "SCNb16 is \"b\" (writes an int)",
+  "unit": "inttypes-binary",
+  "file": "units/inttypes-binary/extends/inttypes.h",
+  "old": "#define SCNb16 \"hb\"",
+  "new": "#define SCNb16 \"b\""
+ },
+ {
+  "source": "rel-01b",
+  "status": "ok",
+  "duplicate": false,
+  "name": "PRIB64 uses the 32-bit modifier",
+  "unit": "inttypes-binary",
+  "file": "units/inttypes-binary/extends/inttypes.h",
+  "old": "#define PRIB64 __KLISSON_C23COMPAT_INT64 \"B\"",
+  "new": "#define PRIB64 \"B\""
+ },
+ {
+  "source": "rel-01b",
+  "status": "ok",
+  "duplicate": false,
+  "name": "swprintf: output that fills the buffer exactly, leaving no room for the null, succeeds",
+  "unit": "printf-c23",
+  "file": "units/printf-c23/src/format.h",
+  "old": "if (out->used + n >= out->capacity) out->failed = true;",
+  "new": "if (out->used + n > out->capacity) out->failed = true;"
+ },
+ {
+  "source": "rel-01c-part1",
+  "status": "ok",
+  "duplicate": false,
+  "name": "roundeven: ties always away from zero",
+  "unit": "math-rounding",
+  "file": "units/math-rounding/src/rounding.h",
+  "old": "(d == (FLOAT)0.5 && F(trunc)(t / 2) != t / 2)",
+  "new": "d == (FLOAT)0.5"
+ },
+ {
+  "source": "rel-01c-part1",
+  "status": "ok",
+  "duplicate": false,
+  "name": "fromfp: 2^(width-1) accepted as in range",
+  "unit": "math-rounding",
+  "file": "units/math-rounding/src/rounding.h",
+  "old": "r >= -limit && r < limit",
+  "new": "r >= -limit && r <= limit"
+ },
+ {
+  "source": "rel-01c-part1",
+  "status": "ok",
+  "duplicate": false,
+  "name": "fromfp: width 0 not a domain error",
+  "unit": "math-rounding",
+  "file": "units/math-rounding/src/rounding.h",
+  "old": "if (width != 0 && !isnan(r)) {",
+  "new": "if (!isnan(r)) {"
+ },
+ {
+  "source": "rel-01c-part1",
+  "status": "ok",
+  "duplicate": false,
+  "name": "ufromfp: -1 accepted",
+  "unit": "math-rounding",
+  "file": "units/math-rounding/src/rounding.h",
+  "old": "is_unsigned ? r >= 0 && r < limit",
+  "new": "is_unsigned ? r > -2 && r < limit"
+ },
+ {
+  "source": "rel-01c-part1",
+  "status": "ok",
+  "duplicate": false,
+  "name": "fmaximum: -0 and +0 not ordered",
+  "unit": "math-minmax",
+  "file": "units/math-minmax/src/minmax.h",
+  "old": "  if (x == y) return signbit(x) ? y : x;\n  return x > y ? x : y;",
+  "new": "  if (x == y) return x;\n  return x > y ? x : y;"
+ },
+ {
+  "source": "rel-01c-part1",
+  "status": "ok",
+  "duplicate": false,
+  "name": "fmaximum_num family: NaN returned when only one argument is a NaN",
+  "unit": "math-minmax",
+  "file": "units/math-minmax/src/minmax.h",
+  "old": "    if (isnan(y)) return x;",
+  "new": "    if (isnan(y)) return x + y;"
+ },
+ {
+  "source": "rel-01c-part1",
+  "status": "ok",
+  "duplicate": false,
+  "name": "fmaximum_mag: equal magnitudes return x",
+  "unit": "math-minmax",
+  "file": "units/math-minmax/src/minmax.h",
+  "old": "return ax > ay ? x : ay > ax ? y : F(larger)(x, y);",
+  "new": "return ax > ay ? x : ay > ax ? y : x;"
+ },
+ {
+  "source": "rel-01c-part1",
+  "status": "ok",
+  "duplicate": false,
+  "name": "nextup stops at the largest finite value",
+  "unit": "math-ieee-bits",
+  "file": "units/math-ieee-bits/src/ieee_bits.h",
+  "old": "return F(nextafter)(x, (FLOAT)INFINITY);",
+  "new": "return F(nextafter)(x, F(nextafter)((FLOAT)INFINITY, 0));"
+ },
+ {
+  "source": "rel-01c-part1",
+  "status": "ok",
+  "duplicate": false,
+  "name": "canonicalize keeps a signaling NaN",
+  "unit": "math-ieee-bits",
+  "file": "units/math-ieee-bits/src/ieee_bits.h",
+  "old": "bytes[QUIET_BIT / 8] |= (unsigned char)(1u << (QUIET_BIT % 8));",
+  "new": "bytes[QUIET_BIT / 8] |= 0;"
+ },
+ {
+  "source": "rel-01c-part1",
+  "status": "ok",
+  "duplicate": false,
+  "name": "issubnormal misses positive subnormals",
+  "unit": "math-ieee-bits",
+  "file": "units/math-ieee-bits/extends/math.h",
+  "old": "#define issubnormal(__x) __builtin_isfpclass((__x), 0x090)",
+  "new": "#define issubnormal(__x) __builtin_isfpclass((__x), 0x010)"
+ },
+ {
+  "source": "rel-01c-part1",
+  "status": "ok",
+  "duplicate": false,
+  "name": "iscanonical evaluates its argument twice",
+  "unit": "math-ieee-bits",
+  "file": "units/math-ieee-bits/extends/math.h",
+  "old": "#define iscanonical(__x) __builtin_isfpclass((__x), 0x3ff)",
+  "new": "#define iscanonical(__x) ((void)(__x), __builtin_isfpclass((__x), 0x3ff))"
+ },
+ {
+  "source": "rel-01c-part1",
+  "status": "ok",
+  "duplicate": false,
+  "name": "FP_LLOGBNAN is LONG_MAX",
+  "unit": "math-ieee-bits",
+  "file": "units/math-ieee-bits/extends/math.h",
+  "old": "#define FP_LLOGBNAN (-__LONG_MAX__ - 1L)",
+  "new": "#define FP_LLOGBNAN __LONG_MAX__"
+ },
+ {
+  "source": "rel-01c-part1",
+  "status": "ok",
+  "duplicate": false,
+  "name": "llogb(inf) not special-cased (returns ilogb's INT_MAX)",
+  "unit": "math-ieee-bits",
+  "file": "units/math-ieee-bits/src/ieee_bits.h",
+  "old": "  if (isinf(x)) return LONG_MAX;\n",
+  "new": ""
+ },
+ {
+  "source": "rel-01c-part1",
+  "status": "ok",
+  "duplicate": false,
+  "name": "LDBL_SNAN is a quiet NaN",
+  "unit": "float-snan",
+  "file": "units/float-snan/extends/float.h",
+  "old": "#define LDBL_SNAN (__builtin_nansl(\"\"))",
+  "new": "#define LDBL_SNAN (__builtin_nanl(\"\"))"
+ },
+ {
+  "source": "rel-01c-part2/math-exp-log/faults-rerun.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "the logarithm series with 1/6 for 1/5 (double)",
+  "file": "units/math-exp-log-pow/src/explog.c",
+  "old": "static const double LOG_TAIL[] = {1.0 / 3, -1.0 / 4, 1.0 / 5,",
+  "new": "static const double LOG_TAIL[] = {1.0 / 3, -1.0 / 4, 1.0 / 6,",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-exp-log/faults-rerun.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "the double exponential series stops at z^5/5! instead of z^6/6!",
+  "file": "units/math-exp-log-pow/src/explog.c",
+  "old": "static const double EXP_TAIL[] = {1.0 / 6, 1.0 / 24, 1.0 / 120, 1.0 / 720};",
+  "new": "static const double EXP_TAIL[] = {1.0 / 6, 1.0 / 24, 1.0 / 120};",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-exp-log/faults-rerun.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "subnormal results rounded from the high part alone",
+  "file": "units/math-exp-log-pow/src/pair.h",
+  "old": "  if (d == half && a.lo > 0) return r + PAIR_TRUE_MIN;\n  if (d == -half && a.lo < 0) return r - PAIR_TRUE_MIN;\n",
+  "new": "  (void)d, (void)half;\n",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-exp-log/faults-rerun.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "the x.hi x.lo term dropped from the logarithm series",
+  "file": "units/math-exp-log-pow/src/kernel.h",
+  "old": "PAIR half_square = P(fast_sum)(-square.hi / 2, (-square.lo / 2 - x.hi * x.lo) + tail);",
+  "new": "PAIR half_square = P(fast_sum)(-square.hi / 2, (-square.lo / 2) + tail);",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-exp-log/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "a table entry of 2^(i/64) with one wrong hex digit (in the 20th place)",
+  "file": "units/math-exp-log-pow/src/tables.h",
+  "old": "X(0x1.0b5586cf9890f6298b92b71842aap+0L,",
+  "new": "X(0x1.0b5586cf9890f6298b93b71842aap+0L,",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-exp-log/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "a table entry of 2^(j/4096) with its low part's sign flipped",
+  "file": "units/math-exp-log-pow/src/tables.h",
+  "old": ", 0x1.3782deecae109fd939e4f337786ap-114L)",
+  "new": ", -0x1.3782deecae109fd939e4f337786ap-114L)",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-exp-log/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "exp10 takes the exact path only up to 10^22",
+  "file": "units/math-exp-log-pow/src/explog.h",
+  "old": "x >= 0 && x <= 55) return P(power_of_10)((int)x, s);",
+  "new": "x >= 0 && x <= 22) return P(power_of_10)((int)x, s);",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-exp-log/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "exp10m1 subtracts 1 from 5^n instead of 2^-n",
+  "file": "units/math-exp-log-pow/src/explog.h",
+  "old": "return P(add)(v, (PAIR){-KERNEL_LDEXP(1, -*s), 0});",
+  "new": "return P(add)(v, (PAIR){-1, 0});",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-exp-log/faults.json",
+  "status": "ok",
+  "duplicate": true,
+  "name": "the logarithm series with 1/6 for 1/5 (double)",
+  "file": "units/math-exp-log-pow/src/explog.c",
+  "old": "static const double LOG_TAIL[] = {1.0 / 3, -1.0 / 4, 1.0 / 5,",
+  "new": "static const double LOG_TAIL[] = {1.0 / 3, -1.0 / 4, 1.0 / 6,",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-exp-log/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "the long double exponential series stops at z^6/6! instead of z^9/9!",
+  "file": "units/math-exp-log-pow/src/explogl.c",
+  "old": "1.0L / 6, 1.0L / 24, 1.0L / 120, 1.0L / 720, 1.0L / 5040, 1.0L / 40320, 1.0L / 362880,",
+  "new": "1.0L / 6, 1.0L / 24, 1.0L / 120, 1.0L / 720,",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-exp-log/faults.json",
+  "status": "ok",
+  "duplicate": true,
+  "name": "the double exponential series stops at z^5/5! instead of z^6/6!",
+  "file": "units/math-exp-log-pow/src/explog.c",
+  "old": "static const double EXP_TAIL[] = {1.0 / 6, 1.0 / 24, 1.0 / 120, 1.0 / 720};",
+  "new": "static const double EXP_TAIL[] = {1.0 / 6, 1.0 / 24, 1.0 / 120};",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-exp-log/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "no scaled path for tiny arguments",
+  "file": "units/math-exp-log-pow/src/explog.h",
+  "old": "  *s = -SCALE;\n  return P(mul)((PAIR){KERNEL_LDEXP(x, SCALE), 0}, c);",
+  "new": "  *s = 0;\n  return P(mul)((PAIR){x, 0}, c);",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-exp-log/faults.json",
+  "status": "ok",
+  "duplicate": true,
+  "name": "subnormal results rounded from the high part alone",
+  "file": "units/math-exp-log-pow/src/pair.h",
+  "old": "  if (d == half && a.lo > 0) return r + PAIR_TRUE_MIN;\n  if (d == -half && a.lo < 0) return r - PAIR_TRUE_MIN;\n",
+  "new": "  (void)d, (void)half;\n",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-exp-log/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "exp2m1 rounds to -1 from 2^-(p-3) instead of 2^-(p+3)",
+  "file": "units/math-exp-log-pow/src/explog.h",
+  "old": "if (t.hi < -(MANT_DIG + 3)) return (PAIR){-1, 0};",
+  "new": "if (t.hi < -(MANT_DIG - 3)) return (PAIR){-1, 0};",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-exp-log/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "log2p1(-1) computed instead of returning -infinity",
+  "file": "units/math-exp-log-pow/src/explog.h",
+  "old": "if (x <= -1) return",
+  "new": "if (x < -1) return",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-exp-log/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "exp2m1(-0) returns +0",
+  "file": "units/math-exp-log-pow/src/explog.h",
+  "old": "  if (isnan(x) || x == 0) return (PAIR){x + x, 0};\n  if (KERNEL_FABS(x) < TINY) return P(tiny)(x, P(ln2), s);",
+  "new": "  if (isnan(x) || x == 0) return (PAIR){x == 0 ? 0 : x + x, 0};\n  if (KERNEL_FABS(x) < TINY) return P(tiny)(x, P(ln2), s);",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-exp-log/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "exp10 overflows from 10^307.6 instead of 10^308.25",
+  "file": "units/math-exp-log-pow/src/explog.h",
+  "old": "if (x > (T)(MAX_EXP + 2) * (T)0.30103)",
+  "new": "if (x > (T)(MAX_EXP - 2) * (T)0.30103)",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-exp-log/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "logp1l calls the C library's log1pl",
+  "file": "units/math-exp-log-pow/src/explogl.c",
+  "old": "DEFINE(logp1l, pair_log2p1_pair(x, pair_ln2, (pair){1, 0}, &s))",
+  "new": "long double logp1l(long double x) { return log1pl(x); }",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-exp-log/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "the table index skips the second table when j is 1 instead of 0",
+  "file": "units/math-exp-log-pow/src/kernel.h",
+  "old": "return (index & 63) == 0 ? u : P(mul)(u, P(exp2_4096)[index & 63]);",
+  "new": "return (index & 63) == 1 ? u : P(mul)(u, P(exp2_4096)[index & 63]);",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-exp-log/faults.json",
+  "status": "old occurs 0 times",
+  "duplicate": false,
+  "name": "log2 adds n/4095 instead of n/4096",
+  "file": "units/math-exp-log-pow/src/kernel.h",
+  "old": "T y = (T)k + n / 4096;",
+  "new": "T y = (T)k + n / 4095;",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-exp-log/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "log10p1 multiplies by log10(e) instead of log10(2)",
+  "file": "units/math-exp-log-pow/src/explog.c",
+  "old": "DEFINE(log10p1, pair_log2p1_pair(x, pair_log10_2, pair_log10e, &s))",
+  "new": "DEFINE(log10p1, pair_log2p1_pair(x, pair_log10e, pair_log10e, &s))",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-exp-log/faults.json",
+  "status": "ok",
+  "duplicate": true,
+  "name": "the x.hi x.lo term dropped from the logarithm series",
+  "file": "units/math-exp-log-pow/src/kernel.h",
+  "old": "PAIR half_square = P(fast_sum)(-square.hi / 2, (-square.lo / 2 - x.hi * x.lo) + tail);",
+  "new": "PAIR half_square = P(fast_sum)(-square.hi / 2, (-square.lo / 2) + tail);",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-iseqsig/faults-errno.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "math-iseqsig",
+  "file": "units/math-iseqsig/extends/math.h",
+  "name": "a NaN sets errno to EDOM (18) for double",
+  "old": "static inline int __klisson_iseqsig_d(double __x, double __y) { return __x == __y; }",
+  "new": "static inline int __klisson_iseqsig_d(double __x, double __y) { extern _Thread_local int errno; return __x == __y || ((__x != __x || __y != __y) && (errno = 18, 0)); }"
+ },
+ {
+  "source": "rel-01c-part2/math-iseqsig/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "math-iseqsig",
+  "file": "units/math-iseqsig/extends/math.h",
+  "name": "each argument evaluated twice (the type check outside sizeof)",
+  "old": "(void)sizeof(__builtin_isfpclass",
+  "new": "(void)(__builtin_isfpclass"
+ },
+ {
+  "source": "rel-01c-part2/math-iseqsig/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "math-iseqsig",
+  "file": "units/math-iseqsig/extends/math.h",
+  "name": "double arguments compared as float",
+  "old": "double: __klisson_iseqsig_d,",
+  "new": "double: __klisson_iseqsig_f,"
+ },
+ {
+  "source": "rel-01c-part2/math-iseqsig/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "math-iseqsig",
+  "file": "units/math-iseqsig/extends/math.h",
+  "name": "!= instead of == for double",
+  "old": "static inline int __klisson_iseqsig_d(double __x, double __y) { return __x == __y; }",
+  "new": "static inline int __klisson_iseqsig_d(double __x, double __y) { return __x != __y; }"
+ },
+ {
+  "source": "rel-01c-part2/math-iseqsig/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "math-iseqsig",
+  "file": "units/math-iseqsig/extends/math.h",
+  "name": "-0 and +0 unequal for double",
+  "old": "static inline int __klisson_iseqsig_d(double __x, double __y) { return __x == __y; }",
+  "new": "static inline int __klisson_iseqsig_d(double __x, double __y) { return __x == __y && __builtin_signbit(__x) == __builtin_signbit(__y); }"
+ },
+ {
+  "source": "rel-01c-part2/math-iseqsig/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "math-iseqsig",
+  "file": "units/math-iseqsig/extends/math.h",
+  "name": "a NaN equals a NaN for double",
+  "old": "static inline int __klisson_iseqsig_d(double __x, double __y) { return __x == __y; }",
+  "new": "static inline int __klisson_iseqsig_d(double __x, double __y) { return __x == __y || (__x != __x && __y != __y); }"
+ },
+ {
+  "source": "rel-01c-part2/math-iseqsig/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "math-iseqsig",
+  "file": "units/math-iseqsig/extends/math.h",
+  "name": "no type check, so integers and complex values are accepted",
+  "old": "  ((void)sizeof(__builtin_isfpclass((__x), 0) + __builtin_isfpclass((__y), 0)),",
+  "new": "  ((void)0,"
+ },
+ {
+  "source": "rel-01c-part2/math-iseqsig/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "math-iseqsig",
+  "file": "units/math-iseqsig/extends/math.h",
+  "name": "== in the macro itself (the first version of the unit)",
+  "old": "_Generic((__x) + (__y), float: __klisson_iseqsig_f, double: __klisson_iseqsig_d,                \\\n            default: __klisson_iseqsig_l)((__x), (__y)))",
+  "new": "(__x) == (__y))"
+ },
+ {
+  "source": "rel-01c-part2/math-iseqsig/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "math-iseqsig",
+  "file": "units/math-iseqsig/extends/math.h",
+  "name": "result of type bool for double",
+  "old": "static inline int __klisson_iseqsig_d(",
+  "new": "static inline _Bool __klisson_iseqsig_d("
+ },
+ {
+  "source": "rel-01c-part2/math-iseqsig/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "math-iseqsig",
+  "file": "units/math-iseqsig/extends/math.h",
+  "name": "a NaN sets errno to EDOM for double",
+  "old": "static inline int __klisson_iseqsig_d(double __x, double __y) { return __x == __y; }",
+  "new": "static inline int __klisson_iseqsig_d(double __x, double __y) { return __x == __y || ((__x != __x || __y != __y) && (errno = EDOM, 0)); }"
+ },
+ {
+  "source": "rel-01c-part2/math-iseqsig/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "math-iseqsig",
+  "file": "units/math-iseqsig/extends/math.h",
+  "name": "type chosen from the first argument only",
+  "old": "_Generic((__x) + (__y),",
+  "new": "_Generic((__x),"
+ },
+ {
+  "source": "rel-01c-part2/math-iseqsig/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "math-iseqsig",
+  "file": "units/math-iseqsig/extends/math.h",
+  "name": "long double arguments compared as double",
+  "old": "default: __klisson_iseqsig_l)",
+  "new": "default: __klisson_iseqsig_d)"
+ },
+ {
+  "source": "rel-01c-part2/math-narrowing/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "round-to-odd step removed, so results are rounded twice",
+  "unit": "math-narrowing",
+  "file": "units/math-narrowing/src/narrowing.h",
+  "old": "  if (error == 0) return s;",
+  "new": "  if (error == 0 || 1) return s;"
+ },
+ {
+  "source": "rel-01c-part2/math-narrowing/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "round-to-odd moves the wide result away from the exact value",
+  "unit": "math-narrowing",
+  "file": "units/math-narrowing/src/narrowing.h",
+  "old": "signbit(s) == signbit(error) ? bits + 1 : bits - 1",
+  "new": "signbit(s) == signbit(error) ? bits - 1 : bits + 1"
+ },
+ {
+  "source": "rel-01c-part2/math-narrowing/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "fmul ignores the rounding error of the product",
+  "unit": "math-narrowing",
+  "file": "units/math-narrowing/src/narrowing.h",
+  "old": "  if (LIBM(ilogb)(p) < SMALL) return (RESULT)p;",
+  "new": "  return (RESULT)p;"
+ },
+ {
+  "source": "rel-01c-part2/math-narrowing/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "fdiv takes the remainder's sign without the divisor's",
+  "unit": "math-narrowing",
+  "file": "units/math-narrowing/src/narrowing.h",
+  "old": "q = INTERNAL(odd)(q, signbit(my) ? -r : r);",
+  "new": "q = INTERNAL(odd)(q, r);"
+ },
+ {
+  "source": "rel-01c-part2/math-narrowing/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "fsqrt reads the residual with the wrong sign",
+  "unit": "math-narrowing",
+  "file": "units/math-narrowing/src/narrowing.h",
+  "old": "INTERNAL(odd)(s, r), e / 2)",
+  "new": "INTERNAL(odd)(s, -r), e / 2)"
+ },
+ {
+  "source": "rel-01c-part2/math-narrowing/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "ffma trusts the C library's fma when the product underflows",
+  "unit": "math-narrowing",
+  "file": "units/math-narrowing/src/narrowing.h",
+  "old": "    return (RESULT)LIBM(copysign)(0, r);",
+  "new": "    (void)r;\n    return (RESULT)LIBM(fma)(x, y, z);"
+ },
+ {
+  "source": "rel-01c-part2/math-narrowing/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "ffma without the rule for an infinite addend",
+  "unit": "math-narrowing",
+  "file": "units/math-narrowing/src/narrowing.h",
+  "old": "  if (isinf(z) && isfinite(x) && isfinite(y)) return (RESULT)z;",
+  "new": ""
+ },
+ {
+  "source": "rel-01c-part2/math-narrowing/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "ffma drops the last error term",
+  "unit": "math-narrowing",
+  "file": "units/math-narrowing/src/narrowing.h",
+  "old": "  return (RESULT)INTERNAL(odd)(u, g + f);",
+  "new": "  return (RESULT)INTERNAL(odd)(u, g);"
+ },
+ {
+  "source": "rel-01c-part2/math-narrowing/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "daddl declared to return float",
+  "unit": "math-narrowing",
+  "file": "units/math-narrowing/extends/math.h",
+  "old": "double daddl(long double, long double);",
+  "new": "float daddl(long double, long double);"
+ },
+ {
+  "source": "rel-01c-part2/math-pi/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "quadrant taken modulo 2 instead of 4",
+  "unit": "math-pi",
+  "file": "units/math-pi/src/halfturn.h",
+  "old": "*quadrant = (int)(n - 4 * LIBM(floor)(n / 4));",
+  "new": "*quadrant = (int)(n - 2 * LIBM(floor)(n / 2));"
+ },
+ {
+  "source": "rel-01c-part2/math-pi/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "cospi(n + 1/2) returns -0 when n mod 4 is 3",
+  "unit": "math-pi",
+  "file": "units/math-pi/src/halfturn.h",
+  "old": "return (PAIR){q == 0 ? 1 : q == 2 ? -1 : 0, 0};",
+  "new": "return (PAIR){q == 0 ? 1 : q == 2 ? -1 : q == 3 ? -(T)0 : 0, 0};"
+ },
+ {
+  "source": "rel-01c-part2/math-pi/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "sinpi(-n) returns +0",
+  "unit": "math-pi",
+  "file": "units/math-pi/src/halfturn.h",
+  "old": "return (PAIR){LIBM(copysign)(0, x), 0};",
+  "new": "return (PAIR){0, 0};"
+ },
+ {
+  "source": "rel-01c-part2/math-pi/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "tanpi(n + 1/2) returns +inf for odd n",
+  "unit": "math-pi",
+  "file": "units/math-pi/src/halfturn.h",
+  "old": "static const T exact[] = {0, INFINITY, -(T)0, -INFINITY};",
+  "new": "static const T exact[] = {0, INFINITY, -(T)0, INFINITY};"
+ },
+ {
+  "source": "rel-01c-part2/math-pi/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "sine series divides t^5 by 4! instead of 5!",
+  "unit": "math-pi",
+  "file": "units/math-pi/src/halfturn.h",
+  "old": "P(div)(t5, (PAIR){120, 0})",
+  "new": "P(div)(t5, (PAIR){24, 0})"
+ },
+ {
+  "source": "rel-01c-part2/math-pi/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "cosine series: first tail coefficient with the wrong sign (double)",
+  "unit": "math-pi",
+  "file": "units/math-pi/src/sinpi.c",
+  "old": "    1 / 720.0,",
+  "new": "    -1 / 720.0,"
+ },
+ {
+  "source": "rel-01c-part2/math-pi/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "pi held in one part (PI_LO dropped)",
+  "unit": "math-pi",
+  "file": "units/math-pi/src/halfturn.h",
+  "old": "return P(fast_sum)(p.hi, p.lo + PI_LO * r);",
+  "new": "return P(fast_sum)(p.hi, p.lo);"
+ },
+ {
+  "source": "rel-01c-part2/math-pi/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "sinpi without its scaled path for tiny arguments",
+  "unit": "math-pi",
+  "file": "units/math-pi/src/halfturn.h",
+  "old": "T NAME(sinpi)(T x) {\n  if (!isfinite(x)) return x - x;\n  if (x != 0 && LIBM(fabs)(x) < TINY)",
+  "new": "T NAME(sinpi)(T x) {\n  if (!isfinite(x)) return x - x;\n  if (x != 0 && LIBM(fabs)(x) < 0)"
+ },
+ {
+  "source": "rel-01c-part2/math-pi/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "subnormal results rounded from hi alone (scale without the halfway fix)",
+  "unit": "math-pi",
+  "file": "units/math-pi/src/pair.h",
+  "old": "T d = a.hi - PAIR_LDEXP(r, -e);",
+  "new": "T d = 0;"
+ },
+ {
+  "source": "rel-01c-part2/math-pi/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "sinpif rounds the double pair to nearest, then to float",
+  "unit": "math-pi",
+  "file": "units/math-pi/src/sinpi.c",
+  "old": "return (float)P(odd)(INTERNAL(sinpi)(x));",
+  "new": "return (float)INTERNAL(sinpi)(x).hi;"
+ },
+ {
+  "source": "rel-01c-part2/math-pi/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "1/pi held in one part",
+  "unit": "math-pi",
+  "file": "units/math-pi/src/arcpi.h",
+  "old": "-0x1.11f924eb53361de37df00d74e2a1p-116L});",
+  "new": "0});"
+ },
+ {
+  "source": "rel-01c-part2/math-pi/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "asinpi without its scaled path for tiny arguments",
+  "unit": "math-pi",
+  "file": "units/math-pi/src/arcpi.h",
+  "old": "if (x == 0 || fabsl(x) == 1) return x / 2;\n  if (fabsl(x) < TINY)",
+  "new": "if (x == 0 || fabsl(x) == 1) return x / 2;\n  if (fabsl(x) < 0)"
+ },
+ {
+  "source": "rel-01c-part2/math-pi/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "atan2pi(+-0, x < 0) returns +-0",
+  "unit": "math-pi",
+  "file": "units/math-pi/src/arcpi.h",
+  "old": "if (y == 0) return signbit(x) ? one : y;",
+  "new": "if (y == 0) return y;"
+ },
+ {
+  "source": "rel-01c-part2/math-pi/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "atan2pi(y, -y) returns 1/4 instead of 3/4",
+  "unit": "math-pi",
+  "file": "units/math-pi/src/arcpi.h",
+  "old": "if (fabsl(y) == fabsl(x)) return one * (signbit(x) ? (R)0.75 : (R)0.25);",
+  "new": "if (fabsl(y) == fabsl(x)) return one * (R)0.25;"
+ },
+ {
+  "source": "rel-01c-part2/math-pi/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "atan2pi scaled path off by one in the exponent",
+  "unit": "math-pi",
+  "file": "units/math-pi/src/arcpi.h",
+  "old": "return FINISH(P(over_pi)(q), ey - ex);",
+  "new": "return FINISH(P(over_pi)(q), ey - ex + 1);"
+ },
+ {
+  "source": "rel-01c-part2/math-powers/faults-rerun.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "the error bound of the double computation is 0, so its results are always taken",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "#define POWER_ERROR(t) (KERNEL_FABS(t) * 0x1p-76 + 0x1p-89)",
+  "new": "#define POWER_ERROR(t) ((void)(t), 0x1p-1000)",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-powers/faults-rerun.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "the long double logarithm's x^3/3 with 1/3 rounded to long double (LOG_THIRD without its low part)",
+  "file": "units/math-exp-log-pow/src/powerl.c",
+  "old": "  ((pair){0x1.5555555555555555555555555555p-2L, 0x1.5555555555555555555555555555p-116L})",
+  "new": "  ((pair){0x1.5555555555555555555555555555p-2L, 0})",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-powers/faults-rerun.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "rsqrt without its Newton step: 1/sqrt(m) rounded twice",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "  return (P(result)){P(fast_sum)(y0, y0 * (d / 2 + d * d * (T)0.375)), -e / 2, 0};",
+  "new": "  (void)d;\n  return (P(result)){{y0, 0}, -e / 2, 0};",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-powers/faults-rerun.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "rootn's y0/n through 1/n, which is not exact when y0/n is an integer",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "  return P(general)(P(div)((PAIR){y0, 0}, N), P(div)(s, N), x < 0 ? -1 : 1);",
+  "new": "  return P(general)(P(mul)((PAIR){y0, 0}, P(div)((PAIR){1, 0}, N)), P(div)(s, N), x < 0 ? -1 : 1);",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-powers/faults-rerun.json",
+  "status": "old occurs 0 times",
+  "duplicate": false,
+  "name": "the integer part of t not kept apart: A = y y0 added to B before the reduction (the method before the split)",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "  PAIR d = P(sum)(A.hi - n / 4096, B.hi);\n  PAIR r = P(sum)(d.hi, d.lo + (A.lo + B.lo));",
+  "new": "  PAIR whole = P(add)(A, B);\n  PAIR r = P(sum)(whole.hi - n / 4096, whole.lo);",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-powers/faults-rerun.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "powr's exact path without square roots, for every type (k stays 0)",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "  for (int k = 0; k <= POWER_ROOTS; k++) {",
+  "new": "  for (int k = 0; k <= 0; k++) {",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-powers/faults-rootn.json",
+  "status": "ok",
+  "duplicate": true,
+  "name": "rootn's y0/n through 1/n, which is not exact when y0/n is an integer",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "  return P(general)(P(div)((PAIR){y0, 0}, N), P(div)(s, N), x < 0 ? -1 : 1);",
+  "new": "  return P(general)(P(mul)((PAIR){y0, 0}, P(div)((PAIR){1, 0}, N)), P(div)(s, N), x < 0 ? -1 : 1);",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-powers/faults-rootn.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "rootn's t computed as before the split: (1/n) log2(|x|), one pair",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "  return P(general)(P(div)((PAIR){y0, 0}, N), P(div)(s, N), x < 0 ? -1 : 1);",
+  "new": "  (void)s;\n  PAIR whole = P(mul)(P(div)((PAIR){1, 0}, N), P(log2)((PAIR){KERNEL_FABS(x), 0}));\n  return P(general)(whole, (PAIR){0, 0}, x < 0 ? -1 : 1);",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-powers/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "the long double result's last addition rounds its low part to nearest, not to odd (P(add) for P(add_odd))",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "  PAIR v = P(add_odd)(u, P(mul)(u, P(expm1)(P(mul)(r, P(ln2)))));",
+  "new": "  PAIR v = P(add)(u, P(mul)(u, P(expm1)(P(mul)(r, P(ln2)))));",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-powers/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "no fallback: double and float results rounded from the double computation even when its error bounds round differently",
+  "file": "units/math-exp-log-pow/src/power.c",
+  "old": "    return ROUNDS(to_double, r, &out) ? out : (double)__klisson_c23_##name##_odd(x, n);",
+  "new": "    return ROUNDS(to_double, r, &out) ? out : out;",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-powers/faults.json",
+  "status": "ok",
+  "duplicate": true,
+  "name": "the error bound of the double computation is 0, so its results are always taken",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "#define POWER_ERROR(t) (KERNEL_FABS(t) * 0x1p-76 + 0x1p-89)",
+  "new": "#define POWER_ERROR(t) ((void)(t), 0x1p-1000)",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-powers/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "no exact path: representable and halfway results computed like the others",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "  if (M == 1 || c < 1 || c > 120) return false; /* see the top of this file */",
+  "new": "  if (M == 1 || c < 1 || c > 0) return false; /* see the top of this file */",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-powers/faults.json",
+  "status": "ok",
+  "duplicate": true,
+  "name": "the long double logarithm's x^3/3 with 1/3 rounded to long double (LOG_THIRD without its low part)",
+  "file": "units/math-exp-log-pow/src/powerl.c",
+  "old": "  ((pair){0x1.5555555555555555555555555555p-2L, 0x1.5555555555555555555555555555p-116L})",
+  "new": "  ((pair){0x1.5555555555555555555555555555p-2L, 0})",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-powers/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "pown gives a negative result for a negative x whatever the parity of n",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "  T sign = (n & 1) != 0 && signbit(x) ? -1 : 1;",
+  "new": "  T sign = signbit(x) ? -1 : 1;",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-powers/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "rootn of a negative x and an even n is not a NaN",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "  if (x < 0 && (n & 1) == 0) return P(exact)((T)NAN);\n  if (x == 0 || isinf(x)) return P(zero_or_infinity)(x, n);\n  if (n == 1) return P(exact)(x);\n  if (n == -1) return P(exact)(1 / x);\n  if (n == 2)",
+  "new": "  if (x == 0 || isinf(x)) return P(zero_or_infinity)(x, n);\n  if (n == 1) return P(exact)(x);\n  if (n == -1) return P(exact)(1 / x);\n  if (n == 2)",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-powers/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "powr of a negative x computed from |x| instead of a NaN",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "  if (x < 0) return P(exact)((T)NAN);\n  if (x == 0 || isinf(x)) {",
+  "new": "  if (x < 0) x = -x;\n  if (x == 0 || isinf(x)) {",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-powers/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "compoundn's domain ends at -2 instead of -1",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "  if (x < -1) return P(exact)((T)NAN);\n  if (n == 0) return P(exact)(1);",
+  "new": "  if (x < -2) return P(exact)((T)NAN);\n  if (n == 0) return P(exact)(1);",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-powers/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "no guard for the largest y in powr (t is computed and overflows in the pair product)",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "  if (KERNEL_FABS(y) > POWER_HUGE) return P(exact)((x < 1) == (y > 0) ? 0 : (T)INFINITY);",
+  "new": "  if (0 && KERNEL_FABS(y) > POWER_HUGE) return P(exact)((x < 1) == (y > 0) ? 0 : (T)INFINITY);",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-powers/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "an integer exponent converted to T in one piece (rounded beyond 2^53 for double)",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "  long long low = n % 0x100000000;",
+  "new": "  long long low = 0;",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-powers/faults.json",
+  "status": "ok",
+  "duplicate": true,
+  "name": "rsqrt without its Newton step: 1/sqrt(m) rounded twice",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "  return (P(result)){P(fast_sum)(y0, y0 * (d / 2 + d * d * (T)0.375)), -e / 2, 0};",
+  "new": "  (void)d;\n  return (P(result)){{y0, 0}, -e / 2, 0};",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-powers/faults.json",
+  "status": "old occurs 0 times",
+  "duplicate": false,
+  "name": "the low parts of t dropped from the reduced argument r",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "  PAIR r = P(sum)(d.hi, d.lo + (A.lo + B.lo));",
+  "new": "  PAIR r = P(sum)(d.hi, d.lo);",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-powers/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "powr's exact path without square roots (POWER_ROOTS 0 for double and float)",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "#define POWER_ROOTS 5",
+  "new": "#define POWER_ROOTS 0",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-powers/faults.json",
+  "status": "ok",
+  "duplicate": true,
+  "name": "rootn's y0/n through 1/n, which is not exact when y0/n is an integer",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "  return P(general)(P(div)((PAIR){y0, 0}, N), P(div)(s, N), x < 0 ? -1 : 1);",
+  "new": "  return P(general)(P(mul)((PAIR){y0, 0}, P(div)((PAIR){1, 0}, N)), P(div)(s, N), x < 0 ? -1 : 1);",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-powers/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "overflow from 2^(MAX_EXP - 1) instead of 2^(MAX_EXP + 1)",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "  if (t > POWER_MAX_EXP + 1) return P(exact)(sign * (T)INFINITY);",
+  "new": "  if (t > POWER_MAX_EXP - 1) return P(exact)(sign * (T)INFINITY);",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-powers/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "underflow to 0 from 2^(MIN_EXP - MANT_DIG + 1) instead of 2^(MIN_EXP - MANT_DIG - 3)",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "  if (t < POWER_MIN_EXP - POWER_MANT_DIG - 3) return P(exact)(sign * 0);",
+  "new": "  if (t < POWER_MIN_EXP - POWER_MANT_DIG + 1) return P(exact)(sign * 0);",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-powers/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "name": "compoundn's 1 + x rounded instead of an exact pair",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "  PAIR a = P(sum)(1, x);",
+  "new": "  PAIR a = {1 + x, 0};",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/math-powers/faults.json",
+  "status": "old occurs 0 times",
+  "duplicate": true,
+  "name": "the integer part of t not kept apart: A = y y0 added to B before the reduction (the method before the split)",
+  "file": "units/math-exp-log-pow/src/power.h",
+  "old": "  PAIR d = P(sum)(A.hi - n / 4096, B.hi);\n  PAIR r = P(sum)(d.hi, d.lo + (A.lo + B.lo));",
+  "new": "  PAIR whole = P(add)(A, B);\n  PAIR r = P(sum)(whole.hi - n / 4096, whole.lo);",
+  "unit": "math-exp-log-pow"
+ },
+ {
+  "source": "rel-01c-part2/tgmath-bit-precise/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "tgmath-bit-precise",
+  "file": "units/tgmath-bit-precise/extends/tgmath.h",
+  "name": "no fix: Clang's own __tg_promote",
+  "old": "#define __tg_promote(__x)                                                                          \\\n  __tg_promote(__builtin_choose_expr(__builtin_classify_type(__x) ==                               \\\n                                         __builtin_classify_type((unsigned _BitInt(1))0),          \\\n                                     0, (__x)))\n",
+  "new": ""
+ },
+ {
+  "source": "rel-01c-part2/tgmath-bit-precise/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "tgmath-bit-precise",
+  "file": "units/tgmath-bit-precise/extends/tgmath.h",
+  "name": "compares with the class of int, so bit-precise arguments pass unchanged",
+  "old": "__builtin_classify_type((unsigned _BitInt(1))0)",
+  "new": "__builtin_classify_type(0)"
+ },
+ {
+  "source": "rel-01c-part2/tgmath-bit-precise/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "tgmath-bit-precise",
+  "file": "units/tgmath-bit-precise/extends/tgmath.h",
+  "name": "a bit-precise argument counts as a float",
+  "old": "0, (__x)))",
+  "new": "0.0f, (__x)))"
+ },
+ {
+  "source": "rel-01c-part2/tgmath-bit-precise/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "tgmath-bit-precise",
+  "file": "units/tgmath-bit-precise/extends/tgmath.h",
+  "name": "a bit-precise argument counts as a long double",
+  "old": "0, (__x)))",
+  "new": "0.0L, (__x)))"
+ },
+ {
+  "source": "rel-01c-part2/tgmath-bit-precise/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "tgmath-bit-precise",
+  "file": "units/tgmath-bit-precise/extends/tgmath.h",
+  "name": "branches swapped: bit-precise unchanged, every other argument becomes int",
+  "old": "0, (__x)))",
+  "new": "(__x), 0))"
+ },
+ {
+  "source": "rel-01c-part2/tgmath-bit-precise/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "tgmath-bit-precise",
+  "file": "units/tgmath-bit-precise/extends/tgmath.h",
+  "name": "real floating arguments also become int",
+  "old": "__builtin_classify_type((unsigned _BitInt(1))0)",
+  "new": "__builtin_classify_type((unsigned _BitInt(1))0) ||\\\n      __builtin_classify_type(__x) == __builtin_classify_type(0.0)"
+ },
+ {
+  "source": "rel-01c-part2/tgmath-bit-precise/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "tgmath-bit-precise",
+  "file": "units/tgmath-bit-precise/extends/tgmath.h",
+  "name": "complex arguments also become int",
+  "old": "__builtin_classify_type((unsigned _BitInt(1))0)",
+  "new": "__builtin_classify_type((unsigned _BitInt(1))0) ||\\\n      __builtin_classify_type(__x) == __builtin_classify_type((_Complex float)0)"
+ },
+ {
+  "source": "rel-01c-part2/tgmath-bit-precise/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "tgmath-bit-precise",
+  "file": "units/tgmath-bit-precise/extends/tgmath.h",
+  "name": "pointer arguments also become int",
+  "old": "__builtin_classify_type((unsigned _BitInt(1))0)",
+  "new": "__builtin_classify_type((unsigned _BitInt(1))0) ||\\\n      __builtin_classify_type(__x) == __builtin_classify_type((void *)0)"
+ },
+ {
+  "source": "rel-01c-part2/tgmath-c23/faults-ufromfpx.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "tgmath-c23",
+  "file": "units/tgmath-c23/extends/tgmath.h",
+  "name": "fromfpx calls fromfp",
+  "old": "#define fromfpx(__x, __r, __w) __klisson_tg_1(fromfpx, __x, (__r), (__w))",
+  "new": "#define fromfpx(__x, __r, __w) __klisson_tg_1(fromfp, __x, (__r), (__w))"
+ },
+ {
+  "source": "rel-01c-part2/tgmath-c23/faults-ufromfpx.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "tgmath-c23",
+  "file": "units/tgmath-c23/extends/tgmath.h",
+  "name": "ufromfpx calls ufromfp",
+  "old": "#define ufromfpx(__x, __r, __w) __klisson_tg_1(ufromfpx, __x, (__r), (__w))",
+  "new": "#define ufromfpx(__x, __r, __w) __klisson_tg_1(ufromfp, __x, (__r), (__w))"
+ },
+ {
+  "source": "rel-01c-part2/tgmath-c23/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "tgmath-c23",
+  "file": "units/tgmath-c23/extends/tgmath.h",
+  "name": "integer arguments count as float",
+  "old": "      default: (double)0)",
+  "new": "      default: (float)0)"
+ },
+ {
+  "source": "rel-01c-part2/tgmath-c23/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "tgmath-c23",
+  "file": "units/tgmath-c23/extends/tgmath.h",
+  "name": "the type of two generic arguments from the first only",
+  "old": "__klisson_tg_function(__f, __klisson_tg(__x) + __klisson_tg(__y))(__klisson_tg_arg(__x),",
+  "new": "__klisson_tg_function(__f, __klisson_tg(__x))(__klisson_tg_arg(__x),"
+ },
+ {
+  "source": "rel-01c-part2/tgmath-c23/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "tgmath-c23",
+  "file": "units/tgmath-c23/extends/tgmath.h",
+  "name": "two generic arguments passed in the wrong order",
+  "old": "  __klisson_tg_function(__f, __klisson_tg(__x) + __klisson_tg(__y))(__klisson_tg_arg(__x),         \\\n                                                                    __klisson_tg_arg(__y))",
+  "new": "  __klisson_tg_function(__f, __klisson_tg(__x) + __klisson_tg(__y))(__klisson_tg_arg(__y),         \\\n                                                                    __klisson_tg_arg(__x))"
+ },
+ {
+  "source": "rel-01c-part2/tgmath-c23/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "tgmath-c23",
+  "file": "units/tgmath-c23/extends/tgmath.h",
+  "name": "long double selects the double function",
+  "old": "  _Generic((__t), float: __f##f, double: __f, long double: __f##l)",
+  "new": "  _Generic((__t), float: __f##f, double: __f, long double: __f)"
+ },
+ {
+  "source": "rel-01c-part2/tgmath-c23/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "tgmath-c23",
+  "file": "units/tgmath-c23/extends/tgmath.h",
+  "name": "the f narrowing macros never call the l function",
+  "old": "#define __klisson_tg_f(__f, __t) _Generic((__t), float: __f, double: __f, long double: __f##l)",
+  "new": "#define __klisson_tg_f(__f, __t) _Generic((__t), float: __f, double: __f, long double: __f)"
+ },
+ {
+  "source": "rel-01c-part2/tgmath-c23/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "tgmath-c23",
+  "file": "units/tgmath-c23/extends/tgmath.h",
+  "name": "dadd converts its arguments to double first",
+  "old": "#define dadd(__x, __y) __klisson_tg_n2(__klisson_tg_d, dadd, __x, __y)",
+  "new": "#define dadd(__x, __y) __klisson_tg_n2(__klisson_tg_d, dadd, (double)(__x), (double)(__y))"
+ },
+ {
+  "source": "rel-01c-part2/tgmath-c23/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "tgmath-c23",
+  "file": "units/tgmath-c23/extends/tgmath.h",
+  "name": "arguments passed without the explicit conversion",
+  "old": "#define __klisson_tg_arg(__x) ((typeof(__klisson_tg_real(__x)))(__x))",
+  "new": "#define __klisson_tg_arg(__x) (__x)"
+ },
+ {
+  "source": "rel-01c-part2/tgmath-c23/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "tgmath-c23",
+  "file": "units/tgmath-c23/extends/tgmath.h",
+  "name": "complex arguments accepted",
+  "old": "      _Complex float: (struct __klisson_tgmath_needs_real_arguments *)0,                           \\\n      _Complex double: (struct __klisson_tgmath_needs_real_arguments *)0,                          \\\n      _Complex long double: (struct __klisson_tgmath_needs_real_arguments *)0,                     \\\n",
+  "new": ""
+ },
+ {
+  "source": "rel-01c-part2/tgmath-c23/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "tgmath-c23",
+  "file": "units/tgmath-c23/extends/tgmath.h",
+  "name": "the d narrowing selection with a default association",
+  "old": "#define __klisson_tg_d(__f, __t) _Generic((__t), float: __f##l, double: __f##l, long double: __f##l)",
+  "new": "#define __klisson_tg_d(__f, __t) _Generic((__t), default: __f##l)"
+ },
+ {
+  "source": "rel-01c-part2/tgmath-c23/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "tgmath-c23",
+  "file": "units/tgmath-c23/extends/tgmath.h",
+  "name": "fromfp passes width and direction swapped",
+  "old": "#define fromfp(__x, __r, __w) __klisson_tg_1(fromfp, __x, (__r), (__w))",
+  "new": "#define fromfp(__x, __r, __w) __klisson_tg_1(fromfp, __x, (__w), (__r))"
+ },
+ {
+  "source": "rel-01c-part2/tgmath-c23/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "tgmath-c23",
+  "file": "units/tgmath-c23/extends/tgmath.h",
+  "name": "fmaximum_mag calls fmaximum_mag_num",
+  "old": "#define fmaximum_mag(__x, __y) __klisson_tg_2(fmaximum_mag, __x, __y)",
+  "new": "#define fmaximum_mag(__x, __y) __klisson_tg_2(fmaximum_mag_num, __x, __y)"
+ },
+ {
+  "source": "rel-01c-part2/tgmath-c23/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "tgmath-c23",
+  "file": "units/tgmath-c23/extends/tgmath.h",
+  "name": "sinpi calls cospi",
+  "old": "#define sinpi(__x) __klisson_tg_1(sinpi, __x)",
+  "new": "#define sinpi(__x) __klisson_tg_1(cospi, __x)"
+ },
+ {
+  "source": "rel-01c-part2/tgmath-c23/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "tgmath-c23",
+  "file": "units/tgmath-c23/extends/tgmath.h",
+  "name": "one generic argument evaluated twice",
+  "old": "  __klisson_tg_function(__f, __klisson_tg(__x))(__klisson_tg_arg(__x) __VA_OPT__(, ) __VA_ARGS__)",
+  "new": "  ((void)(__x), __klisson_tg_function(__f, __klisson_tg(__x))(__klisson_tg_arg(__x) __VA_OPT__(, ) __VA_ARGS__))"
+ },
+ {
+  "source": "rel-01c-part2/tgmath-c23/faults.json",
+  "status": "ok",
+  "duplicate": true,
+  "unit": "tgmath-c23",
+  "file": "units/tgmath-c23/extends/tgmath.h",
+  "name": "fromfpx calls fromfp",
+  "old": "#define fromfpx(__x, __r, __w) __klisson_tg_1(fromfpx, __x, (__r), (__w))",
+  "new": "#define fromfpx(__x, __r, __w) __klisson_tg_1(fromfp, __x, (__r), (__w))"
+ },
+ {
+  "source": "rel-01c-part2/tgmath-conj-real/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "tgmath-conj-real",
+  "file": "units/tgmath-conj-real/extends/tgmath.h",
+  "name": "no fix: Clang's own conj",
+  "old": "#define __tg_conj(__x) __tg_conj((__typeof__((__x) + (_Complex float)0))(__x))\n",
+  "new": "\n"
+ },
+ {
+  "source": "rel-01c-part2/tgmath-conj-real/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "tgmath-conj-real",
+  "file": "units/tgmath-conj-real/extends/tgmath.h",
+  "name": "every argument converted to _Complex double",
+  "old": "__tg_conj((__typeof__((__x) + (_Complex float)0))(__x))",
+  "new": "__tg_conj((_Complex double)(__x))"
+ },
+ {
+  "source": "rel-01c-part2/tgmath-conj-real/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "tgmath-conj-real",
+  "file": "units/tgmath-conj-real/extends/tgmath.h",
+  "name": "every argument converted to _Complex long double",
+  "old": "(__typeof__((__x) + (_Complex float)0))",
+  "new": "(__typeof__((__x) + (_Complex long double)0))"
+ },
+ {
+  "source": "rel-01c-part2/tgmath-conj-real/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "tgmath-conj-real",
+  "file": "units/tgmath-conj-real/extends/tgmath.h",
+  "name": "argument evaluated twice",
+  "old": "__tg_conj((__typeof__((__x) + (_Complex float)0))(__x))",
+  "new": "__tg_conj((__typeof__((__x) + (_Complex float)0))(__x) + 0 * (__x))"
+ },
+ {
+  "source": "rel-01c-part2/tgmath-conj-real/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "tgmath-conj-real",
+  "file": "units/tgmath-conj-real/extends/tgmath.h",
+  "name": "a complex argument loses its imaginary part",
+  "old": "__tg_conj((__typeof__((__x) + (_Complex float)0))(__x))",
+  "new": "__tg_conj((__typeof__((__x) + (_Complex float)0))(__real__(__x)))"
+ },
+ {
+  "source": "rel-01c-part2/tgmath-conj-real/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "tgmath-conj-real",
+  "file": "units/tgmath-conj-real/extends/tgmath.h",
+  "name": "the argument keeps its own type, so the real overload is used",
+  "old": "__tg_conj((__typeof__((__x) + (_Complex float)0))(__x))",
+  "new": "__tg_conj((__typeof__(__x))(__x))"
+ },
+ {
+  "source": "rel-01c-part2/version-macros/faults-iszero.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "math-version",
+  "file": "units/math-ieee-bits/extends/math.h",
+  "name": "math-ieee-bits loses its iszero macro",
+  "old": "#define iszero(__x) __builtin_isfpclass((__x), 0x060)\n",
+  "new": ""
+ },
+ {
+  "source": "rel-01c-part2/version-macros/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "math-version",
+  "file": "units/math-version/extends/math.h",
+  "name": "math-version: no macro",
+  "old": "#define __STDC_VERSION_MATH_H__ 202311L\n",
+  "new": ""
+ },
+ {
+  "source": "rel-01c-part2/version-macros/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "math-version",
+  "file": "units/math-version/extends/math.h",
+  "name": "math-version: 202311, without the L",
+  "old": "__STDC_VERSION_MATH_H__ 202311L",
+  "new": "__STDC_VERSION_MATH_H__ 202311"
+ },
+ {
+  "source": "rel-01c-part2/version-macros/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "math-version",
+  "file": "units/math-version/extends/math.h",
+  "name": "math-version: (202311L), in parentheses",
+  "old": "__STDC_VERSION_MATH_H__ 202311L",
+  "new": "__STDC_VERSION_MATH_H__ (202311L)"
+ },
+ {
+  "source": "rel-01c-part2/version-macros/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "math-version",
+  "file": "units/math-version/extends/math.h",
+  "name": "math-version: 202312L",
+  "old": "__STDC_VERSION_MATH_H__ 202311L",
+  "new": "__STDC_VERSION_MATH_H__ 202312L"
+ },
+ {
+  "source": "rel-01c-part2/version-macros/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "math-version",
+  "file": "units/math-iseqsig/extends/math.h",
+  "name": "math-iseqsig loses its iseqsig macro",
+  "old": "#define iseqsig(__x, __y)                                                                          \\\n  ((void)sizeof(__builtin_isfpclass((__x), 0) + __builtin_isfpclass((__y), 0)),                    \\\n   _Generic((__x) + (__y), float: __klisson_iseqsig_f, double: __klisson_iseqsig_d,                \\\n            default: __klisson_iseqsig_l)((__x), (__y)))\n",
+  "new": ""
+ },
+ {
+  "source": "rel-01c-part2/version-macros/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "math-version",
+  "file": "units/math-exp-log-pow/extends/math.h",
+  "name": "math-exp-log-pow loses its rsqrtl declaration",
+  "old": "long double rsqrtl(long double);\n",
+  "new": ""
+ },
+ {
+  "source": "rel-01c-part2/version-macros/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "math-version",
+  "file": "units/math-rounding/extends/math.h",
+  "name": "math-rounding loses FP_INT_UPWARD",
+  "old": "#define FP_INT_UPWARD 0\n",
+  "new": ""
+ },
+ {
+  "source": "rel-01c-part2/version-macros/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "tgmath-version",
+  "file": "units/tgmath-version/extends/tgmath.h",
+  "name": "tgmath-version: no macro",
+  "old": "#define __STDC_VERSION_TGMATH_H__ 202311L\n",
+  "new": ""
+ },
+ {
+  "source": "rel-01c-part2/version-macros/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "tgmath-version",
+  "file": "units/tgmath-version/extends/tgmath.h",
+  "name": "tgmath-version: 202311, without the L",
+  "old": "__STDC_VERSION_TGMATH_H__ 202311L",
+  "new": "__STDC_VERSION_TGMATH_H__ 202311"
+ },
+ {
+  "source": "rel-01c-part2/version-macros/faults.json",
+  "status": "ok",
+  "duplicate": false,
+  "unit": "tgmath-version",
+  "file": "units/tgmath-c23/extends/tgmath.h",
+  "name": "tgmath-c23 loses its rsqrt macro",
+  "old": "#define rsqrt(__x) __klisson_tg_1(rsqrt, __x)\n",
+  "new": ""
+ }
+]

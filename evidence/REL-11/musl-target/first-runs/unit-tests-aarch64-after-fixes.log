@@ -1,0 +1,322 @@
+target aarch64-linux-musl, overlay built in 109 s
+=== call_once: ok (4 s)
+=== float-snan: ok (5 s)
+=== free_sized: ok (4 s)
+=== inttypes-binary: 2 problem(s) (5 s)
+units/inttypes-binary/test.c (c23): exit 0
+--- expected
+PRIb: [1] [10] [11] [100] [101] [0b110]
+PRIb: [1] [10] [11] [100]
+PRIb: [1] [10] [11] [100]
+PRIB: [0B1] [0B10] [0B11] [0B100] [0B101] [0B110]
+PRIB: [1010] [1010]
+SCNb: 14: 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+SCNb8       "hhb": 1, wrote 1 bytes
+SCNb16      "hb": 1, wrote 2 bytes
+SCNb32      "b": 1, wrote 4 bytes
+SCNb64      "llb": 1, wrote 8 bytes
+SCNbLEAST8  "hhb": 1, wrote 1 bytes
+SCNbLEAST16 "hb": 1, wrote 2 bytes
+SCNbLEAST32 "b": 1, wrote 4 bytes
+SCNbLEAST64 "llb": 1, wrote 8 bytes
+SCNbFAST8   "hhb": 1, wrote 1 bytes
+SCNbFAST16  "hb": 1, wrote 2 bytes
+SCNbFAST32  "b": 1, wrote 4 bytes
+SCNbFAST64  "llb": 1, wrote 8 bytes
+SCNbMAX     "llb": 1, wrote 8 bytes
+SCNbPTR     "lb": 1, wrote 4 bytes
+uint8_t        8 bits: 0b11111111
+uint16_t       16 bits: 0b1111111111111111
+uint32_t       32 bits: 0b11111111111111111111111111111111
+uint64_t       64 bits: 0b1111111111111111111111111111111111111111111111111111111111111111
+uint_least8_t  8 bits: 0b11111111
+uint_least16_t 16 bits: 0b1111111111111111
+uint_least32_t 32 bits: 0b11111111111111111111111111111111
+uint_least64_t 64 bits: 0b1111111111111111111111111111111111111111111111111111111111111111
+uint_fast8_t   8 bits: 0b11111111
+uint_fast16_t  16 bits: 0b1111111111111111
+uint_fast32_t  32 bits: 0b11111111111111111111111111111111
+uint_fast64_t  64 bits: 0b1111111111111111111111111111111111111111111111111111111111111111
+uintmax_t      64 bits: 0b1111111111111111111111111111111111111111111111111111111111111111
+uintptr_t      32 bits: 0b11111111111111111111111111111111
+0 failures
+--- printed
+PRIb: [1] [10] [11] [100] [101] [0b110]
+PRIb: [1] [10] [11] [100]
+PRIb: [1] [10] [11] [100]
+PRIB: [0B1] [0B10] [0B11] [0B100] [0B101] [0B110]
+PRIB: [1010] [1010]
+SCNb: 14: 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+SCNb8       "hhb": 1, wrote 1 bytes
+SCNb16      "hb": 1, wrote 2 bytes
+SCNb32      "b": 1, wrote 4 bytes
+SCNb64      "lb": 1, wrote 8 bytes
+SCNbLEAST8  "hhb": 1, wrote 1 bytes
+SCNbLEAST16 "hb": 1, wrote 2 bytes
+SCNbLEAST32 "b": 1, wrote 4 bytes
+SCNbLEAST64 "lb": 1, wrote 8 bytes
+SCNbFAST8   "hhb": 1, wrote 1 bytes
+SCNbFAST16  "b": 1, wrote 4 bytes
+SCNbFAST32  "b": 1, wrote 4 bytes
+SCNbFAST64  "lb": 1, wrote 8 bytes
+SCNbMAX     "lb": 1, wrote 8 bytes
+SCNbPTR     "lb": 1, wrote 8 bytes
+uint8_t        8 bits: 0b11111111
+uint16_t       16 bits: 0b1111111111111111
+uint32_t       32 bits: 0b11111111111111111111111111111111
+uint64_t       64 bits: 0b1111111111111111111111111111111111111111111111111111111111111111
+uint_least8_t  8 bits: 0b11111111
+uint_least16_t 16 bits: 0b1111111111111111
+uint_least32_t 32 bits: 0b11111111111111111111111111111111
+uint_least64_t 64 bits: 0b1111111111111111111111111111111111111111111111111111111111111111
+uint_fast8_t   8 bits: 0b11111111
+uint_fast16_t  32 bits: 0b11111111111111111111111111111111
+uint_fast32_t  32 bits: 0b11111111111111111111111111111111
+uint_fast64_t  64 bits: 0b1111111111111111111111111111111111111111111111111111111111111111
+uintmax_t      64 bits: 0b1111111111111111111111111111111111111111111111111111111111111111
+uintptr_t      64 bits: 0b1111111111111111111111111111111111111111111111111111111111111111
+0 failures
+
+units/inttypes-binary/test.c (c2y): exit 0
+--- expected
+PRIb: [1] [10] [11] [100] [101] [0b110]
+PRIb: [1] [10] [11] [100]
+PRIb: [1] [10] [11] [100]
+PRIB: [0B1] [0B10] [0B11] [0B100] [0B101] [0B110]
+PRIB: [1010] [1010]
+SCNb: 14: 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+SCNb8       "hhb": 1, wrote 1 bytes
+SCNb16      "hb": 1, wrote 2 bytes
+SCNb32      "b": 1, wrote 4 bytes
+SCNb64      "llb": 1, wrote 8 bytes
+SCNbLEAST8  "hhb": 1, wrote 1 bytes
+SCNbLEAST16 "hb": 1, wrote 2 bytes
+SCNbLEAST32 "b": 1, wrote 4 bytes
+SCNbLEAST64 "llb": 1, wrote 8 bytes
+SCNbFAST8   "hhb": 1, wrote 1 bytes
+SCNbFAST16  "hb": 1, wrote 2 bytes
+SCNbFAST32  "b": 1, wrote 4 bytes
+SCNbFAST64  "llb": 1, wrote 8 bytes
+SCNbMAX     "llb": 1, wrote 8 bytes
+SCNbPTR     "lb": 1, wrote 4 bytes
+uint8_t        8 bits: 0b11111111
+uint16_t       16 bits: 0b1111111111111111
+uint32_t       32 bits: 0b11111111111111111111111111111111
+uint64_t       64 bits: 0b1111111111111111111111111111111111111111111111111111111111111111
+uint_least8_t  8 bits: 0b11111111
+uint_least16_t 16 bits: 0b1111111111111111
+uint_least32_t 32 bits: 0b11111111111111111111111111111111
+uint_least64_t 64 bits: 0b1111111111111111111111111111111111111111111111111111111111111111
+uint_fast8_t   8 bits: 0b11111111
+uint_fast16_t  16 bits: 0b1111111111111111
+uint_fast32_t  32 bits: 0b11111111111111111111111111111111
+uint_fast64_t  64 bits: 0b1111111111111111111111111111111111111111111111111111111111111111
+uintmax_t      64 bits: 0b1111111111111111111111111111111111111111111111111111111111111111
+uintptr_t      32 bits: 0b11111111111111111111111111111111
+0 failures
+--- printed
+PRIb: [1] [10] [11] [100] [101] [0b110]
+PRIb: [1] [10] [11] [100]
+PRIb: [1] [10] [11] [100]
+PRIB: [0B1] [0B10] [0B11] [0B100] [0B101] [0B110]
+PRIB: [1010] [1010]
+SCNb: 14: 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+SCNb8       "hhb": 1, wrote 1 bytes
+SCNb16      "hb": 1, wrote 2 bytes
+SCNb32      "b": 1, wrote 4 bytes
+SCNb64      "lb": 1, wrote 8 bytes
+SCNbLEAST8  "hhb": 1, wrote 1 bytes
+SCNbLEAST16 "hb": 1, wrote 2 bytes
+SCNbLEAST32 "b": 1, wrote 4 bytes
+SCNbLEAST64 "lb": 1, wrote 8 bytes
+SCNbFAST8   "hhb": 1, wrote 1 bytes
+SCNbFAST16  "b": 1, wrote 4 bytes
+SCNbFAST32  "b": 1, wrote 4 bytes
+SCNbFAST64  "lb": 1, wrote 8 bytes
+SCNbMAX     "lb": 1, wrote 8 bytes
+SCNbPTR     "lb": 1, wrote 8 bytes
+uint8_t        8 bits: 0b11111111
+uint16_t       16 bits: 0b1111111111111111
+uint32_t       32 bits: 0b11111111111111111111111111111111
+uint64_t       64 bits: 0b1111111111111111111111111111111111111111111111111111111111111111
+uint_least8_t  8 bits: 0b11111111
+uint_least16_t 16 bits: 0b1111111111111111
+uint_least32_t 32 bits: 0b11111111111111111111111111111111
+uint_least64_t 64 bits: 0b1111111111111111111111111111111111111111111111111111111111111111
+uint_fast8_t   8 bits: 0b11111111
+uint_fast16_t  32 bits: 0b11111111111111111111111111111111
+uint_fast32_t  32 bits: 0b11111111111111111111111111111111
+uint_fast64_t  64 bits: 0b1111111111111111111111111111111111111111111111111111111111111111
+uintmax_t      64 bits: 0b1111111111111111111111111111111111111111111111111111111111111111
+uintptr_t      64 bits: 0b1111111111111111111111111111111111111111111111111111111111111111
+0 failures
+
+=== math-exp-log-pow: ok (18 s)
+=== math-ieee-bits: 2 problem(s) (6 s)
+units/math-ieee-bits/test.c (c23): exit 0
+--- expected
+FP_LLOGB0 -2147483648, FP_LLOGBNAN -2147483648
+nextup: 0x1.0000000000001p+0 0x1p-1074 -0x1.fffffffffffffp+1023 inf 0x1.000002p+0 0x1.0000000000000000000000000001p+0
+nextdown: 0x1.fffffffffffffp-1 -0x1p-1074 -inf 0x1.fffffffffffffffffffffffffffep-16383
+llogb: 0 -1074 100 -16494 -2147483648 2147483647 -2147483648
+canonicalize: 0 qnan, in place 0 qnan
+classify 0, -0, min subnormal, 1, inf, qnan, snan (float, double, long double):
+ 1001 1001 1001
+ 1001 1001 1001
+ 1010 1010 1010
+ 1000 1000 1000
+ 1000 1000 1000
+ 1000 1000 1000
+ 1100 1100 1100
+arguments evaluated: 4 (sum 1)
+float: 200022 encodings correct
+double: 200022 encodings correct
+long double: 200022 encodings correct
+0 failures
+--- printed
+FP_LLOGB0 -9223372036854775808, FP_LLOGBNAN -9223372036854775808
+nextup: 0x1.0000000000001p+0 0x1p-1074 -0x1.fffffffffffffp+1023 inf 0x1.000002p+0 0x1.0000000000000000000000000001p+0
+nextdown: 0x1.fffffffffffffp-1 -0x1p-1074 -inf 0x1.fffffffffffffffffffffffffffep-16383
+llogb: 0 -1074 100 -16494 -9223372036854775808 9223372036854775807 -9223372036854775808
+canonicalize: 0 qnan, in place 0 qnan
+classify 0, -0, min subnormal, 1, inf, qnan, snan (float, double, long double):
+ 1001 1001 1001
+ 1001 1001 1001
+ 1010 1010 1010
+ 1000 1000 1000
+ 1000 1000 1000
+ 1000 1000 1000
+ 1100 1100 1100
+arguments evaluated: 4 (sum 1)
+float: 200022 encodings correct
+double: 200022 encodings correct
+long double: 200022 encodings correct
+0 failures
+
+units/math-ieee-bits/test.c (c2y): exit 0
+--- expected
+FP_LLOGB0 -2147483648, FP_LLOGBNAN -2147483648
+nextup: 0x1.0000000000001p+0 0x1p-1074 -0x1.fffffffffffffp+1023 inf 0x1.000002p+0 0x1.0000000000000000000000000001p+0
+nextdown: 0x1.fffffffffffffp-1 -0x1p-1074 -inf 0x1.fffffffffffffffffffffffffffep-16383
+llogb: 0 -1074 100 -16494 -2147483648 2147483647 -2147483648
+canonicalize: 0 qnan, in place 0 qnan
+classify 0, -0, min subnormal, 1, inf, qnan, snan (float, double, long double):
+ 1001 1001 1001
+ 1001 1001 1001
+ 1010 1010 1010
+ 1000 1000 1000
+ 1000 1000 1000
+ 1000 1000 1000
+ 1100 1100 1100
+arguments evaluated: 4 (sum 1)
+float: 200022 encodings correct
+double: 200022 encodings correct
+long double: 200022 encodings correct
+0 failures
+--- printed
+FP_LLOGB0 -9223372036854775808, FP_LLOGBNAN -9223372036854775808
+nextup: 0x1.0000000000001p+0 0x1p-1074 -0x1.fffffffffffffp+1023 inf 0x1.000002p+0 0x1.0000000000000000000000000001p+0
+nextdown: 0x1.fffffffffffffp-1 -0x1p-1074 -inf 0x1.fffffffffffffffffffffffffffep-16383
+llogb: 0 -1074 100 -16494 -9223372036854775808 9223372036854775807 -9223372036854775808
+canonicalize: 0 qnan, in place 0 qnan
+classify 0, -0, min subnormal, 1, inf, qnan, snan (float, double, long double):
+ 1001 1001 1001
+ 1001 1001 1001
+ 1010 1010 1010
+ 1000 1000 1000
+ 1000 1000 1000
+ 1000 1000 1000
+ 1100 1100 1100
+arguments evaluated: 4 (sum 1)
+float: 200022 encodings correct
+double: 200022 encodings correct
+long double: 200022 encodings correct
+0 failures
+
+=== math-iseqsig: ok (9 s)
+=== math-minmax: ok (6 s)
+=== math-narrowing: ok (7 s)
+=== math-pi: ok (12 s)
+=== math-rounding: ok (27 s)
+=== math-version: ok (5 s)
+=== memalignment: ok (5 s)
+=== memset_explicit: ok (6 s)
+=== printf-c23: ok (25 s)
+=== scanf-c23: ok (16 s)
+=== stdbit: 2 problem(s) (10 s)
+units/stdbit/test.c (c23): exit 0
+--- expected
+typed and generic functions: 78080 values, 0 failures
+22: leading zeros 3, trailing zeros 1, ones 3, width 5, floor 16, ceil 32
+first leading one 4, first trailing one 2, first trailing zero 1
+ceil of 200 as unsigned char: 0 (does not fit)
+ceil of 200 as unsigned int: 256
+has single bit: 64 1, 65 0, 0 0
+unsigned _BitInt(16) 0x0300: leading zeros 6, floor 0x200, ceil 0x400
+count_ones(6) = 2, counter after the call = 7
+14 generic calls evaluated their argument 14 times
+typed function through a pointer: 31
+__STDC_VERSION_STDBIT_H__ = 202311
+native byte order is little endian: 1
+--- printed
+typed and generic functions: 78080 values, 0 failures
+22: leading zeros 3, trailing zeros 1, ones 3, width 5, floor 16, ceil 32
+first leading one 4, first trailing one 2, first trailing zero 1
+ceil of 200 as unsigned char: 0 (does not fit)
+ceil of 200 as unsigned int: 256
+has single bit: 64 1, 65 0, 0 0
+unsigned _BitInt(16) 0x0300: leading zeros 6, floor 0x200, ceil 0x400
+count_ones(6) = 2, counter after the call = 7
+14 generic calls evaluated their argument 14 times
+typed function through a pointer: 63
+__STDC_VERSION_STDBIT_H__ = 202311
+native byte order is little endian: 1
+
+units/stdbit/test.c (c2y): exit 0
+--- expected
+typed and generic functions: 78080 values, 0 failures
+22: leading zeros 3, trailing zeros 1, ones 3, width 5, floor 16, ceil 32
+first leading one 4, first trailing one 2, first trailing zero 1
+ceil of 200 as unsigned char: 0 (does not fit)
+ceil of 200 as unsigned int: 256
+has single bit: 64 1, 65 0, 0 0
+unsigned _BitInt(16) 0x0300: leading zeros 6, floor 0x200, ceil 0x400
+count_ones(6) = 2, counter after the call = 7
+14 generic calls evaluated their argument 14 times
+typed function through a pointer: 31
+__STDC_VERSION_STDBIT_H__ = 202311
+native byte order is little endian: 1
+--- printed
+typed and generic functions: 78080 values, 0 failures
+22: leading zeros 3, trailing zeros 1, ones 3, width 5, floor 16, ceil 32
+first leading one 4, first trailing one 2, first trailing zero 1
+ceil of 200 as unsigned char: 0 (does not fit)
+ceil of 200 as unsigned int: 256
+has single bit: 64 1, 65 0, 0 0
+unsigned _BitInt(16) 0x0300: leading zeros 6, floor 0x200, ceil 0x400
+count_ones(6) = 2, counter after the call = 7
+14 generic calls evaluated their argument 14 times
+typed function through a pointer: 63
+__STDC_VERSION_STDBIT_H__ = 202311
+native byte order is little endian: 1
+
+=== stdint-widths: 2 problem(s) (4 s)
+units/stdint-widths/test.c (c23): exit 0
+--- expected
+int_fast16_t: 16 bits, size_t: 32 bits, intmax_t: 64 bits, wchar_t: 32 bits
+--- printed
+int_fast16_t: 32 bits, size_t: 64 bits, intmax_t: 64 bits, wchar_t: 32 bits
+
+units/stdint-widths/test.c (c2y): exit 0
+--- expected
+int_fast16_t: 16 bits, size_t: 32 bits, intmax_t: 64 bits, wchar_t: 32 bits
+--- printed
+int_fast16_t: 32 bits, size_t: 64 bits, intmax_t: 64 bits, wchar_t: 32 bits
+
+=== strfrom: ok (5 s)
+=== string-posix-names: ok (4 s)
+=== strtol-binary: ok (15 s)
+=== tgmath-c23: ok (15 s)
+=== tgmath-version: ok (4 s)
+=== time-posix-names: ok (4 s)
+=== timespec_getres: ok (4 s)

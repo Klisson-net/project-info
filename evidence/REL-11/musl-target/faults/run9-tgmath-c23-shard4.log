@@ -1,0 +1,7 @@
+Target: aarch64-linux-musl (musl). Native reference: Alpine clang version 21.1.8, crosscheck outputs from /out/glibc-outputs
+caught  tgmath-c23: the type of two generic arguments from the first only (A; 114 s)
+caught  tgmath-c23: dadd converts its arguments to double first (B; 116 s)
+caught  tgmath-c23: fromfp passes width and direction swapped (B; 127 s)
+caught  tgmath-c23: rsqrt type-generic macro not defined (A; 115 s)
+Faults (shard 4 of 4): 4 planted in 1 units, 4 caught, 0 missed as recorded. 588 s.
+Every fault is caught, or missed as recorded.

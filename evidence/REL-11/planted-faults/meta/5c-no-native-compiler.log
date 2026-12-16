@@ -1,0 +1,2 @@
+No native C compiler "/nonexistent/cc".
+C and K need a native C compiler and MPFR, as `pnpm crosscheck` and `pnpm accuracy` do; `pnpm faults --no-native` runs the other checks only.

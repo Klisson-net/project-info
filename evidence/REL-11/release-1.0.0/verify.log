@@ -1,0 +1,16 @@
+# Release v1.0.0 of S-L-A-K-E-R/C23_compat, downloaded 2026-12-16T22:03:50Z from https://github.com/S-L-A-K-E-R/C23_compat/releases/tag/v1.0.0
+$ sha256sum -c SHA256SUMS
+c23-compat-1.0.0.tgz: OK
+c23-compat-1.0.0.manifest.json: OK
+$ cat SHA256SUMS
+7099a9cca9028ee21a6e8f6fd953f76c908efff97b3360562a93a71432748298  c23-compat-1.0.0.tgz
+450f771dbd5da9124c5d931fb6328097a283c62616969ff8d266e3bed585b4d3  c23-compat-1.0.0.manifest.json
+# SHA-512 of the package, as pnpm-lock.yaml records it (integrity):
+sha512-iSVUNML0HO+GK7CHNqKWkuX/AsYFcRxY77VMJ4uMxOVHBMq/xTocbmBAzvVJf/QO5fJKRjrw5N+lrfx0r5MmoQ==
+# Compared with the package packed on the cloud container from the tree of 9ce2d1f, PR 2's last commit, which is main's tree at 8c7c98b:
+identical
+# Release assets as GitHub reports them:
+c23-compat-1.0.0.manifest.json 10281 sha256:450f771dbd5da9124c5d931fb6328097a283c62616969ff8d266e3bed585b4d3
+c23-compat-1.0.0.tgz 116011 sha256:7099a9cca9028ee21a6e8f6fd953f76c908efff97b3360562a93a71432748298
+SHA256SUMS 184 sha256:904aa36b3adb19fd51688884a6b36e639a5dceba83b422be542ab21a07640b39
+# Release immutable: true

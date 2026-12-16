@@ -1,0 +1,5 @@
+caught  call_once: extra macro ONCE_FLAG_DONE in <stdlib.h> (E; 6 s)
+caught  stdbit: stdc_bit_ceil(0) returns 0 (B; 1 s)
+caught  stdbit: <stdbit.h> includes all of <stdint.h> (D; 9 s)
+Faults (shard 1 of 2): 3 planted in 2 units, 3 caught, 0 missed as recorded, 0 unseen without C and K. 23 s.
+Every fault is caught, or missed as recorded.

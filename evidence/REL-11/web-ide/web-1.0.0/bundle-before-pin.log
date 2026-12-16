@@ -1,0 +1,18 @@
+$ node scripts/bundle.ts
+Bundle c-yowasp-clang-21.1.4-3-0048a0bea24f (manifest SHA-256 6d3f57aceeff0f2292133b5dbba27155f5a23085e8a2e1342b2bec6e35536533)
+  llvm.core.wasm     72.7 MB  gzip  22.1 MB
+  llvm.core2.wasm     0.0 MB  gzip   0.0 MB
+  llvm.core3.wasm     0.0 MB  gzip   0.0 MB
+  llvm.core4.wasm     0.0 MB  gzip   0.0 MB
+  sysroot-c.tar      11.0 MB  gzip   1.4 MB
+  c23-compat.tar      0.3 MB  gzip   0.1 MB
+  NOTICES.txt         0.1 MB  gzip   0.0 MB
+  C sysroot: 539 of 2462 upstream entries; 1923 C++-only entries left out
+  Total gzip 23.6 MB (budget 30.0 MB)
+bundle: the bundle differs from the one src/pinned.ts pins. If the change is intended, run `pnpm --filter @klisson/toolchain bundle --update-pin` and commit src/pinned.ts.
+[ELIFECYCLE] Command failed with exit code 1.
+Error: ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL
+
+  × "pnpm recursive run" failed in /home/user/website_ide/packages/toolchain
+
+exit=1

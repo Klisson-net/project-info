@@ -1,0 +1,12 @@
+install exit=0 seconds=0
+format-check exit=0 seconds=4
+lint exit=0 seconds=7
+typecheck exit=0 seconds=2
+test exit=0 seconds=2
+check exit=0 seconds=244
+labs exit=0 seconds=22
+pack-release exit=0 seconds=11
+crosscheck exit=0 seconds=37
+accuracy exit=0 seconds=19
+faults exit=0 seconds=868
+done

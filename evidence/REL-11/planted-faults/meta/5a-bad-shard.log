@@ -1,0 +1,1 @@
+--shard takes <i>/<n>, with 1 <= i <= n, such as --shard 2/4.

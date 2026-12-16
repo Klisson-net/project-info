@@ -1,0 +1,12 @@
+Target: aarch64-linux-musl (musl). Native reference: Alpine clang version 21.1.8, crosscheck outputs from /out/glibc-outputs
+caught  tgmath-c23: fromfpx calls fromfp (H; 123 s)
+caught  tgmath-c23: ufromfpx calls ufromfp (H; 124 s)
+caught  tgmath-c23: integer arguments count as float (A; 128 s)
+caught  tgmath-c23: the type of two generic arguments from the first only (A; 113 s)
+caught  tgmath-c23: two generic arguments passed in the wrong order (B; 114 s)
+caught  tgmath-c23: long double selects the double function (A; 112 s)
+caught  tgmath-c23: the f narrowing macros never call the l function (B; 115 s)
+caught  tgmath-c23: dadd converts its arguments to double first (B; 117 s)
+caught  tgmath-c23: arguments passed without the explicit conversion (A; 116 s)
+caught  tgmath-c23: complex arguments accepted (G; 122 s)
+caught  tgmath-c23: the d narrowing selection with a default association (G; 121 s)

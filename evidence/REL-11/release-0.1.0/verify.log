@@ -1,0 +1,15 @@
+# Release v0.1.0 of S-L-A-K-E-R/C23_compat, downloaded 2026-12-16T00:18:32Z from https://github.com/S-L-A-K-E-R/C23_compat/releases/tag/v0.1.0
+$ sha256sum -c SHA256SUMS
+c23-compat-0.1.0.tgz: OK
+c23-compat-0.1.0.manifest.json: OK
+$ cat SHA256SUMS
+7e4309ba5b462d0c64609ce98659d95d8dd3c6278ae0b9085997e8079c437abd  c23-compat-0.1.0.tgz
+687ad5e2c7217237f4f7f5dca23f565de529bab771118baa9a2d3c678607702a  c23-compat-0.1.0.manifest.json
+# SHA-512 of the package, as pnpm-lock.yaml records it (integrity):
+sha512-FTlIxknal6LwSPxiKAdlo3G+sJj36XcyyABZTq2NTdAdMpmujVXVt6YCFm/FgU6ywfuU7dSNWCsZF9a/2V14tg==
+# Compared with the package packed from a fresh clone of 52790bc on the cloud container:
+identical
+# Release assets as GitHub reports them:
+c23-compat-0.1.0.manifest.json 10281 sha256:687ad5e2c7217237f4f7f5dca23f565de529bab771118baa9a2d3c678607702a
+c23-compat-0.1.0.tgz 113235 sha256:7e4309ba5b462d0c64609ce98659d95d8dd3c6278ae0b9085997e8079c437abd
+SHA256SUMS 184 sha256:d857814ae53f8f70bbd7ecdb57141bf8cd33712090e02391101aecff0ce52956

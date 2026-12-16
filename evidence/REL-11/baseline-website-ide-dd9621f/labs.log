@@ -1,0 +1,4 @@
+$ node scripts/labs.ts
+Labs: 71, built with -std=c23 -pedantic-errors -Wall -Wextra -Werror and the overlay (clang version 21.1.4 (https://github.com/YoWASP/llvm-project c37f6c36d202f1454181a98a68fda9fb44b45671)); fail-*.c programs: 39; unsupported language features checked: 6. 20.8 s.
+Coverage: 41 of 47 language features and 110 of 145 library items have labs; labs/COVERAGE.md lists the others, with the reason.
+All labs passed.

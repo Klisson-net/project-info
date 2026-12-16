@@ -1,0 +1,117 @@
+{
+  "format": "klisson-toolchain",
+  "formatVersion": 0,
+  "id": "c-yowasp-clang-21.1.4-3-94b5b02c2e4b",
+  "language": "c",
+  "target": "wasm32-wasip1",
+  "compiler": {
+    "runtime": "@yowasp/clang 21.1.4-3",
+    "version": "clang version 21.1.4 (https://github.com/YoWASP/llvm-project c37f6c36d202f1454181a98a68fda9fb44b45671)"
+  },
+  "libc": "wasi-libc 93bd1f6048b163ca9b12336a4758a6f5c11c908c",
+  "files": [
+    {
+      "name": "llvm.core.wasm",
+      "role": "compiler",
+      "size": 72690007,
+      "sha256": "4677de03b671ffc7a7c9fb9eae1b9318ed94fb98e47c4f28935ea41cd9410f5d"
+    },
+    {
+      "name": "llvm.core2.wasm",
+      "role": "compiler",
+      "size": 37626,
+      "sha256": "960c326eb9b5db7aedbc169540421587a2d3f3ff987e93d6ad5b4da43430ffd4"
+    },
+    {
+      "name": "llvm.core3.wasm",
+      "role": "compiler",
+      "size": 5458,
+      "sha256": "63680c043192abac4700bbda6a78e4c19b139fa086b1e872d1c6915d37a428a8"
+    },
+    {
+      "name": "llvm.core4.wasm",
+      "role": "compiler",
+      "size": 787,
+      "sha256": "f544dc9cc46f88a0f22d1b839a4fb0853dce2d6e231d880bd19754c59a5a234d"
+    },
+    {
+      "name": "sysroot-c.tar",
+      "role": "sysroot",
+      "size": 10954752,
+      "sha256": "5f9da2d9e200936c678e03cbd39bea33306ee7db6d20521e3cfa899471c4647a"
+    },
+    {
+      "name": "c23-compat.tar",
+      "role": "overlay",
+      "size": 316928,
+      "sha256": "a0407806305916e2f16eb83d80e79b9ac9cd8a90d3a67f9608ec1212e5be4bfc"
+    },
+    {
+      "name": "NOTICES.txt",
+      "role": "notices",
+      "size": 114093,
+      "sha256": "472ddf6080d0f3935e3367c04fe967e804d9864a75a7392b1bb28dd2ace47c8c"
+    }
+  ],
+  "overlays": [
+    {
+      "name": "c23-compat",
+      "file": "c23-compat.tar",
+      "standards": [
+        "c23",
+        "c2y"
+      ],
+      "compileFlags": [
+        "-isystem",
+        "c23-compat/include"
+      ],
+      "linkInputs": [
+        "c23-compat/lib/libc23compat.a"
+      ],
+      "files": {
+        "c23-compat/include/__klisson_c23compat/call_once/stdlib.h": "aff9b6c58929fe911707e8501da6ccc2c3721c1c021b7daf8aa60b049464f1ad",
+        "c23-compat/include/__klisson_c23compat/float-snan/float.h": "2700c6591d718bb3d7c3108c93a31574112c7dd4a757918b85564bc82c632736",
+        "c23-compat/include/__klisson_c23compat/free_sized/stdlib.h": "d61cb0f761e3ef7a4d450522b62524a0cb86bb7f76d095e069804085068a7d5e",
+        "c23-compat/include/__klisson_c23compat/inttypes-binary/inttypes.h": "2dbfdeb87121e65b4882baf79abec48a507c484f229d010a9de38ebca5684ec8",
+        "c23-compat/include/__klisson_c23compat/math-exp-log-pow/math.h": "9a0b63694f8c71d3050c0729b8c49b2064826213a9e173a6884e7da5d5884e03",
+        "c23-compat/include/__klisson_c23compat/math-ieee-bits/math.h": "68ae4908e8c0450c0aa4109a0459c7c996664053ba24e663ff5bd76b6521e6ef",
+        "c23-compat/include/__klisson_c23compat/math-iseqsig/math.h": "add59449a39c547e7b05bcd565f02bc0b56c99a92eb97e37ad7ebc5ad9851ef5",
+        "c23-compat/include/__klisson_c23compat/math-minmax/math.h": "622dd99650c86de020b58d39b2de2ad8bc49a8acca1f79d9dccb0fb89e41d6c3",
+        "c23-compat/include/__klisson_c23compat/math-narrowing/math.h": "b1bdbac94333b2dfd051686715ec45ea54159f4ae76a0cb5abeadac6130da3dd",
+        "c23-compat/include/__klisson_c23compat/math-pi/math.h": "17905966aa3cade500f165185f1fed44ac26c109c23b91c7a8a0efd1e6fba2f3",
+        "c23-compat/include/__klisson_c23compat/math-rounding/math.h": "9a36a320c748579da5f1700f8065f4da9b994b4d7df2d4e02b79d2cea0ef2fe0",
+        "c23-compat/include/__klisson_c23compat/math-version/math.h": "e54cce98962d2375f30e54aaea309b58360a420db6566fe997410bbec4755876",
+        "c23-compat/include/__klisson_c23compat/memalignment/stdlib.h": "6c38f6e96c63d323c8531064b88c2c249706282089c15a9e78bf8f17c8d53957",
+        "c23-compat/include/__klisson_c23compat/memset_explicit/string.h": "a88173fb2af427c81125cc9300244592c257685f44bbca5266f9af26c67e9b20",
+        "c23-compat/include/__klisson_c23compat/printf-c23/stdio.h": "add9ac87183d7280c2e15ed3b1392554f71f6c540e50fe96387080b1ea6e185f",
+        "c23-compat/include/__klisson_c23compat/printf-c23/wchar.h": "68276081e91623098d109f5f7bde56ea0a3d8f87c32bbb37906defead669390b",
+        "c23-compat/include/__klisson_c23compat/scanf-c23/stdio.h": "5aecfc422268e014a36083dd24b2270ed8ac00170beba78e433a96969cee4bcd",
+        "c23-compat/include/__klisson_c23compat/scanf-c23/wchar.h": "9f953a5f1dc835b378e01cb70c0cd50feccb37b5632e75912c2f472bf14905bb",
+        "c23-compat/include/__klisson_c23compat/stdint-widths/stdint.h": "f8ad69648d4f7f019e52bf2f46a303ea3f1b6573dd5c6c1b575d5a7b92cd2b9c",
+        "c23-compat/include/__klisson_c23compat/strfrom/stdlib.h": "f1c886169ade5ac1a95ec844ac283154d51e51147bbb607ff76707365274d0f7",
+        "c23-compat/include/__klisson_c23compat/string-posix-names/string.h": "2eaf5b1777d257e3e71a8d7814542c3c3ab7b57f06101c4c0081cffafbfff844",
+        "c23-compat/include/__klisson_c23compat/strtol-binary/inttypes.h": "080d552159f8fd0923a529a8bd61b5ee6f650a04d267d0c8c7242f57ab8801bc",
+        "c23-compat/include/__klisson_c23compat/strtol-binary/stdlib.h": "5dfc764cc8f893f9188ddc3fd06e9d8f09631b45003913a18a7e89ea240d19e8",
+        "c23-compat/include/__klisson_c23compat/strtol-binary/wchar.h": "d08e4f35e81f6530f4fe90e03a305f88a0687e8e97d8a6477701198dcd7b4417",
+        "c23-compat/include/__klisson_c23compat/tgmath-bit-precise/tgmath.h": "57e5741be809c0d5d479933a2d0deccf0e8acedf5ba33c2d61acbd1852f6543a",
+        "c23-compat/include/__klisson_c23compat/tgmath-c23/tgmath.h": "dd23728f96b126050c33dae77b0de219e262fe75ef511a02051251be05c56ae4",
+        "c23-compat/include/__klisson_c23compat/tgmath-conj-real/tgmath.h": "5325550ffd7269a189281791082cd6ffc60bb80dfa7c1bc8dbb9c29cebb86596",
+        "c23-compat/include/__klisson_c23compat/tgmath-version/tgmath.h": "e3f595b14e6a8fce6721982ee8c6cb45d4492f87e97245343d0376d605736373",
+        "c23-compat/include/__klisson_c23compat/time-posix-names/time.h": "862b79e7e2b0318509baf8974f1f5f92feef23cd79869b369b08ed67b7d1dbe6",
+        "c23-compat/include/__klisson_c23compat/timespec_getres/time.h": "9ffe6663531839fa3b79e771646c89b8bfbcb649a5407d278b37d060702ed817",
+        "c23-compat/include/float.h": "0f83ff671dc7024f680d3a2c7bec77c7edd4efe311e39bfef77b17340ab80e1b",
+        "c23-compat/include/inttypes.h": "90c4c561d6f69c79955b4b0b7399592d07061e6e60d9c6a246557824d819fb3b",
+        "c23-compat/include/math.h": "1e4a854e58f75073226a5d734b90689691255a8f6264a065563d0551e3d8061f",
+        "c23-compat/include/stdbit.h": "75486a0a7f61ea716e7251f0a60d721453125ee93794b9746e8f8a7541bc2246",
+        "c23-compat/include/stdint.h": "1cab16c384681d255505cbb83d35c0f0c7f5b0c53da05fb55d72221f02b94777",
+        "c23-compat/include/stdio.h": "33d8f5ab38f48043f2f1782cb76afcb0f9202d2dd73fc37b62acf669e97da096",
+        "c23-compat/include/stdlib.h": "5c9099b0f0e58e6d3965719f30331ec73c71bebc76403c7c0bc996170c49a327",
+        "c23-compat/include/string.h": "5edb19e3cc293b1b4ce4417f06e63d3e30d808cf0b445769fd9834fe7df68645",
+        "c23-compat/include/tgmath.h": "d06fcc4a94e36bd6632b78ba401e5725bc316a49bec73933655e9f58c721d70e",
+        "c23-compat/include/time.h": "40edb940328c57a3c634b0b5db3509ed0b9b3ec70dc1ef2640490e4a46871319",
+        "c23-compat/include/wchar.h": "d4f949d3faaa0e8b2820f9cb143a4fdc5a76f93ad502146a5691cc4ef6dd9c80",
+        "c23-compat/lib/libc23compat.a": "9f7520facf8c693ec8ce26934791dba47320942ca629af7213efad6cfa9c5d03"
+      }
+    }
+  ]
+}

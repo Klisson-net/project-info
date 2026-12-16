@@ -1,0 +1,6 @@
+test exit=0 1s
+check exit=0 243s
+crosscheck exit=0 40s
+accuracy exit=0 17s
+labs exit=0 21s
+build exit=0 9s

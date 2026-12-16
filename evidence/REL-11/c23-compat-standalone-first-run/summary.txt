@@ -1,0 +1,4 @@
+labs exit=0 27s
+check exit=0 262s
+crosscheck exit=0 35s
+accuracy exit=0 17s

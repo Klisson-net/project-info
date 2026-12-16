@@ -1,0 +1,8 @@
+Units, cross-check, accuracy and planted faults with musl (Alpine, arm64): success (69074 bytes)
+Planted faults (2 of 4): success (33854 bytes)
+Units and labs with the pinned wasi-libc toolchain: success (24685 bytes)
+Format, lint, types and unit tests: success (24888 bytes)
+Cross-check with glibc and accuracy with MPFR: success (41887 bytes)
+Planted faults (3 of 4): success (34087 bytes)
+Planted faults (1 of 4): success (35318 bytes)
+Planted faults (4 of 4): success (33882 bytes)

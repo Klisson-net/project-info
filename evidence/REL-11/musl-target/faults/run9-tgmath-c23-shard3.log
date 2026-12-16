@@ -1,0 +1,7 @@
+Target: aarch64-linux-musl (musl). Native reference: Alpine clang version 21.1.8, crosscheck outputs from /out/glibc-outputs
+caught  tgmath-c23: integer arguments count as float (A; 113 s)
+caught  tgmath-c23: the f narrowing macros never call the l function (B; 116 s)
+caught  tgmath-c23: the d narrowing selection with a default association (G; 132 s)
+caught  tgmath-c23: one generic argument evaluated twice (B; 117 s)
+Faults (shard 3 of 4): 4 planted in 1 units, 4 caught, 0 missed as recorded. 595 s.
+Every fault is caught, or missed as recorded.

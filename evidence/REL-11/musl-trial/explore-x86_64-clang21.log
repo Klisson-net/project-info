@@ -1,0 +1,56 @@
+compiler: Alpine clang version 21.1.8; musl: musl-1.2.6-r7; arch: x86_64
+LIBFAIL stdbit stdbit.c: /src/units/stdbit//src/stdbit.c:66:42: error: use of undeclared identifier 'UCHAR_WIDTH'    66 | KLISSON_STDBIT_DEFINE(uc, unsigned char, UCHAR_WIDTH)       |                                          ^~~~~~~~~~~ /src/units/stdbit//src/stdbit.c:66:42: error: use of undeclared identifier 'UCHAR_WIDTH'    66 | KLISSON_STDBIT_DEFINE(uc, unsigned char, UCHAR_WIDTH)       |                              
+PASS call_once c23
+PASS call_once c2y
+BUILDFAIL float-snan c23: /src/units/float-snan//test.c:18:15: error: static assertion failed due to requirement '64 == 113': binary128    18 | static_assert(LDBL_MANT_DIG == 113 && LDBL_MIN_EXP == -16381 && LDBL_MAX_EXP == 16384, "binary128");       |               ^~~~~~~~~~~~~~~~~~~~ /usr/include/bits/float.h:12:23: note: expanded from macro 'LDBL_MANT_DIG'    12 | #define LDBL_MANT_DIG 64       |                       
+BUILDFAIL float-snan c2y: /src/units/float-snan//test.c:18:15: error: static assertion failed due to requirement '64 == 113': binary128    18 | static_assert(LDBL_MANT_DIG == 113 && LDBL_MIN_EXP == -16381 && LDBL_MAX_EXP == 16384, "binary128");       |               ^~~~~~~~~~~~~~~~~~~~ /usr/include/bits/float.h:12:23: note: expanded from macro 'LDBL_MANT_DIG'    12 | #define LDBL_MANT_DIG 64       |                       
+PASS free_sized c23
+PASS free_sized c2y
+DIFF inttypes-binary c23 exit=0 differing=0 first: 
+DIFF inttypes-binary c2y exit=0 differing=0 first: 
+DIFF math-exp-log-pow c23 exit=1 differing=0 first: 
+DIFF math-exp-log-pow c2y exit=1 differing=0 first: 
+BUILDFAIL math-ieee-bits c23: /src/units/math-ieee-bits//test.c:160:17: error: magnitude of floating-point constant too small for type 'long double'; minimum is 3.64519953188247460253E-4951 [-Werror,-Wliteral-range]   160 |          llogbl(0x1p-16494L), llogb(0.0), llogb(INFINITY), llogb(NAN));       |                 ^ /src/units/math-ieee-bits//test.c:169:33: error: magnitude of floating-point constant too small for type 'lo
+BUILDFAIL math-ieee-bits c2y: /src/units/math-ieee-bits//test.c:160:17: error: magnitude of floating-point constant too small for type 'long double'; minimum is 3.64519953188247460253E-4951 [-Werror,-Wliteral-range]   160 |          llogbl(0x1p-16494L), llogb(0.0), llogb(INFINITY), llogb(NAN));       |                 ^ /src/units/math-ieee-bits//test.c:169:33: error: magnitude of floating-point constant too small for type 'lo
+DIFF math-iseqsig c23 exit=1 differing=0 first: 
+DIFF math-iseqsig c2y exit=1 differing=0 first: 
+PASS math-minmax c23
+PASS math-minmax c2y
+BUILDFAIL math-narrowing c23: /src/units/math-narrowing//test.c:98:51: error: magnitude of floating-point constant too small for type 'long double'; minimum is 3.64519953188247460253E-4951 [-Werror,-Wliteral-range]    98 |              same(ffmal(0x1p-9000L, -0x1p-9000L, -0x1p-16494L), -0.0),       |                                                   ^ 1 error generated. 
+BUILDFAIL math-narrowing c2y: /src/units/math-narrowing//test.c:98:51: error: magnitude of floating-point constant too small for type 'long double'; minimum is 3.64519953188247460253E-4951 [-Werror,-Wliteral-range]    98 |              same(ffmal(0x1p-9000L, -0x1p-9000L, -0x1p-16494L), -0.0),       |                                                   ^ 1 error generated. 
+DIFF math-pi c23 exit=1 differing=0 first: 
+DIFF math-pi c2y exit=1 differing=0 first: 
+BUILDFAIL math-rounding c23: /src/units/math-rounding//test.c:218:37: error: use of undeclared identifier 'UINT_WIDTH'   218 |   show(ufromfp(-3.0, FP_INT_UPWARD, UINT_WIDTH));       |                                     ^~~~~~~~~~ /src/units/math-rounding//test.c:223:63: error: use of undeclared identifier 'INT_WIDTH'   223 |   printf("example: %d %d\n", (int)fromfp(-2.5, FP_INT_UPWARD, INT_WIDTH),       |                   
+BUILDFAIL math-rounding c2y: /src/units/math-rounding//test.c:218:37: error: use of undeclared identifier 'UINT_WIDTH'   218 |   show(ufromfp(-3.0, FP_INT_UPWARD, UINT_WIDTH));       |                                     ^~~~~~~~~~ /src/units/math-rounding//test.c:223:63: error: use of undeclared identifier 'INT_WIDTH'   223 |   printf("example: %d %d\n", (int)fromfp(-2.5, FP_INT_UPWARD, INT_WIDTH),       |                   
+PASS math-version c23
+PASS math-version c2y
+PASS memalignment c23
+PASS memalignment c2y
+PASS memset_explicit c23
+PASS memset_explicit c2y
+BUILDFAIL printf-c23 c23: /src/units/printf-c23//test.c:222:44: error: use of undeclared identifier 'ptrdiff_t'   222 |          ~0ull, (uintmax_t)9, (size_t)10, (ptrdiff_t)11);       |                                            ^~~~~~~~~ /src/units/printf-c23//test.c:283:3: error: use of undeclared identifier 'ptrdiff_t'   283 |   ptrdiff_t nt;       |   ^~~~~~~~~ /src/units/printf-c23//test.c:285:43: error: use of undecl
+BUILDFAIL printf-c23 c2y: /src/units/printf-c23//test.c:222:44: error: use of undeclared identifier 'ptrdiff_t'   222 |          ~0ull, (uintmax_t)9, (size_t)10, (ptrdiff_t)11);       |                                            ^~~~~~~~~ /src/units/printf-c23//test.c:283:3: error: use of undeclared identifier 'ptrdiff_t'   283 |   ptrdiff_t nt;       |   ^~~~~~~~~ /src/units/printf-c23//test.c:285:43: error: use of undecl
+BUILDFAIL scanf-c23 c23: /src/units/scanf-c23//test.c:200:5: error: unknown type name 'ptrdiff_t'   200 |     ptrdiff_t t;       |     ^ 1 error generated. 
+BUILDFAIL scanf-c23 c2y: /src/units/scanf-c23//test.c:200:5: error: unknown type name 'ptrdiff_t'   200 |     ptrdiff_t t;       |     ^ 1 error generated. 
+BUILDFAIL stdbit c23: /src/units/stdbit//test.c:174:75: error: use of undeclared identifier 'UCHAR_WIDTH'   174 |   for (unsigned n = 0; n <= UCHAR_MAX; n++) CHECK_TYPE(uc, unsigned char, UCHAR_WIDTH, n);       |                                                                           ^~~~~~~~~~~ /src/units/stdbit//test.c:175:76: error: use of undeclared identifier 'USHRT_WIDTH'   175 |   for (unsigned n = 0; n <= USH
+BUILDFAIL stdbit c2y: /src/units/stdbit//test.c:174:75: error: use of undeclared identifier 'UCHAR_WIDTH'   174 |   for (unsigned n = 0; n <= UCHAR_MAX; n++) CHECK_TYPE(uc, unsigned char, UCHAR_WIDTH, n);       |                                                                           ^~~~~~~~~~~ /src/units/stdbit//test.c:175:76: error: use of undeclared identifier 'USHRT_WIDTH'   175 |   for (unsigned n = 0; n <= USH
+BUILDFAIL stdint-widths c23: /src/units/stdint-widths//test.c:37:1: error: static assertion failed due to requirement '(16) == sizeof(int) * 8': INT_FAST16_WIDTH    37 | SIGNED(int_fast16_t, INT_FAST16_WIDTH, INT_FAST16_MAX);       | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ /src/units/stdint-widths//test.c:17:17: note: expanded from macro 'SIGNED'    17 |   static_assert((width) == sizeof(type) * CHAR_BIT && (un
+BUILDFAIL stdint-widths c2y: /src/units/stdint-widths//test.c:37:1: error: static assertion failed due to requirement '(16) == sizeof(int) * 8': INT_FAST16_WIDTH    37 | SIGNED(int_fast16_t, INT_FAST16_WIDTH, INT_FAST16_MAX);       | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ /src/units/stdint-widths//test.c:17:17: note: expanded from macro 'SIGNED'    17 |   static_assert((width) == sizeof(type) * CHAR_BIT && (un
+DIFF strfrom c23 exit=0 differing=0 first: 
+DIFF strfrom c2y exit=0 differing=0 first: 
+BUILDFAIL string-posix-names c23: /src/units/string-posix-names//test.c:13:25: error: use of undeclared identifier 'strdup'; did you mean 'strndup'?    13 | static_assert(_Generic(&strdup, char *(*)(const char *): 1, default: 0), "char *strdup(const char *s)");       |                         ^~~~~~       |                         strndup /src/dist/c23-compat/include/__klisson_c23compat/string-posix-names/string.h:9:7: note: 'strn
+BUILDFAIL string-posix-names c2y: /src/units/string-posix-names//test.c:13:25: error: use of undeclared identifier 'strdup'; did you mean 'strndup'?    13 | static_assert(_Generic(&strdup, char *(*)(const char *): 1, default: 0), "char *strdup(const char *s)");       |                         ^~~~~~       |                         strndup /src/dist/c23-compat/include/__klisson_c23compat/string-posix-names/string.h:9:7: note: 'strn
+PASS strtol-binary c23
+PASS strtol-binary c2y
+BUILDFAIL tgmath-bit-precise c23: /src/units/tgmath-bit-precise//test.c:45:1: error: using complex absolute value function 'cabsf' when argument is of integer type [-Werror,-Wabsolute-value]    45 | REAL_ONE(A_ONE)       | ^ /src/units/tgmath-bit-precise//test.c:12:27: note: expanded from macro 'REAL_ONE'    12 |   X(exp) X(log) X(sqrt) X(fabs) X(cbrt) X(ceil) X(erf) X(erfc) X(exp2) X(expm1) X(floor)           \       |           
+BUILDFAIL tgmath-bit-precise c2y: /src/units/tgmath-bit-precise//test.c:45:1: error: using complex absolute value function 'cabsf' when argument is of integer type [-Werror,-Wabsolute-value]    45 | REAL_ONE(A_ONE)       | ^ /src/units/tgmath-bit-precise//test.c:12:27: note: expanded from macro 'REAL_ONE'    12 |   X(exp) X(log) X(sqrt) X(fabs) X(cbrt) X(ceil) X(erf) X(erfc) X(exp2) X(expm1) X(floor)           \       |           
+DIFF tgmath-c23 c23 exit=1 differing=0 first: 
+DIFF tgmath-c23 c2y exit=1 differing=0 first: 
+BUILDFAIL tgmath-conj-real c23: /src/units/tgmath-conj-real//test.c:67:25: error: invalid operands to binary expression ('void' and '_Complex float')    67 |     _Complex double z = conj(integers[i]), w = (conj)((double)integers[i]);       |                         ^~~~~~~~~~~~~~~~~ /usr/include/tgmath.h:220:25: note: expanded from macro 'conj'   220 | #define conj(x)         __tg_complex(conj, (x))       |                      
+BUILDFAIL tgmath-conj-real c2y: /src/units/tgmath-conj-real//test.c:67:25: error: invalid operands to binary expression ('void' and '_Complex float')    67 |     _Complex double z = conj(integers[i]), w = (conj)((double)integers[i]);       |                         ^~~~~~~~~~~~~~~~~ /usr/include/tgmath.h:220:25: note: expanded from macro 'conj'   220 | #define conj(x)         __tg_complex(conj, (x))       |                      
+PASS tgmath-version c23
+PASS tgmath-version c2y
+PASS time-posix-names c23
+PASS time-posix-names c2y
+PASS timespec_getres c23
+PASS timespec_getres c2y

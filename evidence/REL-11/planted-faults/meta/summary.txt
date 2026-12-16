@@ -1,0 +1,9 @@
+1-uncaught-without-note exit=1
+2-caught-with-note exit=1
+3a-shard-1-of-2 exit=0
+3b-shard-2-of-2 exit=0
+4-no-native-unseen exit=0
+5a-bad-shard exit=2
+5b-unknown-unit exit=2
+5c-no-native-compiler exit=2
+6-all exit=0

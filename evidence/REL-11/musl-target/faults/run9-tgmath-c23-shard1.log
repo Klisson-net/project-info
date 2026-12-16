@@ -1,0 +1,7 @@
+Target: aarch64-linux-musl (musl). Native reference: Alpine clang version 21.1.8, crosscheck outputs from /out/glibc-outputs
+caught  tgmath-c23: fromfpx calls fromfp (H; 122 s)
+caught  tgmath-c23: two generic arguments passed in the wrong order (B; 117 s)
+caught  tgmath-c23: arguments passed without the explicit conversion (A; 121 s)
+caught  tgmath-c23: fmaximum_mag calls fmaximum_mag_num (B; 119 s)
+Faults (shard 1 of 4): 4 planted in 1 units, 4 caught, 0 missed as recorded. 597 s.
+Every fault is caught, or missed as recorded.

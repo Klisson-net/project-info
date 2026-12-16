@@ -1,0 +1,7 @@
+Target: aarch64-linux-musl (musl). Native reference: Alpine clang version 21.1.8, crosscheck outputs from /out/glibc-outputs
+caught  tgmath-c23: ufromfpx calls ufromfp (H; 124 s)
+caught  tgmath-c23: long double selects the double function (A; 113 s)
+caught  tgmath-c23: complex arguments accepted (G; 130 s)
+caught  tgmath-c23: sinpi calls cospi (B; 118 s)
+Faults (shard 2 of 4): 4 planted in 1 units, 4 caught, 0 missed as recorded. 601 s.
+Every fault is caught, or missed as recorded.

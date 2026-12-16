@@ -1,0 +1,729 @@
+﻿2026-12-16T00:05:13.2022501Z Current runner version: '2.338.2'
+2026-12-16T00:05:13.2052492Z ##[group]Runner Image Provisioner
+2026-12-16T00:05:13.2053514Z Hosted Compute Agent
+2026-12-16T00:05:13.2054129Z Version: 20261207.648
+2026-12-16T00:05:13.2054881Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-16T00:05:13.2055688Z Build Date: 2026-12-07T12:11:09Z
+2026-12-16T00:05:13.2056410Z Worker ID: {434b6df2-713e-422e-adaa-f207b047b34a}
+2026-12-16T00:05:13.2057301Z Region: westcentralus
+2026-12-16T00:05:13.2058471Z Cloud: Azure
+2026-12-16T00:05:13.2059137Z ##[endgroup]
+2026-12-16T00:05:13.2061592Z ##[group]Operating System
+2026-12-16T00:05:13.2062276Z Ubuntu
+2026-12-16T00:05:13.2063069Z 24.04.5
+2026-12-16T00:05:13.2063611Z LTS
+2026-12-16T00:05:13.2064209Z ##[endgroup]
+2026-12-16T00:05:13.2064820Z ##[group]Runner Image
+2026-12-16T00:05:13.2065466Z Image: ubuntu-24.04-arm
+2026-12-16T00:05:13.2066225Z Version: 20261207.207.1
+2026-12-16T00:05:13.2067613Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24-arm64/20261207.207/images/ubuntu/Ubuntu2404-Arm64-Readme.md
+2026-12-16T00:05:13.2069350Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24-arm64%2F20261207.207
+2026-12-16T00:05:13.2070613Z ##[endgroup]
+2026-12-16T00:05:13.2071953Z ##[group]GITHUB_TOKEN Permissions
+2026-12-16T00:05:13.2074868Z Contents: read
+2026-12-16T00:05:13.2075637Z Metadata: read
+2026-12-16T00:05:13.2076211Z ##[endgroup]
+2026-12-16T00:05:13.2079060Z Secret source: Actions
+2026-12-16T00:05:13.2080386Z Cache mode: write
+2026-12-16T00:05:13.2081366Z Prepare workflow directory
+2026-12-16T00:05:13.2501332Z Prepare all required actions
+2026-12-16T00:05:13.2579409Z Getting action download info
+2026-12-16T00:05:13.5345140Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-16T00:05:13.7101269Z Download action repository 'pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115' (SHA:73e46992e05b19abd31f2f3c20e0e7370d762115)
+2026-12-16T00:05:14.1146291Z Download action repository 'actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce' (SHA:8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce)
+2026-12-16T00:05:14.7902006Z Complete job name: Units, cross-check, accuracy and planted faults with musl (Alpine, arm64)
+2026-12-16T00:05:14.9051795Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-16T00:05:14.9053544Z with:
+2026-12-16T00:05:14.9054215Z   persist-credentials: false
+2026-12-16T00:05:14.9055178Z   repository: S-L-A-K-E-R/C23_compat
+2026-12-16T00:05:14.9060032Z   token: ***
+2026-12-16T00:05:14.9061232Z   ssh-strict: true
+2026-12-16T00:05:14.9061869Z   ssh-user: git
+2026-12-16T00:05:14.9062468Z   clean: true
+2026-12-16T00:05:14.9063218Z   sparse-checkout-cone-mode: true
+2026-12-16T00:05:14.9063947Z   fetch-depth: 1
+2026-12-16T00:05:14.9064616Z   fetch-tags: false
+2026-12-16T00:05:14.9065426Z   show-progress: true
+2026-12-16T00:05:14.9066052Z   lfs: false
+2026-12-16T00:05:14.9066738Z   submodules: false
+2026-12-16T00:05:14.9067527Z   set-safe-directory: true
+2026-12-16T00:05:14.9068278Z   allow-unsafe-pr-checkout: false
+2026-12-16T00:05:14.9069607Z ##[endgroup]
+2026-12-16T00:05:15.0086806Z Syncing repository: S-L-A-K-E-R/C23_compat
+2026-12-16T00:05:15.0089683Z ##[group]Getting Git version info
+2026-12-16T00:05:15.0091280Z Working directory is '/home/runner/work/C23_compat/C23_compat'
+2026-12-16T00:05:15.0092746Z [command]/usr/bin/git version
+2026-12-16T00:05:15.0158978Z git version 2.56.1
+2026-12-16T00:05:15.0182938Z ##[endgroup]
+2026-12-16T00:05:15.0190921Z Temporarily overriding HOME='/home/runner/work/_temp/202aea51-016c-4e4f-b620-fdd1efd297af' before making global git config changes
+2026-12-16T00:05:15.0193032Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-16T00:05:15.0196724Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/C23_compat/C23_compat
+2026-12-16T00:05:15.0269033Z Deleting the contents of '/home/runner/work/C23_compat/C23_compat'
+2026-12-16T00:05:15.0272586Z ##[group]Determining repository object format
+2026-12-16T00:05:15.0273881Z Detected SHA-256 repository object format
+2026-12-16T00:05:15.0275738Z ##[endgroup]
+2026-12-16T00:05:15.0282764Z ##[group]Initializing the repository
+2026-12-16T00:05:15.0284376Z [command]/usr/bin/git init --object-format=sha256 /home/runner/work/C23_compat/C23_compat
+2026-12-16T00:05:15.0397519Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-16T00:05:15.0399615Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-16T00:05:15.0401478Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-16T00:05:15.0402971Z hint: call:
+2026-12-16T00:05:15.0403924Z hint:
+2026-12-16T00:05:15.0405000Z hint: 	git config --global init.defaultBranch <name>
+2026-12-16T00:05:15.0406292Z hint:
+2026-12-16T00:05:15.0407443Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-16T00:05:15.0408982Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-16T00:05:15.0410529Z hint:
+2026-12-16T00:05:15.0411549Z hint: 	git branch -m <name>
+2026-12-16T00:05:15.0412761Z hint:
+2026-12-16T00:05:15.0413922Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-16T00:05:15.0415845Z Initialized empty Git repository in /home/runner/work/C23_compat/C23_compat/.git/
+2026-12-16T00:05:15.0419064Z [command]/usr/bin/git remote add origin https://github.com/S-L-A-K-E-R/C23_compat
+2026-12-16T00:05:15.0466974Z ##[endgroup]
+2026-12-16T00:05:15.0468429Z ##[group]Disabling automatic garbage collection
+2026-12-16T00:05:15.0470419Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-16T00:05:15.0512669Z ##[endgroup]
+2026-12-16T00:05:15.0514038Z ##[group]Setting up auth
+2026-12-16T00:05:15.0514802Z Removing SSH command configuration
+2026-12-16T00:05:15.0515950Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-16T00:05:15.0554239Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-16T00:05:15.0998711Z Removing HTTP extra header
+2026-12-16T00:05:15.1004535Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-16T00:05:15.1040847Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-16T00:05:15.1305744Z Removing includeIf entries pointing to credentials config files
+2026-12-16T00:05:15.1310591Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-16T00:05:15.1353001Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-16T00:05:15.1617558Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-f9eb5da0-cac9-45bf-ac31-129fc254922d.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-16T00:05:15.1666313Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/C23_compat/C23_compat/.git.path /home/runner/work/_temp/git-credentials-f9eb5da0-cac9-45bf-ac31-129fc254922d.config
+2026-12-16T00:05:15.1708535Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/C23_compat/C23_compat/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-f9eb5da0-cac9-45bf-ac31-129fc254922d.config
+2026-12-16T00:05:15.1753020Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-f9eb5da0-cac9-45bf-ac31-129fc254922d.config
+2026-12-16T00:05:15.1795084Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-f9eb5da0-cac9-45bf-ac31-129fc254922d.config
+2026-12-16T00:05:15.1835720Z ##[endgroup]
+2026-12-16T00:05:15.1836891Z ##[group]Fetching the repository
+2026-12-16T00:05:15.1842234Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +dfc49ed866a4e17d06a153f16b138ed9546609bf2aa2fbcbec07e601e1f6a3db:refs/remotes/pull/2/merge
+2026-12-16T00:05:15.7446029Z From https://github.com/S-L-A-K-E-R/C23_compat
+2026-12-16T00:05:15.7447126Z  * [new ref]         dfc49ed866a4e17d06a153f16b138ed9546609bf2aa2fbcbec07e601e1f6a3db -> pull/2/merge
+2026-12-16T00:05:15.7450293Z ##[endgroup]
+2026-12-16T00:05:15.7451117Z ##[group]Determining the checkout info
+2026-12-16T00:05:15.7456788Z ##[endgroup]
+2026-12-16T00:05:15.7457485Z [command]/usr/bin/git sparse-checkout disable
+2026-12-16T00:05:15.7522264Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-16T00:05:15.7566032Z ##[group]Checking out the ref
+2026-12-16T00:05:15.7568708Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/2/merge
+2026-12-16T00:05:15.7782181Z Note: switching to 'refs/remotes/pull/2/merge'.
+2026-12-16T00:05:15.7783361Z 
+2026-12-16T00:05:15.7791657Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-16T00:05:15.7793396Z changes and commit them, and you can discard any commits you make in this
+2026-12-16T00:05:15.7794265Z state without impacting any branches by switching back to a branch.
+2026-12-16T00:05:15.7794760Z 
+2026-12-16T00:05:15.7795106Z If you want to create a new branch to retain commits you create, you may
+2026-12-16T00:05:15.7795907Z do so (now or later) by using -c with the switch command. Example:
+2026-12-16T00:05:15.7796371Z 
+2026-12-16T00:05:15.7796585Z   git switch -c <new-branch-name>
+2026-12-16T00:05:15.7796912Z 
+2026-12-16T00:05:15.7797125Z Or undo this operation with:
+2026-12-16T00:05:15.7797433Z 
+2026-12-16T00:05:15.7797619Z   git switch -
+2026-12-16T00:05:15.7797861Z 
+2026-12-16T00:05:15.7798246Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-16T00:05:15.7798818Z 
+2026-12-16T00:05:15.7799688Z HEAD is now at dfc49ed Merge 9ce2d1fd325dcf14f1b4501b48ef504fdce777c4087cf4742908878be5711cba into bf9ad944ec10f8501f1d0606eeaed69c926cd71c83b36b4ef6044dc05f491139
+2026-12-16T00:05:15.7802288Z ##[endgroup]
+2026-12-16T00:05:15.7838012Z [command]/usr/bin/git log -1 --format=%H
+2026-12-16T00:05:15.7870301Z dfc49ed866a4e17d06a153f16b138ed9546609bf2aa2fbcbec07e601e1f6a3db
+2026-12-16T00:05:15.7879432Z ##[group]Removing auth
+2026-12-16T00:05:15.7879986Z Removing SSH command configuration
+2026-12-16T00:05:15.7884099Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-16T00:05:15.7920511Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-16T00:05:15.8173213Z Removing HTTP extra header
+2026-12-16T00:05:15.8176672Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-16T00:05:15.8212233Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-16T00:05:15.8450647Z Removing includeIf entries pointing to credentials config files
+2026-12-16T00:05:15.8452558Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-16T00:05:15.8481356Z includeif.gitdir:/home/runner/work/C23_compat/C23_compat/.git.path
+2026-12-16T00:05:15.8482409Z includeif.gitdir:/home/runner/work/C23_compat/C23_compat/.git/worktrees/*.path
+2026-12-16T00:05:15.8483207Z includeif.gitdir:/github/workspace/.git.path
+2026-12-16T00:05:15.8483886Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-16T00:05:15.8490842Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/C23_compat/C23_compat/.git.path
+2026-12-16T00:05:15.8519368Z /home/runner/work/_temp/git-credentials-f9eb5da0-cac9-45bf-ac31-129fc254922d.config
+2026-12-16T00:05:15.8531965Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/C23_compat/C23_compat/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-f9eb5da0\-cac9\-45bf\-ac31\-129fc254922d\.config
+2026-12-16T00:05:15.8575134Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/C23_compat/C23_compat/.git/worktrees/*.path
+2026-12-16T00:05:15.8603297Z /home/runner/work/_temp/git-credentials-f9eb5da0-cac9-45bf-ac31-129fc254922d.config
+2026-12-16T00:05:15.8612179Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/C23_compat/C23_compat/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-f9eb5da0\-cac9\-45bf\-ac31\-129fc254922d\.config
+2026-12-16T00:05:15.8654316Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-16T00:05:15.8685610Z /github/runner_temp/git-credentials-f9eb5da0-cac9-45bf-ac31-129fc254922d.config
+2026-12-16T00:05:15.8692759Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-f9eb5da0\-cac9\-45bf\-ac31\-129fc254922d\.config
+2026-12-16T00:05:15.8736635Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-16T00:05:15.8766274Z /github/runner_temp/git-credentials-f9eb5da0-cac9-45bf-ac31-129fc254922d.config
+2026-12-16T00:05:15.8775541Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-f9eb5da0\-cac9\-45bf\-ac31\-129fc254922d\.config
+2026-12-16T00:05:15.8842216Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-16T00:05:15.9085659Z Removing credentials config '/home/runner/work/_temp/git-credentials-f9eb5da0-cac9-45bf-ac31-129fc254922d.config'
+2026-12-16T00:05:15.9093270Z ##[endgroup]
+2026-12-16T00:05:15.9416726Z ##[group]Run pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+2026-12-16T00:05:15.9417599Z with:
+2026-12-16T00:05:15.9418005Z   dest: ~/setup-pnpm
+2026-12-16T00:05:15.9418453Z   run_install: null
+2026-12-16T00:05:15.9418880Z   cache: false
+2026-12-16T00:05:15.9419333Z   cache_dependency_path: pnpm-lock.yaml
+2026-12-16T00:05:15.9419939Z   package_json_file: package.json
+2026-12-16T00:05:15.9420810Z   standalone: false
+2026-12-16T00:05:15.9421253Z ##[endgroup]
+2026-12-16T00:05:16.0813458Z ##[group]Running self-installer...
+2026-12-16T00:05:18.1234626Z 
+2026-12-16T00:05:18.1235822Z added 2 packages, and audited 3 packages in 2s
+2026-12-16T00:05:18.1239320Z 
+2026-12-16T00:05:18.1239504Z found 0 vulnerabilities
+2026-12-16T00:05:18.1597705Z Checking for updates...
+2026-12-16T00:05:18.3826435Z Switching pnpm from v12.17.0 to v12.26.0...
+2026-12-16T00:05:19.5111513Z .../global/v11/966-18f19326640080e8-0    | Progress: resolved 1, reused 0, downloaded 0, added 0
+2026-12-16T00:05:19.5176250Z Downloading @pnpm/exe.linux-arm64@12.26.0: 0.00 B/24.79 MB
+2026-12-16T00:05:19.7700627Z Packages are copied from the content-addressable store to the virtual store.
+2026-12-16T00:05:19.7706054Z   Content-addressable store is at: /home/runner/setup-pnpm/node_modules/.bin/store/v11
+2026-12-16T00:05:19.7707272Z   Virtual store is at:             node_modules/.bin/global/v11/966-18f19326640080e8-0/node_modules/.pnpm
+2026-12-16T00:05:19.8309745Z .../global/v11/966-18f19326640080e8-0    | Progress: resolved 2, reused 0, downloaded 2, added 2, done
+2026-12-16T00:05:20.1737464Z Successfully updated pnpm to v12.26.0
+2026-12-16T00:05:20.1788788Z ##[endgroup]
+2026-12-16T00:05:20.1803270Z Installation Completed!
+2026-12-16T00:05:20.2176147Z ##[group]Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+2026-12-16T00:05:20.2176600Z with:
+2026-12-16T00:05:20.2176788Z   node-version-file: .nvmrc
+2026-12-16T00:05:20.2176996Z   cache: pnpm
+2026-12-16T00:05:20.2177604Z   check-latest: false
+2026-12-16T00:05:20.2177800Z   allow-alpha: false
+2026-12-16T00:05:20.2180831Z   token: ***
+2026-12-16T00:05:20.2181054Z   package-manager-cache: true
+2026-12-16T00:05:20.2181273Z env:
+2026-12-16T00:05:20.2181510Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-16T00:05:20.2181786Z ##[endgroup]
+2026-12-16T00:05:20.3328602Z Node version file is not JSON file
+2026-12-16T00:05:20.3332808Z Node version file is not TOML file
+2026-12-16T00:05:20.3333623Z Resolved .nvmrc as 26.14.0
+2026-12-16T00:05:20.3360378Z Found in cache @ /opt/hostedtoolcache/node/26.14.0/arm64
+2026-12-16T00:05:21.3149091Z ##[group]Environment details
+2026-12-16T00:05:23.0223562Z node: v26.14.0
+2026-12-16T00:05:23.0223857Z npm: 11.21.3
+2026-12-16T00:05:23.0224114Z yarn: 1.22.22
+2026-12-16T00:05:23.0224638Z ##[endgroup]
+2026-12-16T00:05:23.0246932Z [command]/home/runner/setup-pnpm/node_modules/.bin/bin/pnpm store path --silent
+2026-12-16T00:05:23.0422766Z /home/runner/setup-pnpm/node_modules/.bin/store/v11
+2026-12-16T00:05:23.2385385Z Cache hit for: node-cache-Linux-arm64-pnpm-13709676d856549db1ed3fe88ab032eae54a89775a9ef572558a89bd024de369
+2026-12-16T00:05:24.4681802Z Received 62914560 of 75167197 (83.7%), 60.0 MBs/sec
+2026-12-16T00:05:24.5506808Z Received 75167197 of 75167197 (100.0%), 66.1 MBs/sec
+2026-12-16T00:05:24.5508012Z Cache Size: ~72 MB (75167197 B)
+2026-12-16T00:05:24.5605099Z [command]/usr/bin/tar -xf /home/runner/work/_temp/753377d6-1f44-4b7a-b3e1-3170543cc65e/cache.tzst -P -C /home/runner/work/C23_compat/C23_compat --use-compress-program unzstd
+2026-12-16T00:05:24.8696016Z Cache restored successfully
+2026-12-16T00:05:24.8733745Z Cache restored from key: node-cache-Linux-arm64-pnpm-13709676d856549db1ed3fe88ab032eae54a89775a9ef572558a89bd024de369
+2026-12-16T00:05:24.8885559Z ##[group]Run pnpm install --frozen-lockfile
+2026-12-16T00:05:24.8886017Z [36;1mpnpm install --frozen-lockfile[0m
+2026-12-16T00:05:24.8959755Z shell: /usr/bin/bash -e {0}
+2026-12-16T00:05:24.8960034Z env:
+2026-12-16T00:05:24.8960715Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-16T00:05:24.8961002Z ##[endgroup]
+2026-12-16T00:05:24.9549280Z Progress: resolved 1, reused 0, downloaded 0, added 0
+2026-12-16T00:05:24.9616756Z Packages are hard linked from the content-addressable store to the virtual store.
+2026-12-16T00:05:24.9617421Z   Content-addressable store is at: /home/runner/setup-pnpm/node_modules/.bin/store/v11
+2026-12-16T00:05:24.9617905Z   Virtual store is at:             node_modules/.pnpm
+2026-12-16T00:05:25.7658369Z Progress: resolved 132, reused 132, downloaded 0, added 132, done
+2026-12-16T00:05:25.7658809Z Packages: +132 (100% reused)
+2026-12-16T00:05:25.7659209Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+2026-12-16T00:05:25.8589727Z 
+2026-12-16T00:05:25.8591108Z ✓ Lockfile passes supply-chain policies
+2026-12-16T00:05:25.8592062Z · Lockfile is up to date, resolution step is skipped
+2026-12-16T00:05:25.8593836Z 
+2026-12-16T00:05:25.8601222Z Done in 937ms using pnpm v12.26.0
+2026-12-16T00:05:25.8742078Z ##[group]Run sudo apt-get update && sudo apt-get install --yes --no-install-recommends clang
+2026-12-16T00:05:25.8742773Z [36;1msudo apt-get update && sudo apt-get install --yes --no-install-recommends clang[0m
+2026-12-16T00:05:25.8776169Z shell: /usr/bin/bash -e {0}
+2026-12-16T00:05:25.8776487Z env:
+2026-12-16T00:05:25.8776799Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-16T00:05:25.8777092Z ##[endgroup]
+2026-12-16T00:05:25.9811761Z Get:1 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+2026-12-16T00:05:26.0467687Z Get:2 https://packages.microsoft.com/ubuntu/24.04/prod noble/main armhf Packages [12.7 kB]
+2026-12-16T00:05:26.0575417Z Get:3 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [887 kB]
+2026-12-16T00:05:26.0665856Z Get:4 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [965 kB]
+2026-12-16T00:05:26.1725022Z Hit:5 http://ports.ubuntu.com/ubuntu-ports noble InRelease
+2026-12-16T00:05:26.2228572Z Get:6 http://ports.ubuntu.com/ubuntu-ports noble-updates InRelease [126 kB]
+2026-12-16T00:05:26.4394540Z Get:7 http://ports.ubuntu.com/ubuntu-ports noble-backports InRelease [126 kB]
+2026-12-16T00:05:26.5279773Z Get:8 http://ports.ubuntu.com/ubuntu-ports noble-security InRelease [126 kB]
+2026-12-16T00:05:26.6074151Z Get:9 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 Packages [1620 kB]
+2026-12-16T00:05:26.8333797Z Get:10 http://ports.ubuntu.com/ubuntu-ports noble-updates/main Translation-en [329 kB]
+2026-12-16T00:05:26.8904210Z Get:11 http://ports.ubuntu.com/ubuntu-ports noble-updates/universe arm64 Packages [1824 kB]
+2026-12-16T00:05:26.9808770Z Get:12 http://ports.ubuntu.com/ubuntu-ports noble-updates/universe Translation-en [363 kB]
+2026-12-16T00:05:27.0367263Z Get:13 http://ports.ubuntu.com/ubuntu-ports noble-updates/multiverse arm64 Packages [95.0 kB]
+2026-12-16T00:05:27.0876036Z Get:14 http://ports.ubuntu.com/ubuntu-ports noble-updates/multiverse Translation-en [14.9 kB]
+2026-12-16T00:05:27.1380560Z Get:15 http://ports.ubuntu.com/ubuntu-ports noble-backports/universe arm64 Packages [31.3 kB]
+2026-12-16T00:05:27.1887824Z Get:16 http://ports.ubuntu.com/ubuntu-ports noble-security/main arm64 Packages [1391 kB]
+2026-12-16T00:05:27.2621044Z Get:17 http://ports.ubuntu.com/ubuntu-ports noble-security/main Translation-en [260 kB]
+2026-12-16T00:05:27.3161035Z Get:18 http://ports.ubuntu.com/ubuntu-ports noble-security/universe arm64 Packages [1389 kB]
+2026-12-16T00:05:27.4796418Z Get:19 http://ports.ubuntu.com/ubuntu-ports noble-security/universe Translation-en [274 kB]
+2026-12-16T00:05:27.5336349Z Get:20 http://ports.ubuntu.com/ubuntu-ports noble-security/restricted arm64 Packages [3001 kB]
+2026-12-16T00:05:27.6352713Z Get:21 http://ports.ubuntu.com/ubuntu-ports noble-security/restricted Translation-en [451 kB]
+2026-12-16T00:05:27.6880675Z Get:22 http://ports.ubuntu.com/ubuntu-ports noble-security/multiverse arm64 Packages [99.6 kB]
+2026-12-16T00:05:27.7391037Z Get:23 http://ports.ubuntu.com/ubuntu-ports noble-security/multiverse Translation-en [13.5 kB]
+2026-12-16T00:05:32.3624477Z Fetched 13.4 MB in 2s (6957 kB/s)
+2026-12-16T00:05:34.4479101Z Reading package lists...
+2026-12-16T00:05:34.4833297Z Reading package lists...
+2026-12-16T00:05:34.9214214Z Building dependency tree...
+2026-12-16T00:05:34.9224926Z Reading state information...
+2026-12-16T00:05:35.3351031Z The following NEW packages will be installed:
+2026-12-16T00:05:35.3361057Z   clang
+2026-12-16T00:05:35.5897316Z 0 upgraded, 1 newly installed, 0 to remove and 107 not upgraded.
+2026-12-16T00:05:35.5897762Z Need to get 5854 B of archives.
+2026-12-16T00:05:35.5898163Z After this operation, 20.5 kB of additional disk space will be used.
+2026-12-16T00:05:35.5898827Z Get:1 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 clang arm64 1:18.0-59~exp2 [5854 B]
+2026-12-16T00:05:35.8834534Z Fetched 5854 B in 0s (24.5 kB/s)
+2026-12-16T00:05:35.9105399Z Selecting previously unselected package clang.
+2026-12-16T00:05:35.9359248Z (Reading database ... 
+2026-12-16T00:05:35.9359600Z (Reading database ... 5%
+2026-12-16T00:05:35.9359846Z (Reading database ... 10%
+2026-12-16T00:05:35.9360079Z (Reading database ... 15%
+2026-12-16T00:05:35.9360556Z (Reading database ... 20%
+2026-12-16T00:05:35.9360801Z (Reading database ... 25%
+2026-12-16T00:05:35.9361040Z (Reading database ... 30%
+2026-12-16T00:05:35.9361268Z (Reading database ... 35%
+2026-12-16T00:05:35.9361494Z (Reading database ... 40%
+2026-12-16T00:05:35.9361725Z (Reading database ... 45%
+2026-12-16T00:05:35.9362288Z (Reading database ... 50%
+2026-12-16T00:05:35.9519621Z (Reading database ... 55%
+2026-12-16T00:05:36.1369049Z (Reading database ... 60%
+2026-12-16T00:05:36.3240989Z (Reading database ... 65%
+2026-12-16T00:05:36.4877281Z (Reading database ... 70%
+2026-12-16T00:05:36.6845492Z (Reading database ... 75%
+2026-12-16T00:05:36.7834868Z (Reading database ... 80%
+2026-12-16T00:05:37.0293751Z (Reading database ... 85%
+2026-12-16T00:05:37.1766637Z (Reading database ... 90%
+2026-12-16T00:05:37.3753747Z (Reading database ... 95%
+2026-12-16T00:05:37.3754085Z (Reading database ... 100%
+2026-12-16T00:05:37.3754856Z (Reading database ... 219999 files and directories currently installed.)
+2026-12-16T00:05:37.3805610Z Preparing to unpack .../clang_1%3a18.0-59~exp2_arm64.deb ...
+2026-12-16T00:05:37.3894107Z Unpacking clang (1:18.0-59~exp2) ...
+2026-12-16T00:05:37.4336033Z Setting up clang (1:18.0-59~exp2) ...
+2026-12-16T00:05:37.4583467Z Processing triggers for man-db (2.12.0-4build2) ...
+2026-12-16T00:05:37.4612762Z Not building database; man-db/auto-update is not 'true'.
+2026-12-16T00:05:40.0569441Z 
+2026-12-16T00:05:40.0570336Z Running kernel seems to be up-to-date.
+2026-12-16T00:05:40.0570623Z 
+2026-12-16T00:05:40.0570779Z No services need to be restarted.
+2026-12-16T00:05:40.0570947Z 
+2026-12-16T00:05:40.0571093Z No containers need to be restarted.
+2026-12-16T00:05:40.0571263Z 
+2026-12-16T00:05:40.0571435Z No user sessions are running outdated binaries.
+2026-12-16T00:05:40.0571673Z 
+2026-12-16T00:05:40.0571957Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-16T00:05:41.8049376Z ##[group]Run pnpm crosscheck --save-native glibc-outputs
+2026-12-16T00:05:41.8049818Z [36;1mpnpm crosscheck --save-native glibc-outputs[0m
+2026-12-16T00:05:41.8078545Z shell: /usr/bin/bash -e {0}
+2026-12-16T00:05:41.8078777Z env:
+2026-12-16T00:05:41.8079000Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-16T00:05:41.8079279Z ##[endgroup]
+2026-12-16T00:05:41.8285955Z $ node scripts/crosscheck.ts --save-native glibc-outputs
+2026-12-16T00:05:42.3327987Z Native reference: Ubuntu clang version 18.1.3 (1ubuntu1), glibc 2.39
+2026-12-16T00:05:48.4286116Z Native outputs saved in glibc-outputs.
+2026-12-16T00:05:48.4554447Z ##[group]Run docker build --tag c23-musl - < .github/musl.Dockerfile
+2026-12-16T00:05:48.4554963Z [36;1mdocker build --tag c23-musl - < .github/musl.Dockerfile[0m
+2026-12-16T00:05:48.4584495Z shell: /usr/bin/bash -e {0}
+2026-12-16T00:05:48.4584759Z env:
+2026-12-16T00:05:48.4584988Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-16T00:05:48.4585275Z ##[endgroup]
+2026-12-16T00:05:48.9905143Z #0 building with "default" instance using docker driver
+2026-12-16T00:05:48.9905838Z 
+2026-12-16T00:05:48.9906236Z #1 [internal] load build definition from Dockerfile
+2026-12-16T00:05:48.9907006Z #1 transferring dockerfile: 577B done
+2026-12-16T00:05:48.9907414Z #1 DONE 0.0s
+2026-12-16T00:05:48.9907524Z 
+2026-12-16T00:05:48.9908065Z #2 [internal] load metadata for docker.io/library/alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+2026-12-16T00:05:49.1592352Z #2 ...
+2026-12-16T00:05:49.1592511Z 
+2026-12-16T00:05:49.1592860Z #3 [auth] library/alpine:pull token for registry-1.docker.io
+2026-12-16T00:05:49.1593188Z #3 DONE 0.0s
+2026-12-16T00:05:49.3093612Z 
+2026-12-16T00:05:49.3094759Z #2 [internal] load metadata for docker.io/library/alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+2026-12-16T00:05:49.6222440Z #2 DONE 0.8s
+2026-12-16T00:05:49.7421114Z 
+2026-12-16T00:05:49.7421697Z #4 [internal] load .dockerignore
+2026-12-16T00:05:49.7422069Z #4 transferring context: 2B done
+2026-12-16T00:05:49.7422302Z #4 DONE 0.0s
+2026-12-16T00:05:49.7422404Z 
+2026-12-16T00:05:49.7422853Z #5 [1/2] FROM docker.io/library/alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+2026-12-16T00:05:49.7423708Z #5 resolve docker.io/library/alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc done
+2026-12-16T00:05:49.7424469Z #5 sha256:1c3ba173e3fb1617630b113a9388a568220cb505b52e5b356d637105925ea999 627B / 627B done
+2026-12-16T00:05:49.7425189Z #5 sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39 0B / 4.21MB 0.1s
+2026-12-16T00:05:49.7425885Z #5 sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc 9.22kB / 9.22kB done
+2026-12-16T00:05:49.7426584Z #5 sha256:ca854714302d4ae20c984954864dd1e314230ddbf2164d78300429d975f9c306 1.02kB / 1.02kB done
+2026-12-16T00:05:49.8428439Z #5 sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39 4.21MB / 4.21MB 0.2s
+2026-12-16T00:05:49.9444122Z #5 sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39 4.21MB / 4.21MB 0.2s done
+2026-12-16T00:05:49.9445561Z #5 extracting sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39 0.1s done
+2026-12-16T00:05:49.9446053Z #5 DONE 0.3s
+2026-12-16T00:05:50.0961206Z 
+2026-12-16T00:05:50.0962370Z #6 [2/2] RUN apk add --no-cache clang21 musl-dev binutils gcc nodejs mpfr-dev gmp-dev
+2026-12-16T00:05:50.7037792Z #6 0.757 ( 1/41) Installing libgcc (15.2.0-r9)
+2026-12-16T00:05:50.8730491Z #6 0.778 ( 2/41) Installing jansson (2.15.1-r0)
+2026-12-16T00:05:50.8730992Z #6 0.800 ( 3/41) Installing libstdc++ (15.2.0-r9)
+2026-12-16T00:05:50.8731356Z #6 0.830 ( 4/41) Installing zstd-libs (1.6.0-r1)
+2026-12-16T00:05:50.8731707Z #6 0.852 ( 5/41) Installing binutils (2.45.1-r1)
+2026-12-16T00:05:50.8732084Z #6 0.927 ( 6/41) Installing clang21-headers (21.1.8-r3)
+2026-12-16T00:05:50.9939905Z #6 0.981 ( 7/41) Installing libffi (3.8.3-r0)
+2026-12-16T00:05:50.9941078Z #6 1.000 ( 8/41) Installing xz-libs (5.8.5-r0)
+2026-12-16T00:05:50.9941482Z #6 1.021 ( 9/41) Installing libxml2 (2.13.9-r5)
+2026-12-16T00:05:50.9941857Z #6 1.048 (10/41) Installing llvm21-libs (21.1.8-r1)
+2026-12-16T00:05:52.2538176Z #6 2.308 (11/41) Installing clang21-libs (21.1.8-r3)
+2026-12-16T00:05:53.0937148Z #6 3.148 (12/41) Installing fortify-headers (3.0.2-r0)
+2026-12-16T00:05:53.2629012Z #6 3.167 (13/41) Installing libgcc-static (15.2.0-r9)
+2026-12-16T00:05:53.2629465Z #6 3.206 (14/41) Installing libstdc++-dev (15.2.0-r9)
+2026-12-16T00:05:53.2630687Z #6 3.317 (15/41) Installing llvm21-linker-tools (21.1.8-r1)
+2026-12-16T00:05:53.4003198Z #6 3.455 (16/41) Installing musl-dev (1.2.6-r7)
+2026-12-16T00:05:53.5093755Z #6 3.514 (17/41) Installing clang21 (21.1.8-r3)
+2026-12-16T00:05:53.5094180Z #6 3.542 (18/41) Installing libgomp (15.2.0-r9)
+2026-12-16T00:05:53.6252113Z #6 3.564 (19/41) Installing libatomic (15.2.0-r9)
+2026-12-16T00:05:53.6252540Z #6 3.583 (20/41) Installing gmp (6.3.0-r4)
+2026-12-16T00:05:53.6252868Z #6 3.606 (21/41) Installing isl26 (0.26-r2)
+2026-12-16T00:05:53.6253189Z #6 3.635 (22/41) Installing mpfr4 (4.2.2-r0)
+2026-12-16T00:05:53.6253506Z #6 3.658 (23/41) Installing mpc1 (1.3.1-r1)
+2026-12-16T00:05:53.6253817Z #6 3.679 (24/41) Installing gcc (15.2.0-r9)
+2026-12-16T00:05:54.1717758Z #6 4.226 (25/41) Installing libgmpxx (6.3.0-r4)
+2026-12-16T00:05:54.2863394Z #6 4.247 (26/41) Installing pkgconf (3.0.11-r0)
+2026-12-16T00:05:54.2864274Z #6 4.267 (27/41) Installing gmp-dev (6.3.0-r4)
+2026-12-16T00:05:54.2864665Z #6 4.288 (28/41) Installing mpfr-dev (4.2.2-r0)
+2026-12-16T00:05:54.2865101Z #6 4.313 (29/41) Installing ca-certificates (20261020-r0)
+2026-12-16T00:05:54.2865475Z #6 4.340 (30/41) Installing ada-libs (4.1.1-r0)
+2026-12-16T00:05:54.4029331Z #6 4.362 (31/41) Installing brotli-libs (1.2.1-r0)
+2026-12-16T00:05:54.4029757Z #6 4.385 (32/41) Installing c-ares (1.34.9-r0)
+2026-12-16T00:05:54.4030357Z #6 4.407 (33/41) Installing hdrhistogram-c (0.12.1-r0)
+2026-12-16T00:05:54.4030752Z #6 4.426 (34/41) Installing icu-data-en (78.3-r0)
+2026-12-16T00:05:54.4031129Z #6 4.457   Executing icu-data-en-78.3-r0.post-install
+2026-12-16T00:05:54.5061884Z #6 4.460   * If you need ICU with non-English locales and legacy charset support, install
+2026-12-16T00:05:54.5062394Z #6 4.460   * package icu-data-full.
+2026-12-16T00:05:54.5062720Z #6 4.461 (35/41) Installing icu-libs (78.3-r0)
+2026-12-16T00:05:54.5063071Z #6 4.499 (36/41) Installing llhttp (9.4.4-r0)
+2026-12-16T00:05:54.5063434Z #6 4.520 (37/41) Installing nghttp2-libs (1.71.0-r0)
+2026-12-16T00:05:54.5063826Z #6 4.540 (38/41) Installing simdjson (5.2.0-r0)
+2026-12-16T00:05:54.5064172Z #6 4.560 (39/41) Installing simdutf (9.4.0-r0)
+2026-12-16T00:05:54.7061790Z #6 4.581 (40/41) Installing sqlite-libs (3.54.1-r0)
+2026-12-16T00:05:54.7062204Z #6 4.610 (41/41) Installing nodejs (26.15.0-r1)
+2026-12-16T00:05:54.7795405Z #6 4.834 Executing busybox-1.38.0-r9.trigger
+2026-12-16T00:05:54.9586976Z #6 4.838 Executing ca-certificates-20261020-r0.trigger
+2026-12-16T00:05:54.9587408Z #6 4.862 OK: 515.8 MiB in 57 packages
+2026-12-16T00:05:59.3200050Z #6 DONE 9.4s
+2026-12-16T00:05:59.4723311Z 
+2026-12-16T00:05:59.4724027Z #7 exporting to image
+2026-12-16T00:05:59.4724341Z #7 exporting layers
+2026-12-16T00:06:00.4251781Z #7 exporting layers 1.1s done
+2026-12-16T00:06:00.4556724Z #7 writing image sha256:c4095d13b78d37af3707160739c11c973850ae182e2173ed1c7d42bef3dc125a done
+2026-12-16T00:06:00.4557293Z #7 naming to docker.io/library/c23-musl done
+2026-12-16T00:06:00.4557562Z #7 DONE 1.1s
+2026-12-16T00:06:00.4661533Z ##[group]Run docker run --rm --volume "$PWD:/src" --workdir /src --env C23_COMPAT_TARGET=native --env C23_COMPAT_CC=clang-21 c23-musl node scripts/check.ts
+2026-12-16T00:06:00.4662523Z [36;1mdocker run --rm --volume "$PWD:/src" --workdir /src --env C23_COMPAT_TARGET=native --env C23_COMPAT_CC=clang-21 c23-musl node scripts/check.ts[0m
+2026-12-16T00:06:00.4694467Z shell: /usr/bin/bash -e {0}
+2026-12-16T00:06:00.4694701Z env:
+2026-12-16T00:06:00.4694927Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-16T00:06:00.4695215Z ##[endgroup]
+2026-12-16T00:06:00.8482723Z skip tgmath-bit-precise: musl has "bit-precise integer arguments to the type-generic macros"
+2026-12-16T00:06:00.8483523Z skip tgmath-conj-real: musl has "conj of a real argument"
+2026-12-16T00:06:09.6118501Z Overlay: 40 files, Alpine clang version 21.1.8, native aarch64-linux-musl, target aarch64-linux-musl (musl)
+2026-12-16T00:06:59.4117971Z Include order: checked with every other standard header.
+2026-12-16T00:07:01.0439955Z Inventory: 145 items. musl: 6 provided, 7 hidden, 132 missing. With the overlay: 103 provided.
+2026-12-16T00:07:01.0449697Z Units: 25, each tested in c23 and c2y. 60.213975388 s.
+2026-12-16T00:07:01.0451060Z All checks passed.
+2026-12-16T00:07:01.1791096Z ##[group]Run docker run --rm --volume "$PWD:/src" --workdir /src --env C23_COMPAT_TARGET=native --env C23_COMPAT_CC=clang-21 c23-musl node scripts/crosscheck.ts --native-outputs glibc-outputs
+2026-12-16T00:07:01.1792935Z [36;1mdocker run --rm --volume "$PWD:/src" --workdir /src --env C23_COMPAT_TARGET=native --env C23_COMPAT_CC=clang-21 c23-musl node scripts/crosscheck.ts --native-outputs glibc-outputs[0m
+2026-12-16T00:07:01.1823023Z shell: /usr/bin/bash -e {0}
+2026-12-16T00:07:01.1823552Z env:
+2026-12-16T00:07:01.1823909Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-16T00:07:01.1824259Z ##[endgroup]
+2026-12-16T00:07:01.5394797Z Native reference: the outputs saved in glibc-outputs
+2026-12-16T00:07:01.5562840Z Target: aarch64-linux-musl (musl)
+2026-12-16T00:07:06.0122171Z ok call_once (c23): 3 identical lines
+2026-12-16T00:07:06.0122667Z ok call_once (c2y): 3 identical lines
+2026-12-16T00:07:06.0123766Z skip float-snan: Clang 18's <float.h> on the CI runner, where these macros come from (not glibc), has neither the signaling NaN macros nor *_IS_IEC_60559.
+2026-12-16T00:07:06.0124885Z skip free_sized: glibc 2.39, the native C library used as the second implementation, does not have free_sized or free_aligned_sized.
+2026-12-16T00:07:06.1919674Z ok inttypes-binary (c23): 16 identical lines
+2026-12-16T00:07:06.1921630Z ok inttypes-binary (c2y): 16 identical lines
+2026-12-16T00:07:06.1923074Z skip math-exp-log-pow: glibc 2.39 on the CI runner does not have these functions, except exp10 (glibc 2.40 added exp2m1 to logp1, glibc 2.42 compoundn to rsqrt); pnpm accuracy compares them with MPFR instead.
+2026-12-16T00:07:06.5075246Z ok math-ieee-bits (c23): 39831 identical lines
+2026-12-16T00:07:06.5075978Z ok math-ieee-bits (c2y): 39831 identical lines
+2026-12-16T00:07:06.7355780Z ok math-iseqsig (c23): 1044 identical lines
+2026-12-16T00:07:06.7356303Z ok math-iseqsig (c2y): 1044 identical lines
+2026-12-16T00:07:07.6114384Z ok math-minmax (c23): 20100 identical lines
+2026-12-16T00:07:07.6115201Z ok math-minmax (c2y): 20100 identical lines
+2026-12-16T00:07:07.9204555Z ok math-narrowing (c23): 8289 identical lines
+2026-12-16T00:07:07.9205816Z ok math-narrowing (c2y): 8289 identical lines
+2026-12-16T00:07:07.9206662Z skip math-pi: glibc 2.39 on the CI runner does not have these functions (glibc 2.41 added them); pnpm accuracy compares them with MPFR instead.
+2026-12-16T00:07:08.3503847Z ok math-rounding (c23): 20106 identical lines
+2026-12-16T00:07:08.3504461Z ok math-rounding (c2y): 20106 identical lines
+2026-12-16T00:07:08.3505305Z skip math-version: The native C library, glibc 2.39, does not define __STDC_VERSION_MATH_H__.
+2026-12-16T00:07:08.3507042Z skip memalignment: glibc 2.39, the native C library used as the second implementation, does not have memalignment.
+2026-12-16T00:07:08.3508051Z skip memset_explicit: glibc 2.39, the native C library used as the second implementation, does not have memset_explicit.
+2026-12-16T00:07:08.9958097Z ok printf-c23 (c23): 180 identical lines
+2026-12-16T00:07:08.9958864Z ok printf-c23 (c2y): 180 identical lines
+2026-12-16T00:07:09.3080390Z ok scanf-c23 (c23): 3000 identical lines
+2026-12-16T00:07:10.1832914Z ok scanf-c23 (c2y): 3000 identical lines
+2026-12-16T00:07:10.1833427Z ok stdbit (c23): 114 identical lines
+2026-12-16T00:07:10.1834017Z ok stdbit (c2y): 114 identical lines
+2026-12-16T00:07:10.3591884Z ok stdint-widths (c23): 34 identical lines
+2026-12-16T00:07:10.3592830Z ok stdint-widths (c2y): 34 identical lines
+2026-12-16T00:07:12.5189290Z ok strfrom (c23): 851 identical lines
+2026-12-16T00:07:12.5190415Z ok strfrom (c2y): 851 identical lines
+2026-12-16T00:07:12.6922813Z ok string-posix-names (c23): 225 identical lines
+2026-12-16T00:07:12.6923670Z ok string-posix-names (c2y): 225 identical lines
+2026-12-16T00:07:12.9779836Z ok strtol-binary (c23): 10046 identical lines
+2026-12-16T00:07:12.9780768Z ok strtol-binary (c2y): 10046 identical lines
+2026-12-16T00:07:12.9782430Z skip tgmath-c23: Natively, Clang compiles with its own <tgmath.h>, which has none of these macros (glibc's has some, but only for GCC). A one-off comparison with GCC 13 and glibc 2.39, for the macros glibc has, is kept with the task's evidence.
+2026-12-16T00:07:12.9783903Z skip tgmath-version: The native C library, glibc 2.39, does not define __STDC_VERSION_TGMATH_H__.
+2026-12-16T00:07:13.1738678Z ok time-posix-names (c23): 27 identical lines
+2026-12-16T00:07:13.1739427Z ok time-posix-names (c2y): 27 identical lines
+2026-12-16T00:07:13.3376484Z ok timespec_getres (c23): 11 identical lines
+2026-12-16T00:07:13.3377216Z ok timespec_getres (c2y): 11 identical lines
+2026-12-16T00:07:13.3377730Z All cross-checks passed.
+2026-12-16T00:07:13.4416235Z ##[group]Run docker run --rm --volume "$PWD:/src" --workdir /src --env C23_COMPAT_TARGET=native --env C23_COMPAT_CC=clang-21 --env KLISSON_NATIVE_CC=clang-21 c23-musl node scripts/accuracy.ts
+2026-12-16T00:07:13.4417716Z [36;1mdocker run --rm --volume "$PWD:/src" --workdir /src --env C23_COMPAT_TARGET=native --env C23_COMPAT_CC=clang-21 --env KLISSON_NATIVE_CC=clang-21 c23-musl node scripts/accuracy.ts[0m
+2026-12-16T00:07:13.4448152Z shell: /usr/bin/bash -e {0}
+2026-12-16T00:07:13.4448573Z env:
+2026-12-16T00:07:13.4448861Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-16T00:07:13.4449345Z ##[endgroup]
+2026-12-16T00:07:14.0379138Z Target: aarch64-linux-musl (musl). Reference: MPFR 4.2.2, built with Alpine clang version 21.1.8
+2026-12-16T00:07:21.7950694Z ok exp10: 2762 cases, max error 0.5 ulp (bound 0.501), 2762 correctly rounded
+2026-12-16T00:07:21.7952873Z ok exp10f: 2762 cases, max error 0.5 ulp (bound 0.501), 2762 correctly rounded
+2026-12-16T00:07:21.7969584Z ok exp10l: 2762 cases, max error 0.5 ulp (bound 0.501), 2762 correctly rounded
+2026-12-16T00:07:21.7970911Z ok exp10m1: 2762 cases, max error 0.5 ulp (bound 0.501), 2762 correctly rounded
+2026-12-16T00:07:21.7971566Z ok exp10m1f: 2762 cases, max error 0.5 ulp (bound 0.501), 2762 correctly rounded
+2026-12-16T00:07:21.7972396Z ok exp10m1l: 2762 cases, max error 0.5 ulp (bound 0.501), 2762 correctly rounded
+2026-12-16T00:07:21.7973088Z ok exp2m1: 3274 cases, max error 0.5 ulp (bound 0.501), 3274 correctly rounded
+2026-12-16T00:07:21.7974263Z ok exp2m1f: 3274 cases, max error 0.5 ulp (bound 0.501), 3274 correctly rounded
+2026-12-16T00:07:21.7974894Z ok exp2m1l: 3274 cases, max error 0.5 ulp (bound 0.501), 3274 correctly rounded
+2026-12-16T00:07:21.7975581Z ok log10p1: 2762 cases, max error 0.4998 ulp (bound 0.501), 2762 correctly rounded
+2026-12-16T00:07:21.7976271Z ok log10p1f: 2762 cases, max error 0.4999 ulp (bound 0.501), 2762 correctly rounded
+2026-12-16T00:07:21.7976921Z ok log10p1l: 2762 cases, max error 0.4999 ulp (bound 0.501), 2762 correctly rounded
+2026-12-16T00:07:21.7977637Z ok log2p1: 2762 cases, max error 0.5 ulp (bound 0.501), 2762 correctly rounded
+2026-12-16T00:07:21.7978267Z ok log2p1f: 2762 cases, max error 0.4997 ulp (bound 0.501), 2762 correctly rounded
+2026-12-16T00:07:21.7979516Z ok log2p1l: 2762 cases, max error 0.4999 ulp (bound 0.501), 2762 correctly rounded
+2026-12-16T00:07:21.7980415Z ok logp1: 2762 cases, max error 0.6268 ulp (bound 1), 2744 correctly rounded
+2026-12-16T00:07:21.7981040Z ok logp1f: 2762 cases, max error 0.5971 ulp (bound 1), 2751 correctly rounded
+2026-12-16T00:07:21.7981726Z ok logp1l: 2762 cases, max error 0.5 ulp (bound 0.501), 2762 correctly rounded
+2026-12-16T00:07:21.7982376Z ok compoundn: 3440 cases, max error 0.5 ulp (bound 0.501), 3440 correctly rounded
+2026-12-16T00:07:21.7983091Z ok compoundnf: 3440 cases, max error 0.5 ulp (bound 0.501), 3440 correctly rounded
+2026-12-16T00:07:21.7983749Z ok compoundnl: 3440 cases, max error 0.5 ulp (bound 0.501), 3440 correctly rounded
+2026-12-16T00:07:21.7984424Z ok pown: 2840 cases, max error 0.5 ulp (bound 0.501), 2840 correctly rounded
+2026-12-16T00:07:21.7985022Z ok pownf: 2840 cases, max error 0.5 ulp (bound 0.501), 2840 correctly rounded
+2026-12-16T00:07:21.7985609Z ok pownl: 2840 cases, max error 0.5 ulp (bound 0.501), 2840 correctly rounded
+2026-12-16T00:07:21.7986294Z ok powr: 3400 cases, max error 0.5 ulp (bound 0.501), 3400 correctly rounded
+2026-12-16T00:07:21.7986890Z ok powrf: 3400 cases, max error 0.5 ulp (bound 0.501), 3400 correctly rounded
+2026-12-16T00:07:21.7987547Z ok powrl: 3400 cases, max error 0.5 ulp (bound 0.501), 3400 correctly rounded
+2026-12-16T00:07:21.7988136Z ok rootn: 2840 cases, max error 0.5 ulp (bound 0.501), 2840 correctly rounded
+2026-12-16T00:07:21.7988727Z ok rootnf: 2840 cases, max error 0.5 ulp (bound 0.501), 2840 correctly rounded
+2026-12-16T00:07:21.7989440Z ok rootnl: 2840 cases, max error 0.5 ulp (bound 0.501), 2840 correctly rounded
+2026-12-16T00:07:21.7990613Z ok rsqrt: 620 cases, max error 0.4999 ulp (bound 0.501), 620 correctly rounded
+2026-12-16T00:07:21.7991420Z ok rsqrtf: 620 cases, max error 0.4989 ulp (bound 0.501), 620 correctly rounded
+2026-12-16T00:07:21.7992050Z ok rsqrtl: 620 cases, max error 0.4999 ulp (bound 0.501), 620 correctly rounded
+2026-12-16T00:07:21.7992704Z ok fadd: 6256 cases, max error 0.5 ulp (bound 0.5), 6256 correctly rounded
+2026-12-16T00:07:21.7993319Z ok faddl: 6256 cases, max error 0.5 ulp (bound 0.5), 6256 correctly rounded
+2026-12-16T00:07:21.7993917Z ok fsub: 6256 cases, max error 0.5 ulp (bound 0.5), 6256 correctly rounded
+2026-12-16T00:07:21.7994557Z ok fsubl: 6256 cases, max error 0.5 ulp (bound 0.5), 6256 correctly rounded
+2026-12-16T00:07:21.7995136Z ok fmul: 6256 cases, max error 0.5 ulp (bound 0.5), 6256 correctly rounded
+2026-12-16T00:07:21.7995814Z ok fmull: 6256 cases, max error 0.5 ulp (bound 0.5), 6256 correctly rounded
+2026-12-16T00:07:21.7996394Z ok fdiv: 6256 cases, max error 0.5 ulp (bound 0.5), 6256 correctly rounded
+2026-12-16T00:07:21.7996969Z ok fdivl: 6256 cases, max error 0.5 ulp (bound 0.5), 6256 correctly rounded
+2026-12-16T00:07:21.7997624Z ok ffma: 7032 cases, max error 0.5 ulp (bound 0.5), 7032 correctly rounded
+2026-12-16T00:07:21.7998228Z ok ffmal: 7032 cases, max error 0.5 ulp (bound 0.5), 7032 correctly rounded
+2026-12-16T00:07:21.7998857Z ok fsqrt: 6016 cases, max error 0.5 ulp (bound 0.5), 6016 correctly rounded
+2026-12-16T00:07:21.7999467Z ok fsqrtl: 6016 cases, max error 0.5 ulp (bound 0.5), 6016 correctly rounded
+2026-12-16T00:07:21.8000657Z ok daddl: 6256 cases, max error 0.5 ulp (bound 0.5), 6256 correctly rounded
+2026-12-16T00:07:21.8001283Z ok dsubl: 6256 cases, max error 0.5 ulp (bound 0.5), 6256 correctly rounded
+2026-12-16T00:07:21.8001912Z ok dmull: 6256 cases, max error 0.5 ulp (bound 0.5), 6256 correctly rounded
+2026-12-16T00:07:21.8002552Z ok ddivl: 6256 cases, max error 0.5 ulp (bound 0.5), 6256 correctly rounded
+2026-12-16T00:07:21.8003138Z ok dfmal: 7032 cases, max error 0.5 ulp (bound 0.5), 7032 correctly rounded
+2026-12-16T00:07:21.8003791Z ok dsqrtl: 6016 cases, max error 0.5 ulp (bound 0.5), 6016 correctly rounded
+2026-12-16T00:07:21.8004413Z ok sinpi: 2436 cases, max error 0.5 ulp (bound 0.501), 2436 correctly rounded
+2026-12-16T00:07:21.8005088Z ok sinpif: 2436 cases, max error 0.4998 ulp (bound 0.501), 2436 correctly rounded
+2026-12-16T00:07:21.8005713Z ok cospi: 2436 cases, max error 0.4991 ulp (bound 0.501), 2436 correctly rounded
+2026-12-16T00:07:21.8006336Z ok cospif: 2436 cases, max error 0.4999 ulp (bound 0.501), 2436 correctly rounded
+2026-12-16T00:07:21.8007005Z ok tanpi: 2436 cases, max error 0.5 ulp (bound 0.501), 2436 correctly rounded
+2026-12-16T00:07:21.8007643Z ok tanpif: 2436 cases, max error 0.4999 ulp (bound 0.501), 2436 correctly rounded
+2026-12-16T00:07:21.8008363Z ok asinpi: 2436 cases, max error 0.5 ulp (bound 0.501), 2436 correctly rounded
+2026-12-16T00:07:21.8009001Z ok asinpif: 2436 cases, max error 0.5 ulp (bound 0.501), 2436 correctly rounded
+2026-12-16T00:07:21.8009610Z ok acospi: 2436 cases, max error 0.4995 ulp (bound 0.501), 2436 correctly rounded
+2026-12-16T00:07:21.8010494Z ok acospif: 2436 cases, max error 0.4995 ulp (bound 0.501), 2436 correctly rounded
+2026-12-16T00:07:21.8011153Z ok atanpi: 2436 cases, max error 0.4998 ulp (bound 0.501), 2436 correctly rounded
+2026-12-16T00:07:21.8011837Z ok atanpif: 2436 cases, max error 0.4996 ulp (bound 0.501), 2436 correctly rounded
+2026-12-16T00:07:21.8012467Z ok atan2pi: 2316 cases, max error 0.4998 ulp (bound 0.501), 2316 correctly rounded
+2026-12-16T00:07:21.8013166Z ok atan2pif: 2316 cases, max error 0.5 ulp (bound 0.501), 2316 correctly rounded
+2026-12-16T00:07:21.8014061Z ok sinpil: 2436 cases, max error 0.4993 ulp (bound 0.501), 2436 correctly rounded
+2026-12-16T00:07:21.8014742Z ok cospil: 2436 cases, max error 0.4999 ulp (bound 0.501), 2436 correctly rounded
+2026-12-16T00:07:21.8015428Z ok tanpil: 2436 cases, max error 0.4998 ulp (bound 0.501), 2436 correctly rounded
+2026-12-16T00:07:21.8016310Z ok asinpil: 2436 cases, max error 1.188 ulp (bound 2), 1876 correctly rounded
+2026-12-16T00:07:21.8017061Z ok acospil: 2436 cases, max error 1.081 ulp (bound 2), 1894 correctly rounded
+2026-12-16T00:07:21.8017664Z ok atanpil: 2436 cases, max error 1.179 ulp (bound 2), 1949 correctly rounded
+2026-12-16T00:07:21.8018261Z ok atan2pil: 2316 cases, max error 1.339 ulp (bound 2), 1798 correctly rounded
+2026-12-16T00:07:21.8018819Z 255684 cases in 3 units, 8.0 s.
+2026-12-16T00:07:21.8019170Z All accuracy checks passed.
+2026-12-16T00:07:21.9001078Z ##[group]Run docker run --rm --volume "$PWD:/src" --workdir /src --env C23_COMPAT_TARGET=native --env C23_COMPAT_CC=clang-21 --env KLISSON_NATIVE_CC=clang-21 c23-musl node scripts/faults.ts --native-outputs glibc-outputs
+2026-12-16T00:07:21.9002741Z [36;1mdocker run --rm --volume "$PWD:/src" --workdir /src --env C23_COMPAT_TARGET=native --env C23_COMPAT_CC=clang-21 --env KLISSON_NATIVE_CC=clang-21 c23-musl node scripts/faults.ts --native-outputs glibc-outputs[0m
+2026-12-16T00:07:21.9031973Z shell: /usr/bin/bash -e {0}
+2026-12-16T00:07:21.9032310Z env:
+2026-12-16T00:07:21.9032614Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-16T00:07:21.9033034Z ##[endgroup]
+2026-12-16T00:07:22.4639806Z Target: aarch64-linux-musl (musl). Native reference: Alpine clang version 21.1.8, crosscheck outputs from glibc-outputs
+2026-12-16T00:07:31.6486109Z caught  call_once: extra macro ONCE_FLAG_DONE in <stdlib.h> (E; 5 s)
+2026-12-16T00:07:32.4353452Z missed  call_once: call_once runs the function on every call (1 s), as recorded: musl defines call_once itself, so the unit's definition, for wasm32-wasip1 only, is not compiled there.
+2026-12-16T00:07:36.8665962Z caught  float-snan: LDBL_SNAN is a quiet NaN (B; 4 s)
+2026-12-16T00:07:37.1330515Z caught  free_sized: free_sized does not free (B; 0 s)
+2026-12-16T00:07:41.5223067Z caught  inttypes-binary: SCNb16 is "b" (writes an int) (A; 4 s)
+2026-12-16T00:07:45.9143324Z caught  inttypes-binary: PRIB64 uses the 32-bit modifier (A; 4 s)
+2026-12-16T00:07:50.0854472Z caught  math-exp-log-pow: the logarithm series with 1/6 for 1/5 (double) (K; 4 s)
+2026-12-16T00:07:54.2575604Z missed  math-exp-log-pow: the double exponential series stops at z^5/5! instead of z^6/6! (4 s), as recorded: The dropped term is below 2^-90 of the result, so it can change a double result only within 2^-37 ulp of halfway. REL-13 tracks it.
+2026-12-16T00:07:59.0340611Z caught  math-exp-log-pow: subnormal results rounded from the high part alone (K; 5 s)
+2026-12-16T00:08:03.8803649Z missed  math-exp-log-pow: the x.hi x.lo term dropped from the logarithm series (5 s), as recorded: The dropped part is below 2^-66 of the result, so it can change a double result only within 2^-13 ulp of halfway. REL-13 tracks it.
+2026-12-16T00:08:05.3674899Z caught  math-exp-log-pow: a table entry of 2^(i/64) with one wrong hex digit (in the 20th place) (B; 1 s)
+2026-12-16T00:08:06.8564022Z caught  math-exp-log-pow: a table entry of 2^(j/4096) with its low part's sign flipped (B; 1 s)
+2026-12-16T00:08:08.3463782Z caught  math-exp-log-pow: exp10 takes the exact path only up to 10^22 (B; 1 s)
+2026-12-16T00:08:09.8418174Z caught  math-exp-log-pow: exp10m1 subtracts 1 from 5^n instead of 2^-n (B; 1 s)
+2026-12-16T00:08:11.0331706Z caught  math-exp-log-pow: the long double exponential series stops at z^6/6! instead of z^9/9! (J; 1 s)
+2026-12-16T00:08:15.9391587Z caught  math-exp-log-pow: no scaled path for tiny arguments (K; 5 s)
+2026-12-16T00:08:17.4233823Z caught  math-exp-log-pow: exp2m1 rounds to -1 from 2^-(p-3) instead of 2^-(p+3) (B; 1 s)
+2026-12-16T00:08:18.9144206Z caught  math-exp-log-pow: log2p1(-1) computed instead of returning -infinity (B; 1 s)
+2026-12-16T00:08:20.4152554Z caught  math-exp-log-pow: exp2m1(-0) returns +0 (B; 2 s)
+2026-12-16T00:08:21.8962355Z caught  math-exp-log-pow: exp10 overflows from 10^307.6 instead of 10^308.25 (B; 1 s)
+2026-12-16T00:08:22.6542776Z caught  math-exp-log-pow: logp1l calls the C library's log1pl (B; 1 s)
+2026-12-16T00:08:24.1429992Z caught  math-exp-log-pow: the table index skips the second table when j is 1 instead of 0 (B; 1 s)
+2026-12-16T00:08:24.9224370Z caught  math-exp-log-pow: log10p1 multiplies by log10(e) instead of log10(2) (B; 1 s)
+2026-12-16T00:08:26.4240254Z caught  math-exp-log-pow: the error bound of the double computation is 0, so its results are always taken (B; 2 s)
+2026-12-16T00:08:30.6720890Z missed  math-exp-log-pow: the long double logarithm's x^3/3 with 1/3 rounded to long double (LOG_THIRD without its low part) (4 s), as recorded: The logarithm is then about 2^-142 accurate instead of 2^-153, which can change a long double result only within about 2^-15 ulp of halfway: pnpm accuracy counts one pownl result not correctly rounded, within the 0.501-ulp bound. REL-13 tracks it.
+2026-12-16T00:08:32.1576252Z caught  math-exp-log-pow: rsqrt without its Newton step: 1/sqrt(m) rounded twice (B; 1 s)
+2026-12-16T00:08:37.1516706Z missed  math-exp-log-pow: rootn's y0/n through 1/n, which is not exact when y0/n is an integer (5 s), as recorded: Changes t by about 2^-2p |t| at most, which moved no tested result across a rounding boundary (1 320 rootnl cases next to powers of 2 were tried). REL-13 tracks it.
+2026-12-16T00:08:38.6394010Z caught  math-exp-log-pow: powr's exact path without square roots, for every type (k stays 0) (B; 1 s)
+2026-12-16T00:08:40.1343024Z caught  math-exp-log-pow: rootn's t computed as before the split: (1/n) log2(|x|), one pair (B; 1 s)
+2026-12-16T00:08:41.6122105Z caught  math-exp-log-pow: the long double result's last addition rounds its low part to nearest, not to odd (P(add) for P(add_odd)) (B; 1 s)
+2026-12-16T00:08:42.4857127Z caught  math-exp-log-pow: no fallback: double and float results rounded from the double computation even when its error bounds round differently (B; 1 s)
+2026-12-16T00:08:43.9763416Z caught  math-exp-log-pow: no exact path: representable and halfway results computed like the others (B; 1 s)
+2026-12-16T00:08:45.4922715Z caught  math-exp-log-pow: pown gives a negative result for a negative x whatever the parity of n (B; 2 s)
+2026-12-16T00:08:46.9885515Z caught  math-exp-log-pow: rootn of a negative x and an even n is not a NaN (B; 1 s)
+2026-12-16T00:08:48.4726388Z caught  math-exp-log-pow: powr of a negative x computed from |x| instead of a NaN (B; 1 s)
+2026-12-16T00:08:49.9551167Z caught  math-exp-log-pow: compoundn's domain ends at -2 instead of -1 (B; 1 s)
+2026-12-16T00:08:51.4433701Z caught  math-exp-log-pow: no guard for the largest y in powr (t is computed and overflows in the pair product) (B; 1 s)
+2026-12-16T00:08:56.3519053Z caught  math-exp-log-pow: an integer exponent converted to T in one piece (rounded beyond 2^53 for double) (K; 5 s)
+2026-12-16T00:09:01.2720749Z missed  math-exp-log-pow: powr's exact path without square roots (POWER_ROOTS 0 for double and float) (5 s), as recorded: Cannot change any result: the double and float results it gets wrong are the exact and halfway ones, which fail Ziv's test and fall back to the long double computation, whose exact path is complete. REL-13 tracks it.
+2026-12-16T00:09:02.7610657Z caught  math-exp-log-pow: overflow from 2^(MAX_EXP - 1) instead of 2^(MAX_EXP + 1) (B; 1 s)
+2026-12-16T00:09:04.2520644Z caught  math-exp-log-pow: underflow to 0 from 2^(MIN_EXP - MANT_DIG + 1) instead of 2^(MIN_EXP - MANT_DIG - 3) (B; 1 s)
+2026-12-16T00:09:05.7680836Z caught  math-exp-log-pow: compoundn's 1 + x rounded instead of an exact pair (B; 2 s)
+2026-12-16T00:09:10.3619862Z caught  math-exp-log-pow: rsqrtl not declared (A; 5 s)
+2026-12-16T00:09:11.8695988Z caught  math-exp-log-pow: log2 adds n/4095 instead of n/4096 (B; 2 s)
+2026-12-16T00:09:13.3667798Z caught  math-exp-log-pow: the low parts of t dropped from the reduced argument r (B; 1 s)
+2026-12-16T00:09:14.8694863Z caught  math-exp-log-pow: A.hi - n/4096 rounded to the type instead of kept as an exact pair (the code before its fix) (B; 2 s)
+2026-12-16T00:09:19.8057560Z missed  math-exp-log-pow: the integer part of t not kept apart: A = y y0 added to B before the reduction (the method before the split) (5 s), as recorded: Changes t by about 2^-2p |t| at most, like rootn's y0/n through 1/n, which moved no tested result across a rounding boundary. REL-13 tracks it.
+2026-12-16T00:09:20.4860296Z caught  math-ieee-bits: nextup stops at the largest finite value (B; 1 s)
+2026-12-16T00:09:21.1593480Z caught  math-ieee-bits: canonicalize keeps a signaling NaN (B; 1 s)
+2026-12-16T00:09:25.8386537Z caught  math-ieee-bits: issubnormal misses positive subnormals (B; 5 s)
+2026-12-16T00:09:30.5176990Z caught  math-ieee-bits: iscanonical evaluates its argument twice (B; 5 s)
+2026-12-16T00:09:35.1055204Z caught  math-ieee-bits: FP_LLOGBNAN is LONG_MAX (A; 5 s)
+2026-12-16T00:09:35.7735874Z caught  math-ieee-bits: llogb(±inf) not special-cased, so it returns ilogb's INT_MAX (B; 1 s)
+2026-12-16T00:09:40.3741406Z caught  math-ieee-bits: iszero not defined (A; 5 s)
+2026-12-16T00:09:42.7774116Z caught  math-iseqsig: a NaN sets errno to EDOM (18) for double (build; 2 s)
+2026-12-16T00:09:47.4461353Z caught  math-iseqsig: each argument evaluated twice (the type check outside sizeof) (B; 5 s)
+2026-12-16T00:09:52.2245428Z caught  math-iseqsig: double arguments compared as float (B; 5 s)
+2026-12-16T00:09:57.8126167Z caught  math-iseqsig: != instead of == for double (B; 6 s)
+2026-12-16T00:10:02.4933466Z caught  math-iseqsig: -0 and +0 unequal for double (B; 5 s)
+2026-12-16T00:10:07.1388123Z caught  math-iseqsig: a NaN equals a NaN for double (B; 5 s)
+2026-12-16T00:10:11.9804447Z caught  math-iseqsig: no type check, so integers and complex values are accepted (G; 5 s)
+2026-12-16T00:10:16.5024750Z caught  math-iseqsig: == in the macro itself (the first version of the unit) (A; 5 s)
+2026-12-16T00:10:20.9558272Z caught  math-iseqsig: result of type bool for double (A; 4 s)
+2026-12-16T00:10:25.5705694Z caught  math-iseqsig: type chosen from the first argument only (B; 5 s)
+2026-12-16T00:10:30.5357055Z caught  math-iseqsig: long double arguments compared as double (B; 5 s)
+2026-12-16T00:10:35.0725372Z caught  math-iseqsig: iseqsig not defined (A; 5 s)
+2026-12-16T00:10:35.6278912Z caught  math-minmax: fmaximum: -0 and +0 not ordered (B; 1 s)
+2026-12-16T00:10:36.2040203Z caught  math-minmax: fmaximum_num family: NaN returned when only one argument is a NaN (B; 1 s)
+2026-12-16T00:10:36.7645014Z caught  math-minmax: fmaximum_mag: equal magnitudes return x (B; 1 s)
+2026-12-16T00:10:37.6244815Z caught  math-narrowing: round-to-odd step removed, so results are rounded twice (B; 1 s)
+2026-12-16T00:10:38.5440470Z caught  math-narrowing: round-to-odd moves the wide result away from the exact value (B; 1 s)
+2026-12-16T00:10:39.4532041Z caught  math-narrowing: fmul ignores the rounding error of the product (B; 1 s)
+2026-12-16T00:10:40.3728807Z caught  math-narrowing: fdiv takes the remainder's sign without the divisor's (B; 1 s)
+2026-12-16T00:10:41.2935087Z caught  math-narrowing: fsqrt reads the residual with the wrong sign (B; 1 s)
+2026-12-16T00:10:44.1500583Z missed  math-narrowing: ffma trusts the C library's fma when the product underflows (3 s), as recorded: musl's fma on 64-bit Arm is the processor's fused multiply-add, which keeps the sign of a zero result when the product underflows, so trusting it changes no result there. wasi-libc's fma, done in software, loses that sign (README.md, known limits).
+2026-12-16T00:10:45.0824054Z caught  math-narrowing: ffma without the rule for an infinite addend (B; 1 s)
+2026-12-16T00:10:47.9503086Z missed  math-narrowing: ffma drops the last error term (3 s), as recorded: May never change a result: the term decides the rounding only when the larger parts of the result add up exactly, and none of 20 million cases built near ties changed. REL-13 tracks it.
+2026-12-16T00:10:49.5813027Z caught  math-narrowing: daddl declared to return float (build; 2 s)
+2026-12-16T00:10:51.3169479Z caught  math-pi: quadrant taken modulo 2 instead of 4 (B; 2 s)
+2026-12-16T00:10:53.0612333Z caught  math-pi: cospi(n + 1/2) returns -0 when n mod 4 is 3 (B; 2 s)
+2026-12-16T00:10:54.8084728Z caught  math-pi: sinpi(-n) returns +0 (B; 2 s)
+2026-12-16T00:10:56.5522671Z caught  math-pi: tanpi(n + 1/2) returns +inf for odd n (B; 2 s)
+2026-12-16T00:10:58.2952007Z caught  math-pi: sine series divides t^5 by 4! instead of 5! (B; 2 s)
+2026-12-16T00:10:59.6043620Z caught  math-pi: cosine series: first tail coefficient with the wrong sign (double) (B; 1 s)
+2026-12-16T00:11:01.3643846Z caught  math-pi: pi held in one part (PI_LO dropped) (B; 2 s)
+2026-12-16T00:11:03.1198993Z caught  math-pi: sinpi without its scaled path for tiny arguments (B; 2 s)
+2026-12-16T00:11:04.8694296Z caught  math-pi: subnormal results rounded from hi alone (scale without the halfway fix) (B; 2 s)
+2026-12-16T00:11:07.9679821Z missed  math-pi: sinpif rounds the double pair to nearest, then to float (3 s), as recorded: Changes a float result only when the double value falls exactly halfway between two floats, about once in 2^29 arguments. REL-13 tracks it.
+2026-12-16T00:11:11.5378715Z missed  math-pi: 1/pi held in one part (4 s), as recorded: Off by 2^-113, far below the precision of a float or double result; the long double arc functions stay within their 2-ulp bound. REL-13 tracks it.
+2026-12-16T00:11:13.2818992Z caught  math-pi: asinpi without its scaled path for tiny arguments (B; 2 s)
+2026-12-16T00:11:15.0230649Z caught  math-pi: atan2pi(+-0, x < 0) returns +-0 (B; 2 s)
+2026-12-16T00:11:16.7914181Z caught  math-pi: atan2pi(y, -y) returns 1/4 instead of 3/4 (B; 2 s)
+2026-12-16T00:11:18.6084468Z caught  math-pi: atan2pi scaled path off by one in the exponent (B; 2 s)
+2026-12-16T00:11:21.8658717Z caught  math-rounding: roundeven: ties always away from zero (B; 3 s)
+2026-12-16T00:11:24.7890652Z caught  math-rounding: fromfp: 2^(width-1) accepted as in range (B; 3 s)
+2026-12-16T00:11:27.6932633Z caught  math-rounding: fromfp: width 0 not a domain error (B; 3 s)
+2026-12-16T00:11:30.8604825Z caught  math-rounding: ufromfp: -1 accepted (B; 3 s)
+2026-12-16T00:11:33.2752524Z caught  math-rounding: FP_INT_UPWARD not defined (build; 2 s)
+2026-12-16T00:11:37.7722273Z caught  math-version: no __STDC_VERSION_MATH_H__ macro (A; 4 s)
+2026-12-16T00:11:42.3187500Z caught  math-version: __STDC_VERSION_MATH_H__ is 202311, without the L (B; 5 s)
+2026-12-16T00:11:46.8236351Z caught  math-version: __STDC_VERSION_MATH_H__ is (202311L), in parentheses (B; 5 s)
+2026-12-16T00:11:51.2941124Z caught  math-version: __STDC_VERSION_MATH_H__ is 202312L (A; 4 s)
+2026-12-16T00:11:51.5658119Z caught  memalignment: memalignment off by one in the mask (1 - address for -address): wrong at odd addresses (B; 0 s)
+2026-12-16T00:11:56.0432497Z caught  memset_explicit: memset_explicit declared __attribute__((pure)), so a call can vanish (A; 4 s)
+2026-12-16T00:11:58.2092443Z caught  printf-c23: printf: %#B prints 0b instead of 0B (B; 2 s)
+2026-12-16T00:12:00.4517115Z caught  printf-c23: printf: a precision no longer turns the 0 flag off (B; 2 s)
+2026-12-16T00:12:06.8254671Z caught  printf-c23: snprintf not redirected (asm label removed) (B; 6 s)
+2026-12-16T00:12:09.0003921Z caught  printf-c23: swprintf: output that fills the buffer exactly, leaving no room for the null, succeeds (B; 2 s)
+2026-12-16T00:12:09.7231969Z caught  scanf-c23: scanf: %i no longer reads the 0b prefix (B; 1 s)
+2026-12-16T00:12:10.4527121Z caught  scanf-c23: scanf: %w16 stores 4 bytes (B; 1 s)
+2026-12-16T00:12:11.1790227Z caught  scanf-c23: scanf: "0b" with no digit read as 0 (B; 1 s)
+2026-12-16T00:12:11.6491002Z caught  stdbit: stdc_bit_ceil(0) returns 0 (B; 0 s)
+2026-12-16T00:12:16.2193894Z caught  stdbit: the stdc_* type-generic forms drop unsigned _BitInt(64) (A; 5 s)
+2026-12-16T00:12:23.2062618Z caught  stdbit: <stdbit.h> includes all of <stdint.h> (D; 7 s)
+2026-12-16T00:12:27.6963374Z caught  stdint-widths: INT_FAST16_WIDTH's 16-bit case compares with INT32_MAX (A; 4 s)
+2026-12-16T00:12:32.1905788Z caught  stdint-widths: INT_FAST32_WIDTH's 32-bit case compares with INT64_MAX (A; 4 s)
+2026-12-16T00:12:36.6693164Z caught  stdint-widths: INT_FAST16_WIDTH is 16 where int_fast16_t has 32 bits (A; 4 s)
+2026-12-16T00:12:37.3696778Z caught  strfrom: strfromd accepts a field width (B; 1 s)
+2026-12-16T00:12:38.0682344Z caught  strfrom: strfromf ignores the precision (B; 1 s)
+2026-12-16T00:12:42.6965448Z caught  string-posix-names: memccpy declared with a char for its int argument c (A; 5 s)
+2026-12-16T00:12:49.9929117Z missed  string-posix-names: memccpy declared without restrict (7 s), as recorded: C ignores qualifiers such as restrict on parameters when it compares function types (C23 6.7.6.3), so no check and no program can see it: the declarations are reviewed by hand (CONFORMANCE.md, "What the checks cannot prove").
+2026-12-16T00:12:50.4842746Z caught  strtol-binary: strtol: 0B (capital) prefix not recognised (B; 0 s)
+2026-12-16T00:12:50.9676476Z caught  strtol-binary: strtol: the most negative value reported as overflow (B; 0 s)
+2026-12-16T00:12:56.2835189Z caught  tgmath-c23: fromfpx calls fromfp (H; 5 s)
+2026-12-16T00:13:01.5908563Z caught  tgmath-c23: ufromfpx calls ufromfp (H; 5 s)
+2026-12-16T00:13:06.4348306Z caught  tgmath-c23: integer arguments count as float (A; 5 s)
+2026-12-16T00:13:11.3464158Z caught  tgmath-c23: the type of two generic arguments from the first only (A; 5 s)
+2026-12-16T00:13:16.3419127Z caught  tgmath-c23: two generic arguments passed in the wrong order (B; 5 s)
+2026-12-16T00:13:21.1853082Z caught  tgmath-c23: long double selects the double function (A; 5 s)
+2026-12-16T00:13:26.1455250Z caught  tgmath-c23: the f narrowing macros never call the l function (B; 5 s)
+2026-12-16T00:13:31.0906543Z caught  tgmath-c23: dadd converts its arguments to double first (B; 5 s)
+2026-12-16T00:13:35.8621840Z caught  tgmath-c23: arguments passed without the explicit conversion (A; 5 s)
+2026-12-16T00:13:41.0542421Z caught  tgmath-c23: complex arguments accepted (G; 5 s)
+2026-12-16T00:13:46.3056590Z caught  tgmath-c23: the d narrowing selection with a default association (G; 5 s)
+2026-12-16T00:13:51.2377782Z caught  tgmath-c23: fromfp passes width and direction swapped (B; 5 s)
+2026-12-16T00:13:56.1446529Z caught  tgmath-c23: fmaximum_mag calls fmaximum_mag_num (B; 5 s)
+2026-12-16T00:14:01.0269982Z caught  tgmath-c23: sinpi calls cospi (B; 5 s)
+2026-12-16T00:14:05.9616158Z caught  tgmath-c23: one generic argument evaluated twice (B; 5 s)
+2026-12-16T00:14:10.6559347Z caught  tgmath-c23: rsqrt type-generic macro not defined (A; 5 s)
+2026-12-16T00:14:15.1863546Z caught  tgmath-version: no __STDC_VERSION_TGMATH_H__ macro (A; 5 s)
+2026-12-16T00:14:19.7570770Z caught  tgmath-version: __STDC_VERSION_TGMATH_H__ is 202311, without the L (B; 5 s)
+2026-12-16T00:14:24.2367084Z caught  time-posix-names: timegm takes a const struct tm * (A; 4 s)
+2026-12-16T00:14:24.5080868Z caught  timespec_getres: timespec_getres accepts any non-zero base (B; 0 s)
+2026-12-16T00:14:24.5089304Z Faults: 143 planted in 25 units, 131 caught, 12 missed as recorded. 422 s.
+2026-12-16T00:14:24.5089900Z Every fault is caught, or missed as recorded.
+2026-12-16T00:14:24.6196301Z Post job cleanup.
+2026-12-16T00:14:24.7235866Z Cache hit occurred on the primary key node-cache-Linux-arm64-pnpm-13709676d856549db1ed3fe88ab032eae54a89775a9ef572558a89bd024de369, not saving cache.
+2026-12-16T00:14:24.7373661Z Post job cleanup.
+2026-12-16T00:14:24.8770296Z Pruning is unnecessary.
+2026-12-16T00:14:24.8932113Z Post job cleanup.
+2026-12-16T00:14:24.9796115Z [command]/usr/bin/git version
+2026-12-16T00:14:24.9842596Z git version 2.56.1
+2026-12-16T00:14:24.9891718Z Temporarily overriding HOME='/home/runner/work/_temp/ad99b82d-9ed6-4a8a-b73c-55110837bd9e' before making global git config changes
+2026-12-16T00:14:24.9893621Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-16T00:14:24.9921323Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/C23_compat/C23_compat
+2026-12-16T00:14:24.9949869Z Removing SSH command configuration
+2026-12-16T00:14:24.9950756Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-16T00:14:24.9987689Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-16T00:14:25.0223501Z Removing HTTP extra header
+2026-12-16T00:14:25.0230291Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-16T00:14:25.0271172Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-16T00:14:25.0512465Z Removing includeIf entries pointing to credentials config files
+2026-12-16T00:14:25.0518859Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-16T00:14:25.0566931Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-16T00:14:25.0981389Z Cleaning up orphan processes

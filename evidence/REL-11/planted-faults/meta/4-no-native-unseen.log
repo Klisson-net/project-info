@@ -1,0 +1,6 @@
+unseen  math-exp-log-pow: the logarithm series with 1/6 for 1/5 (double) (4 s): no check caught it here, and C and K did not run
+caught  math-exp-log-pow: exp2m1(-0) returns +0 (B; 3 s)
+caught  math-exp-log-pow: no fallback: double and float results rounded from the double computation even when its error bounds round differently (B; 3 s)
+caught  math-exp-log-pow: rsqrtl not declared (A; 5 s)
+Faults (shard 1 of 12): 4 planted in 1 units, 3 caught, 0 missed as recorded, 1 unseen without C and K. 22 s.
+Every fault is caught, or missed as recorded.

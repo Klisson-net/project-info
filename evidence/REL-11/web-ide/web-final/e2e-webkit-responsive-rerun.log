@@ -1,0 +1,12 @@
+
+Running 4 tests using 1 worker
+
+[webkit] {"what":"the compiler downloads, starts and compiles","keys":106,"medianKeyMs":8,"slowestKeyMs":29,"longestMainThreadPauseMs":87}
+  ✓  1 [webkit] › e2e/responsive.e2e.ts:158:1 › the editor stays usable while the compiler downloads, starts and compiles (6.8s)
+[webkit] {"what":"a program runs","keys":42,"medianKeyMs":5,"slowestKeyMs":10,"longestMainThreadPauseMs":6}
+  ✓  2 [webkit] › e2e/responsive.e2e.ts:181:1 › the editor stays usable while a program runs, and Stop ends the program and its worker (9.0s)
+[webkit] {"what":"clang compiles a large file","keys":20,"medianKeyMs":6,"slowestKeyMs":10,"longestMainThreadPauseMs":9}
+  ✓  3 [webkit] › e2e/responsive.e2e.ts:229:1 › Stop during a long build ends the compiler worker, and the next run starts a new one (9.4s)
+  ✓  4 [webkit] › e2e/responsive.e2e.ts:264:1 › Stop during the compiler download ends the compiler worker, and Run starts again (9.3s)
+
+  4 passed (36.3s)

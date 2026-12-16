@@ -1,0 +1,20 @@
+== mutation: sed 's/manifest.toolchain !== runtime/false/' scripts/c23-overlay.ts
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |@klisson/toolchain| test/c23-overlay.test.ts > c23-compat package, refused > when it was built for another compiler
+      Tests  1 failed | 6 passed (7)
+== mutation: sed 's/missing.length > 0/false/' scripts/c23-overlay.ts
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |@klisson/toolchain| test/c23-overlay.test.ts > c23-compat package, refused > when an overlay file changed, is missing or was added
+      Tests  1 failed | 6 passed (7)
+== mutation: sed 's/manifest.formatVersion !== C23_MANIFEST_FORMAT_VERSION/false/' scripts/c23-overlay.ts
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |@klisson/toolchain| test/c23-overlay.test.ts > c23-compat package, refused > when its manifest has another format version
+      Tests  1 failed | 6 passed (7)
+== mutation: sed 's/if (repository === undefined)/if (false)/' scripts/c23-overlay.ts
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |@klisson/toolchain| test/c23-overlay.test.ts > c23-compat package, refused > when it names no GitHub repository
+      Tests  1 failed | 6 passed (7)
+== mutation: sed 's/if (manifest.files\[name\] !== sha256(bytes))/if (false)/' scripts/c23-overlay.ts
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |@klisson/toolchain| test/c23-overlay.test.ts > c23-compat package, refused > when an overlay file changed, is missing or was added
+      Tests  1 failed | 6 passed (7)

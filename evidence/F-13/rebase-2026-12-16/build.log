@@ -1,0 +1,41 @@
+$ pnpm --recursive build
+$ node scripts/bundle.ts && vite build --config check/vite.config.ts
+Bundle c-yowasp-clang-21.1.4-3-91ba56976c38 (manifest SHA-256 96d4037c34d4d216ec094df267d9afce2932e9c903bce3d9e9517008b68a9152)
+  llvm.core.wasm     72.7 MB  gzip  22.1 MB
+  llvm.core2.wasm     0.0 MB  gzip   0.0 MB
+  llvm.core3.wasm     0.0 MB  gzip   0.0 MB
+  llvm.core4.wasm     0.0 MB  gzip   0.0 MB
+  sysroot-c.tar      11.0 MB  gzip   1.4 MB
+  c23-compat.tar      0.3 MB  gzip   0.1 MB
+  NOTICES.txt         0.1 MB  gzip   0.0 MB
+  C sysroot: 539 of 2462 upstream entries; 1923 C++-only entries left out
+  Total gzip 23.6 MB (budget 30.0 MB)
+vite v8.4.1 building client environment for production...
+transforming...
+[plugin rolldown:vite-resolve] Module "node:fs/promises" has been externalized for browser compatibility, imported by "/home/user/website_ide/node_modules/.pnpm/@yowasp+clang@21.1.4-3/node_modules/@yowasp/clang/gen/bundle.js". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+✓ 4 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/check/assets/__vite-browser-external-yD1Qrnfe.js    0.10 kB
+dist/check/index.html                                    1.49 kB │ gzip: 0.71 kB
+dist/check/assets/worker-Ccgwh00H.js                    30.10 kB
+dist/check/assets/bundle-C1ZPyQim.js                   109.67 kB
+dist/check/assets/index-ZYZbwZiZ.js                      2.47 kB │ gzip: 1.18 kB
+
+✓ built in 171ms
+$ vite build
+vite v8.4.1 building client environment for production...
+transforming...
+[plugin rolldown:vite-resolve] Module "node:fs/promises" has been externalized for browser compatibility, imported by "/home/user/website_ide/node_modules/.pnpm/@yowasp+clang@21.1.4-3/node_modules/@yowasp/clang/gen/bundle.js". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+✓ 41 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/assets/__vite-browser-external-yD1Qrnfe.js    0.10 kB
+dist/index.html                                    0.86 kB │ gzip:  0.47 kB
+dist/assets/compiler-worker-BbfXZIE_.js           12.99 kB
+dist/assets/runner-worker-BusCX5En.js             41.31 kB
+dist/assets/bundle-C1ZPyQim.js                   109.67 kB
+dist/assets/index-BCuUItdY.css                     1.71 kB │ gzip:  0.75 kB
+dist/assets/index-6IgubXhj.js                    236.26 kB │ gzip: 74.74 kB
+
+✓ built in 292ms

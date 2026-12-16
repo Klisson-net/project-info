@@ -23,6 +23,19 @@ Task: **F-13.** Done when: the storage contracts define one envelope for every s
 | Planted faults | 19 of 19 caught | `logs/faults.log`, `scripts/results.json` |
 | CI on `bb03b3a` (15 Dec, 13:44 to 13:56 UTC) | all 3 checks green. Unit 553 of 553 (plus C23 check, labs and accuracy); Linux browsers: toolchain 30 of 30, IDE 66 of 66; WebKit on macOS 26: toolchain 10 of 10, IDE 22 of 22 | `ci/format-lint-unit.log`, `ci/typecheck-build-browser-linux.log`, `ci/webkit-macos.log` |
 
+## Rebase on 16 December 2026
+
+PR #29 conflicted with `main` after REL-11 moved the C23 module out (`1ebb386`, `dbba14f`). The commit was rebased onto `dbba14f` as `7764cef`: `.prettierignore`, `README.md` and `tsconfig.json` lost their `c23-compat` lines and kept the storage ones. The repository scan in `inventory-usage.test.ts` then failed locally on a broken link inside a leftover Playwright `test-results` folder; it now skips test and build output folders and does not follow links (part of `7764cef`). Logs in `rebase-2026-12-16/`.
+
+| Check after the rebase | Result | File |
+| --- | --- | --- |
+| format, lint, typecheck, build | pass | `rebase-2026-12-16/format-check.log`, `lint.log`, `typecheck.log`, `build.log` |
+| `pnpm test` | 523 of 523 (the C23 module's tests left with it) | `rebase-2026-12-16/test.log` |
+| Planted faults | 19 of 19 caught | `rebase-2026-12-16/faults.log`, `faults-results.json` |
+| `pnpm test:e2e` | toolchain 30 of 30; IDE 65 of 66: the known WebKit pause test, 305 ms under parallel load (limit 250) | `rebase-2026-12-16/e2e.log` |
+| That test alone, `--workers=1 --repeat-each=3` | 3 of 3 (61, 81, 63 ms) | `rebase-2026-12-16/e2e-webkit-responsive-1worker.log` |
+| CI on `7764cef` | all 3 checks green, WebKit on macOS included | GitHub |
+
 ## Planted faults
 
 `scripts/run-faults.py <repo> scripts/faults.json` plants one fault at a time (file, exact text, replacement), runs `vitest --project @klisson/storage`, records whether it fails, and restores the file. `git status` was clean afterwards. `scripts/results.json` lists the first failing test for each fault.

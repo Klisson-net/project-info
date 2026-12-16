@@ -1,0 +1,180 @@
+[
+  {
+    "id": "no-journal",
+    "file": "packages/storage/src/store.ts",
+    "result": "CAUGHT",
+    "failing": [
+      "× keeps the original bytes until the migrated copy is committed (crash at swap 2, torn: false) 8ms",
+      "× keeps the original bytes until the migrated copy is committed (crash at swap 0, torn: true) 2ms",
+      "× keeps the original bytes until the migrated copy is committed (crash at swap 2, torn: true) 2ms",
+      "× leaves the original byte for byte when the crash comes before the commit 8ms",
+      "× migrates every record of a store after a crash in the middle of the run 1ms"
+    ]
+  },
+  {
+    "id": "journal-dropped-before-commit",
+    "file": "packages/storage/src/store.ts",
+    "result": "CAUGHT",
+    "failing": [
+      "× keeps the original bytes until the migrated copy is committed (crash at swap 2, torn: true) 6ms"
+    ]
+  },
+  {
+    "id": "no-restore-of-torn-record",
+    "file": "packages/storage/src/store.ts",
+    "result": "CAUGHT",
+    "failing": [
+      "× keeps the original bytes until the migrated copy is committed (crash at swap 1, torn: true) 4ms",
+      "× leaves the original byte for byte when the crash comes before the commit 8ms",
+      "× migrates every record of a store after a crash in the middle of the run 2ms"
+    ]
+  },
+  {
+    "id": "no-restore-of-missing-record",
+    "file": "packages/storage/src/store.ts",
+    "result": "CAUGHT",
+    "failing": [
+      "× puts the original back when a crash left the record missing 10ms"
+    ]
+  },
+  {
+    "id": "migration-keeps-revision",
+    "file": "packages/storage/src/store.ts",
+    "result": "CAUGHT",
+    "failing": [
+      "× migrates a record written by Klisson 0.1.0 on first read and commits it 7ms",
+      "× keeps the original bytes until the migrated copy is committed (crash at swap 0, torn: false) 20ms",
+      "× keeps the original bytes until the migrated copy is committed (crash at swap 1, torn: false) 6ms",
+      "× keeps the original bytes until the migrated copy is committed (crash at swap 2, torn: false) 3ms",
+      "× keeps the original bytes until the migrated copy is committed (crash at swap 0, torn: true) 3ms",
+      "× keeps the original bytes until the migrated copy is committed (crash at swap 1, torn: true) 7ms"
+    ]
+  },
+  {
+    "id": "update-ignores-revision",
+    "file": "packages/storage/src/store.ts",
+    "result": "CAUGHT",
+    "failing": [
+      "× refuses an update from a stale revision, as from a second tab, and keeps the newer write 15ms"
+    ]
+  },
+  {
+    "id": "no-profile-check",
+    "file": "packages/storage/src/store.ts",
+    "result": "CAUGHT",
+    "failing": [
+      "× reports a record copied under the wrong profile or ID, without changing it 16ms"
+    ]
+  },
+  {
+    "id": "no-record-id-check",
+    "file": "packages/storage/src/store.ts",
+    "result": "CAUGHT",
+    "failing": [
+      "× refuses \"../rec_00000000000000000000000000000a02\" as a record ID before it reaches the backend 11ms",
+      "× refuses \"\" as a record ID before it reaches the backend 1ms",
+      "× refuses \"rec_A\" as a record ID before it reaches the backend 1ms"
+    ]
+  },
+  {
+    "id": "newer-format-treated-as-current",
+    "file": "packages/storage/src/kinds.ts",
+    "result": "CAUGHT",
+    "failing": [
+      "× reports a newer format version with the release that wrote it 8ms",
+      "× sees a version 2 note as newer from an older release that reads up to version 1 1ms",
+      "× migrates every record and reports each one 9ms",
+      "× keeps a newer format version byte for byte and reports it 1ms",
+      "× keeps a note written by Klisson 0.3.0 when an older 0.2.0 tab opens it 3ms"
+    ]
+  },
+  {
+    "id": "newer-envelope-read",
+    "file": "packages/storage/src/kinds.ts",
+    "result": "CAUGHT",
+    "failing": [
+      "× reports a newer envelope even though its fields are unknown here 9ms",
+      "× migrates every record and reports each one 10ms",
+      "× keeps a newer envelope byte for byte and reports it 1ms"
+    ]
+  },
+  {
+    "id": "migration-chain-unchecked",
+    "file": "packages/storage/src/kinds.ts",
+    "result": "CAUGHT",
+    "failing": [
+      "× refuse a missing migration 3ms",
+      "× refuse a gap 0ms",
+      "× refuse migrations out of order 0ms",
+      "× refuse a migration to a version that does not exist 0ms",
+      "× refuse a migration below the oldest supported version 0ms"
+    ]
+  },
+  {
+    "id": "migration-result-unchecked",
+    "file": "packages/storage/src/kinds.ts",
+    "result": "CAUGHT",
+    "failing": [
+      "× reports it by returning an invalid body and leaves the bytes alone 8ms"
+    ]
+  },
+  {
+    "id": "unregistered-store-opened",
+    "file": "packages/storage/src/inventory.ts",
+    "result": "CAUGHT",
+    "failing": [
+      "× rejects a store that is not in the inventory, before any platform storage is opened 6ms",
+      "× rejects a store that is not registered 3ms"
+    ]
+  },
+  {
+    "id": "user-data-evictable",
+    "file": "packages/storage/src/inventory.ts",
+    "result": "CAUGHT",
+    "failing": [
+      "× refuses an entry with user data the browser may drop 6ms"
+    ]
+  },
+  {
+    "id": "swap-ignores-expected",
+    "file": "packages/storage/src/backend.ts",
+    "result": "CAUGHT",
+    "failing": [
+      "× detects a write that lands between reading and swapping 11ms"
+    ]
+  },
+  {
+    "id": "nan-accepted",
+    "file": "packages/storage/src/json.ts",
+    "result": "CAUGHT",
+    "failing": [
+      "× refuses to write a record that breaks the rules 5ms",
+      "× finds NaN 2ms",
+      "× finds an infinity 0ms"
+    ]
+  },
+  {
+    "id": "encode-unchecked",
+    "file": "packages/storage/src/envelope.ts",
+    "result": "CAUGHT",
+    "failing": [
+      "× refuses to write a record that breaks the rules 4ms"
+    ]
+  },
+  {
+    "id": "unknown-fields-accepted",
+    "file": "packages/storage/src/envelope.ts",
+    "result": "CAUGHT",
+    "failing": [
+      "× reports every problem of a damaged envelope with a code and a pointer 10ms"
+    ]
+  },
+  {
+    "id": "app-uses-local-storage",
+    "file": "apps/ide/src/App.tsx",
+    "result": "CAUGHT",
+    "failing": [
+      "× finds no storage API used outside a registered store's own code 10ms"
+    ]
+  }
+]

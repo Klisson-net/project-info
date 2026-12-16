@@ -1,0 +1,11 @@
+
+Running 3 tests using 1 worker
+
+[webkit] {"what":"the compiler downloads, starts and compiles","keys":79,"medianKeyMs":8,"slowestKeyMs":24,"longestMainThreadPauseMs":61}
+  ✓  1 [webkit] › e2e/responsive.e2e.ts:158:1 › the editor stays usable while the compiler downloads, starts and compiles (4.9s)
+[webkit] {"what":"the compiler downloads, starts and compiles","keys":81,"medianKeyMs":7,"slowestKeyMs":25,"longestMainThreadPauseMs":81}
+  ✓  2 [webkit] › e2e/responsive.e2e.ts:158:1 › the editor stays usable while the compiler downloads, starts and compiles (5.0s)
+[webkit] {"what":"the compiler downloads, starts and compiles","keys":82,"medianKeyMs":7,"slowestKeyMs":25,"longestMainThreadPauseMs":63}
+  ✓  3 [webkit] › e2e/responsive.e2e.ts:158:1 › the editor stays usable while the compiler downloads, starts and compiles (5.1s)
+
+  3 passed (17.2s)

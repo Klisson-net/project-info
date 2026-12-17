@@ -1,0 +1,15 @@
+
+/workspace/scratch/936bc3881790/website_ide/apps/ide/src/App.tsx
+  14:7   error  Use CommandButton with a registered command so mouse and keyboard share availability  no-restricted-syntax
+  14:29  error  Use CommandButton with a registered command so mouse and keyboard share availability  no-restricted-syntax
+
+✖ 2 problems (2 errors, 0 warnings)
+
+
+allow disabled commands => |@klisson/core| test/commands.test.ts > workspace commands > uses the same label, availability and action for a control and its shortcut
+ignore composition => |@klisson/core| test/commands.test.ts > workspace commands > leaves {"isComposing":true} alone
+accept repeat => |@klisson/core| test/commands.test.ts > workspace commands > leaves {"repeat":true} alone
+accept AltGr => |@klisson/core| test/commands.test.ts > workspace commands > leaves {"altKey":true} alone
+silently replace an existing binding => |@klisson/core| test/commands.test.ts > workspace commands > identifies both sides of a conflict, even if one command is disabled
+ignore overrides => |@klisson/core| test/commands.test.ts > workspace commands > accepts a user binding, removes the old one and can unbind it without disabling its button
+7 of 7 caught

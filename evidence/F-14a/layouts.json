@@ -1,0 +1,53 @@
+{
+  "us": {
+    "KeyQ": "q",
+    "KeyY": "y",
+    "Digit1": "1",
+    "run": {
+      "key": "Enter",
+      "code": "Enter",
+      "ctrlKey": true,
+      "shiftKey": false
+    },
+    "stop": {
+      "key": "Enter",
+      "code": "Enter",
+      "ctrlKey": true,
+      "shiftKey": true
+    }
+  },
+  "fr": {
+    "KeyQ": "a",
+    "KeyY": "y",
+    "Digit1": "&",
+    "run": {
+      "key": "Enter",
+      "code": "Enter",
+      "ctrlKey": true,
+      "shiftKey": false
+    },
+    "stop": {
+      "key": "Enter",
+      "code": "Enter",
+      "ctrlKey": true,
+      "shiftKey": true
+    }
+  },
+  "de": {
+    "KeyQ": "q",
+    "KeyY": "z",
+    "Digit1": "1",
+    "run": {
+      "key": "Enter",
+      "code": "Enter",
+      "ctrlKey": true,
+      "shiftKey": false
+    },
+    "stop": {
+      "key": "Enter",
+      "code": "Enter",
+      "ctrlKey": true,
+      "shiftKey": true
+    }
+  }
+}

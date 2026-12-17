@@ -1,0 +1,31 @@
+
+ RUN  v5.1.2 /workspace/scratch/936bc3881790/website_ide
+
+ ✓ |@klisson/core| test/commands.test.ts > workspace commands > uses the same label, availability and action for a control and its shortcut 5ms
+ ✓ |@klisson/core| test/commands.test.ts > workspace commands > resolves macOS defaults separately 0ms
+ ✓ |@klisson/core| test/commands.test.ts > workspace commands > leaves {"ctrlKey":false} alone 0ms
+ ✓ |@klisson/core| test/commands.test.ts > workspace commands > leaves {"metaKey":true} alone 0ms
+ ✓ |@klisson/core| test/commands.test.ts > workspace commands > leaves {"altKey":true} alone 0ms
+ ✓ |@klisson/core| test/commands.test.ts > workspace commands > leaves {"key":"Tab"} alone 0ms
+ ✓ |@klisson/core| test/commands.test.ts > workspace commands > leaves {"isComposing":true} alone 0ms
+ ✓ |@klisson/core| test/commands.test.ts > workspace commands > leaves {"repeat":true} alone 0ms
+ ✓ |@klisson/core| test/commands.test.ts > workspace commands > leaves {"defaultPrevented":true} alone 0ms
+ ✓ |@klisson/core| test/commands.test.ts > workspace commands > accepts a user binding, removes the old one and can unbind it without disabling its button 1ms
+ ✓ |@klisson/core| test/commands.test.ts > workspace commands > allows swapping two bindings in one change 0ms
+ ✓ |@klisson/core| test/commands.test.ts > workspace commands > identifies both sides of a conflict, even if one command is disabled 1ms
+ ✓ |@klisson/core| test/commands.test.ts > workspace commands > rejects an invalid or unsupported chord Enter 0ms
+ ✓ |@klisson/core| test/commands.test.ts > workspace commands > rejects an invalid or unsupported chord Control+ 0ms
+ ✓ |@klisson/core| test/commands.test.ts > workspace commands > rejects an invalid or unsupported chord Control+Alt+K 0ms
+ ✓ |@klisson/core| test/commands.test.ts > workspace commands > rejects an invalid or unsupported chord Control+Shift 0ms
+ ✓ |@klisson/core| test/commands.test.ts > workspace commands > rejects an invalid or unsupported chord Meta+k 0ms
+ ✓ |@klisson/core| test/commands.test.ts > workspace commands > rejects an invalid or unsupported chord Control+/ 0ms
+ ✓ |@klisson/ide| src/App.test.tsx > App > names the workspace and says that nothing is saved yet 2ms
+ ✓ |@klisson/ide| src/App.test.tsx > App > opens with a hello-world main.c, a Run button, an unavailable Stop and a ready status 1ms
+ ✓ |@klisson/ide| src/App.test.tsx > App > has an empty standard input box with a label and a hint 0ms
+ ✓ |@klisson/ide| src/App.test.tsx > App > keeps compiler messages apart from the program's output 0ms
+
+ Test Files  2 passed (2)
+      Tests  22 passed (22)
+   Start at  02:37:04
+   Duration  259ms (import 55%, transform 28%, tests 10%, worker 7%)
+

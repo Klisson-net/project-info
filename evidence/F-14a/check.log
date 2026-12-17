@@ -1,0 +1,21 @@
+chromium 159.0.8154.6
+idle {"version":"4.14.1","violations":[],"passes":34,"incomplete":[["aria-prohibited-attr",[[".output"]]]]}
+running {"version":"4.14.1","violations":[],"passes":36,"incomplete":[["aria-prohibited-attr",[[".output"]]],["color-contrast",[[".stdout"]]]]}
+us Run, Stop, editor focus Stopped the program before it finished. Press Run to start again.
+fr Run, Stop, editor focus Stopped the program before it finished. Press Run to start again.
+de Run, Stop, editor focus Stopped the program before it finished. Press Run to start again.
+stopped-narrow {"version":"4.14.1","violations":[],"passes":36,"incomplete":[["aria-prohibited-attr",[[".output"]]],["color-contrast",[[".stdout"]]]]}
+firefox 159.0
+idle {"version":"4.14.1","violations":[],"passes":34,"incomplete":[["aria-prohibited-attr",[[".output"]]]]}
+running {"version":"4.14.1","violations":[],"passes":35,"incomplete":[["aria-prohibited-attr",[[".output"]]]]}
+us Run, Stop, editor focus Stopped the program before it finished. Press Run to start again.
+fr Run, Stop, editor focus Stopped the program before it finished. Press Run to start again.
+de Run, Stop, editor focus Stopped the program before it finished. Press Run to start again.
+stopped-narrow {"version":"4.14.1","violations":[],"passes":35,"incomplete":[["aria-prohibited-attr",[[".output"]]]]}
+webkit 27.2
+idle {"version":"4.14.1","violations":[],"passes":34,"incomplete":[["aria-prohibited-attr",[[".output"]]]]}
+running {"version":"4.14.1","violations":[],"passes":36,"incomplete":[["aria-prohibited-attr",[[".output"]]],["color-contrast",[[".stdout"]]]]}
+us Run, Stop, editor focus Stopped the program before it finished. Press Run to start again.
+fr Run, Stop, editor focus Stopped the program before it finished. Press Run to start again.
+de Run, Stop, editor focus Stopped the program before it finished. Press Run to start again.
+stopped-narrow {"version":"4.14.1","violations":[],"passes":36,"incomplete":[["aria-prohibited-attr",[[".output"]]],["color-contrast",[[".stdout"]]]]}

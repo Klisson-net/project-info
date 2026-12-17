@@ -1,0 +1,34 @@
+[WebServer] (node:79) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 15 tests using 3 workers
+
+(node:124) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:118) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:117) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [chromium] › e2e/smoke.e2e.ts:3:1 › the production build opens the IDE page without errors (348ms)
+(node:382) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   4 [firefox] › e2e/smoke.e2e.ts:3:1 › the production build opens the IDE page without errors (1.7s)
+(node:757) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   3 [chromium] › e2e/run.e2e.ts:75:1 › the hello-world fixture compiles and runs in a browser that has never loaded the compiler (5.3s)
+  ✓   2 [firefox] › e2e/run.e2e.ts:75:1 › the hello-world fixture compiles and runs in a browser that has never loaded the compiler (7.4s)
+  ✓   5 [webkit] › e2e/run.e2e.ts:75:1 › the hello-world fixture compiles and runs in a browser that has never loaded the compiler (5.1s)
+  ✓   6 [chromium] › e2e/run.e2e.ts:154:1 › later runs reuse the compiler and show how each run ended (6.5s)
+  ✓   7 [firefox] › e2e/run.e2e.ts:154:1 › later runs reuse the compiler and show how each run ended (7.8s)
+  ✓   8 [webkit] › e2e/run.e2e.ts:154:1 › later runs reuse the compiler and show how each run ended (7.3s)
+  ✓   9 [chromium] › e2e/run.e2e.ts:216:1 › a failed compiler download is reported, keeps the draft, and Run tries again (5.3s)
+  ✓  11 [webkit] › e2e/run.e2e.ts:216:1 › a failed compiler download is reported, keeps the draft, and Run tries again (5.4s)
+  ✓  10 [firefox] › e2e/run.e2e.ts:216:1 › a failed compiler download is reported, keeps the draft, and Run tries again (6.9s)
+  ✓  12 [chromium] › e2e/run.e2e.ts:250:1 › a second visit runs with the compiler saved in this browser and downloads nothing (7.9s)
+(node:1567) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  15 [webkit] › e2e/smoke.e2e.ts:3:1 › the production build opens the IDE page without errors (400ms)
+  ✓  13 [webkit] › e2e/run.e2e.ts:250:1 › a second visit runs with the compiler saved in this browser and downloads nothing (8.1s)
+  ✓  14 [firefox] › e2e/run.e2e.ts:250:1 › a second visit runs with the compiler saved in this browser and downloads nothing (9.9s)
+
+  15 passed (34.2s)

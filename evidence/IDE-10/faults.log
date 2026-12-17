@@ -1,0 +1,8 @@
+treat no build as a clean build => |@klisson/ide| src/CompilerMessages.test.tsx > CompilerMessages > distinguishes an absent transcript from a clean build
+use the next row's position => |@klisson/ide| src/CompilerMessages.test.tsx > CompilerMessages > keeps the order of fatal errors, excerpts, carets, notes and unknown text
+keep stale destinations active => |@klisson/ide| src/CompilerMessages.test.tsx > CompilerMessages > shows the old warning without a jump action after editing
+offer a jump for an unknown path => |@klisson/ide| src/CompilerMessages.test.tsx > CompilerMessages > offers no action or hint for other.h:1:1: error: missing
+lose the fatal error style => |@klisson/ide| src/CompilerMessages.test.tsx > CompilerMessages > keeps the order of fatal errors, excerpts, carets, notes and unknown text
+discard the original message => |@klisson/ide| src/CompilerMessages.test.tsx > CompilerMessages > keeps the order of fatal errors, excerpts, carets, notes and unknown text
+advertise a stale shortcut => |@klisson/ide| src/CompilerMessages.test.tsx > CompilerMessages > advertises the next-message command only when there is a current target
+7 of 7 caught

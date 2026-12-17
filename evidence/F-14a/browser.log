@@ -1,0 +1,43 @@
+[WebServer] (node:280) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 24 tests using 3 workers
+
+(node:318) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:319) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:320) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [chromium] › e2e/capabilities.e2e.ts:142:1 › a program works in a folder of its own and cannot leave it (6.6s)
+  ✓   2 [chromium] › e2e/commands.e2e.ts:14:1 › the keyboard starts, stops and reruns the current draft without moving focus (6.7s)
+  ✓   5 [chromium] › e2e/commands.e2e.ts:56:1 › plain Enter, composition, repeat and consumed keys never start a run (278ms)
+(node:778) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   3 [firefox] › e2e/capabilities.e2e.ts:142:1 › a program works in a folder of its own and cannot leave it (7.9s)
+  ✓   4 [chromium] › e2e/capabilities.e2e.ts:173:1 › a program that asks for network access is refused before it starts (5.5s)
+  ✓   7 [firefox] › e2e/capabilities.e2e.ts:173:1 › a program that asks for network access is refused before it starts (6.4s)
+  ✓   6 [firefox] › e2e/commands.e2e.ts:14:1 › the keyboard starts, stops and reruns the current draft without moving focus (7.3s)
+  ✓  10 [firefox] › e2e/commands.e2e.ts:56:1 › plain Enter, composition, repeat and consumed keys never start a run (476ms)
+  ✓   8 [chromium] › e2e/capabilities.e2e.ts:194:1 › a program that imports a function from JavaScript is refused before it starts (4.9s)
+(node:1133) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   9 [firefox] › e2e/capabilities.e2e.ts:194:1 › a program that imports a function from JavaScript is refused before it starts (6.7s)
+  ✓  11 [chromium] › e2e/capabilities.e2e.ts:208:1 › a program that fills its folder gets ENOSPC and a warning of its own (5.9s)
+  ✓  12 [webkit] › e2e/capabilities.e2e.ts:142:1 › a program works in a folder of its own and cannot leave it (5.7s)
+  ✓  13 [firefox] › e2e/capabilities.e2e.ts:208:1 › a program that fills its folder gets ENOSPC and a warning of its own (7.5s)
+  ✓  15 [webkit] › e2e/capabilities.e2e.ts:173:1 › a program that asks for network access is refused before it starts (5.9s)
+  ✓  14 [chromium] › e2e/capabilities.e2e.ts:239:1 › a program that makes too many files gets ENOSPC and the warning says so (6.2s)
+  ✓  17 [webkit] › e2e/capabilities.e2e.ts:194:1 › a program that imports a function from JavaScript is refused before it starts (4.9s)
+  ✓  16 [firefox] › e2e/capabilities.e2e.ts:239:1 › a program that makes too many files gets ENOSPC and the warning says so (6.4s)
+  ✓  18 [chromium] › e2e/capabilities.e2e.ts:267:1 › the folder's room can be raised once, after confirming, until the page is reloaded (9.4s)
+(node:1642) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  19 [webkit] › e2e/capabilities.e2e.ts:208:1 › a program that fills its folder gets ENOSPC and a warning of its own (6.5s)
+  ✓  21 [webkit] › e2e/commands.e2e.ts:14:1 › the keyboard starts, stops and reruns the current draft without moving focus (7.1s)
+  ✓  23 [webkit] › e2e/commands.e2e.ts:56:1 › plain Enter, composition, repeat and consumed keys never start a run (946ms)
+  ✓  22 [webkit] › e2e/capabilities.e2e.ts:239:1 › a program that makes too many files gets ENOSPC and the warning says so (7.3s)
+  ✓  20 [firefox] › e2e/capabilities.e2e.ts:267:1 › the folder's room can be raised once, after confirming, until the page is reloaded (13.0s)
+  ✓  24 [webkit] › e2e/capabilities.e2e.ts:267:1 › the folder's room can be raised once, after confirming, until the page is reloaded (13.2s)
+
+  24 passed (1.0m)

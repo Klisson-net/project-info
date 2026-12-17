@@ -1,0 +1,27 @@
+[WebServer] (node:79) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 5 tests using 1 worker
+
+(node:117) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[webkit] {"what":"the compiler downloads, starts and compiles","keys":98,"medianKeyMs":6,"slowestKeyMs":268,"longestMainThreadPauseMs":233}
+  ✓  1 [webkit] › e2e/responsive.e2e.ts:158:1 › the editor stays usable while the compiler downloads, starts and compiles (8.1s)
+(node:224) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[webkit] {"what":"the compiler downloads, starts and compiles","keys":87,"medianKeyMs":7,"slowestKeyMs":181,"longestMainThreadPauseMs":102}
+  ✓  2 [webkit] › e2e/responsive.e2e.ts:158:1 › the editor stays usable while the compiler downloads, starts and compiles (6.3s)
+(node:331) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[webkit] {"what":"the compiler downloads, starts and compiles","keys":77,"medianKeyMs":6,"slowestKeyMs":70,"longestMainThreadPauseMs":57}
+  ✓  3 [webkit] › e2e/responsive.e2e.ts:158:1 › the editor stays usable while the compiler downloads, starts and compiles (4.9s)
+(node:438) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[webkit] {"what":"the compiler downloads, starts and compiles","keys":78,"medianKeyMs":4,"slowestKeyMs":63,"longestMainThreadPauseMs":92}
+  ✓  4 [webkit] › e2e/responsive.e2e.ts:158:1 › the editor stays usable while the compiler downloads, starts and compiles (5.2s)
+(node:545) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[webkit] {"what":"the compiler downloads, starts and compiles","keys":93,"medianKeyMs":7,"slowestKeyMs":60,"longestMainThreadPauseMs":101}
+  ✓  5 [webkit] › e2e/responsive.e2e.ts:158:1 › the editor stays usable while the compiler downloads, starts and compiles (6.2s)
+
+  5 passed (35.2s)

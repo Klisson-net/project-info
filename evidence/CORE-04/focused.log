@@ -1,0 +1,58 @@
+
+ RUN  v5.1.2 /workspace/scratch/936bc3881790/website_ide
+
+ ✓ |@klisson/core| test/diagnostics.test.ts > sourceMapper > maps line 1, byte column 1 to a caret 2ms
+ ✓ |@klisson/core| test/diagnostics.test.ts > sourceMapper > maps line 1, byte column 4 to a caret 0ms
+ ✓ |@klisson/core| test/diagnostics.test.ts > sourceMapper > maps line 1, byte column 5 to a caret 0ms
+ ✓ |@klisson/core| test/diagnostics.test.ts > sourceMapper > maps line 2, byte column 1 to a caret 0ms
+ ✓ |@klisson/core| test/diagnostics.test.ts > sourceMapper > maps line 2, byte column 2 to a caret 0ms
+ ✓ |@klisson/core| test/diagnostics.test.ts > sourceMapper > maps line 2, byte column 4 to a caret 0ms
+ ✓ |@klisson/core| test/diagnostics.test.ts > sourceMapper > maps line 2, byte column 7 to a caret 0ms
+ ✓ |@klisson/core| test/diagnostics.test.ts > sourceMapper > maps line 2, byte column 11 to a caret 0ms
+ ✓ |@klisson/core| test/diagnostics.test.ts > sourceMapper > maps line 2, byte column 12 to a caret 0ms
+ ✓ |@klisson/core| test/diagnostics.test.ts > sourceMapper > maps line 3, byte column 1 to a caret 0ms
+ ✓ |@klisson/core| test/diagnostics.test.ts > sourceMapper > maps line 4, byte column 1 to a caret 0ms
+ ✓ |@klisson/core| test/diagnostics.test.ts > sourceMapper > maps a half-open range over line endings and an astral character 0ms
+ ✓ |@klisson/core| test/diagnostics.test.ts > sourceMapper > never rounds or clamps line 0, byte column 1 0ms
+ ✓ |@klisson/core| test/diagnostics.test.ts > sourceMapper > never rounds or clamps line 1, byte column 0 0ms
+ ✓ |@klisson/core| test/diagnostics.test.ts > sourceMapper > never rounds or clamps line 1, byte column -1 0ms
+ ✓ |@klisson/core| test/diagnostics.test.ts > sourceMapper > never rounds or clamps line NaN, byte column 1 0ms
+ ✓ |@klisson/core| test/diagnostics.test.ts > sourceMapper > never rounds or clamps line 1, byte column NaN 0ms
+ ✓ |@klisson/core| test/diagnostics.test.ts > sourceMapper > never rounds or clamps line 1, byte column 1 0ms
+ ✓ |@klisson/core| test/diagnostics.test.ts > sourceMapper > never rounds or clamps line 1, byte column 1 0ms
+ ✓ |@klisson/core| test/diagnostics.test.ts > sourceMapper > never rounds or clamps line 1, byte column 2 0ms
+ ✓ |@klisson/core| test/diagnostics.test.ts > sourceMapper > never rounds or clamps line 1, byte column 3 0ms
+ ✓ |@klisson/core| test/diagnostics.test.ts > sourceMapper > never rounds or clamps line 2, byte column 3 0ms
+ ✓ |@klisson/core| test/diagnostics.test.ts > sourceMapper > never rounds or clamps line 2, byte column 5 0ms
+ ✓ |@klisson/core| test/diagnostics.test.ts > sourceMapper > never rounds or clamps line 2, byte column 6 0ms
+ ✓ |@klisson/core| test/diagnostics.test.ts > sourceMapper > never rounds or clamps line 2, byte column 8 0ms
+ ✓ |@klisson/core| test/diagnostics.test.ts > sourceMapper > never rounds or clamps line 2, byte column 9 0ms
+ ✓ |@klisson/core| test/diagnostics.test.ts > sourceMapper > never rounds or clamps line 2, byte column 10 0ms
+ ✓ |@klisson/core| test/diagnostics.test.ts > sourceMapper > never rounds or clamps line 1, byte column 6 0ms
+ ✓ |@klisson/core| test/diagnostics.test.ts > sourceMapper > never rounds or clamps line 2, byte column 13 0ms
+ ✓ |@klisson/core| test/diagnostics.test.ts > sourceMapper > never rounds or clamps line 4, byte column 2 0ms
+ ✓ |@klisson/core| test/diagnostics.test.ts > sourceMapper > never rounds or clamps line 5, byte column 1 0ms
+ ✓ |@klisson/core| test/diagnostics.test.ts > sourceMapper > never rounds or clamps line 9007199254740991, byte column 1 0ms
+ ✓ |@klisson/core| test/diagnostics.test.ts > sourceMapper > rejects a backwards range or invalid text before a column 0ms
+ ✓ |@klisson/core| test/diagnostics.test.ts > sourceMapper > distinguishes directories, case and normalization, even in reverse diagnostic order 0ms
+ ✓ |@klisson/core| test/diagnostics.test.ts > sourceMapper > refuses ambiguous paths 0ms
+ ✓ |@klisson/core| test/diagnostics.test.ts > sourceMapper > refuses "" even if supplied by a caller 0ms
+ ✓ |@klisson/core| test/diagnostics.test.ts > sourceMapper > refuses "/a.c" even if supplied by a caller 0ms
+ ✓ |@klisson/core| test/diagnostics.test.ts > sourceMapper > refuses "src/../a.c" even if supplied by a caller 0ms
+ ✓ |@klisson/core| test/diagnostics.test.ts > sourceMapper > refuses "a//b.c" even if supplied by a caller 0ms
+ ✓ |@klisson/core| test/diagnostics.test.ts > sourceMapper > refuses "./a.c" even if supplied by a caller 0ms
+ ✓ |@klisson/core| test/diagnostics.test.ts > sourceMapper > refuses "C:/a.c" even if supplied by a caller 0ms
+ ✓ |@klisson/core| test/diagnostics.test.ts > sourceMapper > refuses "a\\b.c" even if supplied by a caller 0ms
+ ✓ |@klisson/core| test/diagnostics.test.ts > sourceMapper > refuses "a\u0000b.c" even if supplied by a caller 0ms
+ ✓ |@klisson/core| test/diagnostics.test.ts > sourceMapper > refuses "a\nb.c" even if supplied by a caller 0ms
+ ✓ |@klisson/browser-runtime| test/diagnostics.test.ts > Clang diagnostics > maps real errors in an included header and its translation unit to separate files 186ms
+ ✓ |@klisson/browser-runtime| test/diagnostics.test.ts > Clang diagnostics > keeps a successful build's warning and its exact message 189ms
+ ✓ |@klisson/browser-runtime| test/diagnostics.test.ts > Clang diagnostics > maps a missing include to the directive, never the missing file 37ms
+ ✓ |@klisson/browser-runtime| test/diagnostics.test.ts > Clang diagnostics > reports a linker failure without inventing a source position 74ms
+ ✓ |@klisson/browser-runtime| test/diagnostics.test.ts > Clang diagnostics > retains unknown and invalid locations as non-navigable messages 1ms
+
+ Test Files  2 passed (2)
+      Tests  49 passed (49)
+   Start at  02:28:56
+   Duration  998ms (tests 94%, import 4%, transform 2%, worker 1%)
+

@@ -1,0 +1,55 @@
+[WebServer] (node:290) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 5 tests using 1 worker
+
+(node:328) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[webkit] {"what":"the compiler downloads, starts and compiles","keys":95,"medianKeyMs":7,"slowestKeyMs":49,"longestMainThreadPauseMs":35}
+  ✓  1 [webkit] › e2e/responsive.e2e.ts:158:1 › the editor stays usable while the compiler downloads, starts and compiles (6.1s)
+(node:434) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[webkit] {"what":"the compiler downloads, starts and compiles","keys":83,"medianKeyMs":7,"slowestKeyMs":79,"longestMainThreadPauseMs":96}
+  ✓  2 [webkit] › e2e/responsive.e2e.ts:158:1 › the editor stays usable while the compiler downloads, starts and compiles (5.8s)
+(node:540) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[webkit] {"what":"the compiler downloads, starts and compiles","keys":82,"medianKeyMs":6,"slowestKeyMs":143,"longestMainThreadPauseMs":134}
+  ✓  3 [webkit] › e2e/responsive.e2e.ts:158:1 › the editor stays usable while the compiler downloads, starts and compiles (5.7s)
+(node:646) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[webkit] {"what":"the compiler downloads, starts and compiles","keys":78,"medianKeyMs":6,"slowestKeyMs":109,"longestMainThreadPauseMs":90}
+  ✓  4 [webkit] › e2e/responsive.e2e.ts:158:1 › the editor stays usable while the compiler downloads, starts and compiles (5.3s)
+(node:752) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[webkit] {"what":"the compiler downloads, starts and compiles","keys":81,"medianKeyMs":6,"slowestKeyMs":54,"longestMainThreadPauseMs":255}
+  ✘  5 [webkit] › e2e/responsive.e2e.ts:158:1 › the editor stays usable while the compiler downloads, starts and compiles (5.8s)
+
+
+  1) [webkit] › e2e/responsive.e2e.ts:158:1 › the editor stays usable while the compiler downloads, starts and compiles 
+
+    Error: longest main-thread pause while the compiler downloads, starts and compiles
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 250
+    Received:   255
+
+      137 |   expect(medianKey, `median key while ${what}`).toBeLessThan(MAX_MEDIAN_KEY_MS);
+      138 |   expect(slowestKey, `slowest key while ${what}`).toBeLessThan(MAX_KEY_MS);
+    > 139 |   expect(typing.longestPauseMs, `longest main-thread pause while ${what}`).toBeLessThan(
+          |                                                                            ^
+      140 |     MAX_MAIN_THREAD_PAUSE_MS,
+      141 |   );
+      142 | }
+        at expectUsable (/workspace/scratch/936bc3881790/control-build/apps/ide/e2e/responsive.e2e.ts:139:76)
+        at /workspace/scratch/936bc3881790/control-build/apps/ide/e2e/responsive.e2e.ts:168:3
+
+    Error Context: test-results/responsive.e2e.ts-the-edit-393de-wnloads-starts-and-compiles-webkit-repeat4/error-context.md
+
+  1 failed
+    [webkit] › e2e/responsive.e2e.ts:158:1 › the editor stays usable while the compiler downloads, starts and compiles 
+  4 passed (33.1s)
+Error: ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL
+
+  × "pnpm recursive exec" failed in /workspace/scratch/936bc3881790/control-build/apps/ide
+

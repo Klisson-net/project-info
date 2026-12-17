@@ -1,0 +1,22 @@
+[WebServer] (node:957) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 9 tests using 3 workers
+
+(node:995) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:997) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:996) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 [webkit] › e2e/diagnostics.e2e.ts:23:1 › jump by keyboard to an error after UTF-8 text, fix it and rerun (10.0s)
+  ✓  2 [chromium] › e2e/diagnostics.e2e.ts:23:1 › jump by keyboard to an error after UTF-8 text, fix it and rerun (10.6s)
+  ✓  1 [firefox] › e2e/diagnostics.e2e.ts:23:1 › jump by keyboard to an error after UTF-8 text, fix it and rerun (13.1s)
+  ✓  4 [webkit] › e2e/diagnostics.e2e.ts:55:1 › warnings navigate, including off-screen, and program output stays inert (9.3s)
+  ✓  5 [chromium] › e2e/diagnostics.e2e.ts:55:1 › warnings navigate, including off-screen, and program output stays inert (9.2s)
+  ✓  6 [firefox] › e2e/diagnostics.e2e.ts:55:1 › warnings navigate, including off-screen, and program output stays inert (9.5s)
+  ✓  7 [webkit] › e2e/diagnostics.e2e.ts:93:1 › an edit before compilation ends cannot redirect a diagnostic to the new draft (7.6s)
+  ✓  8 [chromium] › e2e/diagnostics.e2e.ts:93:1 › an edit before compilation ends cannot redirect a diagnostic to the new draft (8.1s)
+  ✓  9 [firefox] › e2e/diagnostics.e2e.ts:93:1 › an edit before compilation ends cannot redirect a diagnostic to the new draft (9.2s)
+
+  9 passed (34.1s)

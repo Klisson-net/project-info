@@ -1,0 +1,32 @@
+{
+  "us": {
+    "KeyQ": "q",
+    "KeyY": "y",
+    "Digit1": "1",
+    "next": {
+      "key": "F8",
+      "code": "F8",
+      "ctrlKey": true
+    }
+  },
+  "fr": {
+    "KeyQ": "a",
+    "KeyY": "y",
+    "Digit1": "&",
+    "next": {
+      "key": "F8",
+      "code": "F8",
+      "ctrlKey": true
+    }
+  },
+  "de": {
+    "KeyQ": "q",
+    "KeyY": "z",
+    "Digit1": "1",
+    "next": {
+      "key": "F8",
+      "code": "F8",
+      "ctrlKey": true
+    }
+  }
+}

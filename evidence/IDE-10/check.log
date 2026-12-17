@@ -1,0 +1,48 @@
+firefox 159.0
+One compiler jump, no output actions [["stdout","rgb(251, 251, 254)","normal"],["stderr","rgb(255, 155, 122)","italic"]]
+streams {"version":"4.14.1","passes":34,"violations":[],"incomplete":[]}
+us Ctrl+F8 focused the error
+fr Ctrl+F8 focused the error
+de Ctrl+F8 focused the error
+error {"version":"4.14.1","passes":35,"violations":[],"incomplete":[]}
+Error offset 89 scroe
+stale {"version":"4.14.1","passes":35,"violations":[],"incomplete":[]}
+warning {"version":"4.14.1","passes":35,"violations":[],"incomplete":[]}
+narrow {"version":"4.14.1","passes":35,"violations":[],"incomplete":[]}
+main.c:1:28: error: use of undeclared identifier 'wrong' => 25 wrong
+main.c:2:25: error: use of undeclared identifier 'bad_name' => 47 SCORE
+main.c:1:15: note: expanded from macro 'SCORE' => 14 bad_name
+main.c:1:223: error: use of undeclared identifier 'unknown' => 221 unknown
+Editor scrolled horizontally. No document overflow.
+chromium 159.0.8154.6
+One compiler jump, no output actions [["stdout","rgb(255, 255, 255)","normal"],["stderr","rgb(255, 155, 122)","italic"]]
+streams {"version":"4.14.1","passes":34,"violations":[],"incomplete":[]}
+us Ctrl+F8 focused the error
+fr Ctrl+F8 focused the error
+de Ctrl+F8 focused the error
+error {"version":"4.14.1","passes":35,"violations":[],"incomplete":[]}
+Error offset 89 scroe
+stale {"version":"4.14.1","passes":35,"violations":[],"incomplete":[]}
+warning {"version":"4.14.1","passes":35,"violations":[],"incomplete":[]}
+narrow {"version":"4.14.1","passes":35,"violations":[],"incomplete":[]}
+main.c:1:28: error: use of undeclared identifier 'wrong' => 25 wrong
+main.c:2:25: error: use of undeclared identifier 'bad_name' => 47 SCORE
+main.c:1:15: note: expanded from macro 'SCORE' => 14 bad_name
+main.c:1:223: error: use of undeclared identifier 'unknown' => 221 unknown
+Editor scrolled horizontally. No document overflow.
+webkit 27.2
+One compiler jump, no output actions [["stdout","rgb(255, 255, 255)","normal"],["stderr","rgb(255, 155, 122)","italic"]]
+streams {"version":"4.14.1","passes":34,"violations":[],"incomplete":[]}
+us Ctrl+F8 focused the error
+fr Ctrl+F8 focused the error
+de Ctrl+F8 focused the error
+error {"version":"4.14.1","passes":35,"violations":[],"incomplete":[]}
+Error offset 89 scroe
+stale {"version":"4.14.1","passes":35,"violations":[],"incomplete":[]}
+warning {"version":"4.14.1","passes":35,"violations":[],"incomplete":[]}
+narrow {"version":"4.14.1","passes":35,"violations":[],"incomplete":[]}
+main.c:1:28: error: use of undeclared identifier 'wrong' => 25 wrong
+main.c:2:25: error: use of undeclared identifier 'bad_name' => 47 SCORE
+main.c:1:15: note: expanded from macro 'SCORE' => 14 bad_name
+main.c:1:223: error: use of undeclared identifier 'unknown' => 221 unknown
+Editor scrolled horizontally. No document overflow.

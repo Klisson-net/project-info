@@ -1,0 +1,18 @@
+
+ RUN  v5.1.2 /workspace/scratch/936bc3881790/website_ide
+
+ ✓ |@klisson/ide| src/CompilerMessages.test.tsx > CompilerMessages > distinguishes an absent transcript from a clean build 9ms
+ ✓ |@klisson/ide| src/CompilerMessages.test.tsx > CompilerMessages > keeps the order of fatal errors, excerpts, carets, notes and unknown text 2ms
+ ✓ |@klisson/ide| src/CompilerMessages.test.tsx > CompilerMessages > escapes compiler text including apparent HTML in a clickable header 1ms
+ ✓ |@klisson/ide| src/CompilerMessages.test.tsx > CompilerMessages > offers no action or hint for other.h:1:1: error: missing 1ms
+ ✓ |@klisson/ide| src/CompilerMessages.test.tsx > CompilerMessages > offers no action or hint for main.c:1:99: error: past end 1ms
+ ✓ |@klisson/ide| src/CompilerMessages.test.tsx > CompilerMessages > offers no action or hint for wasm-ld: error: unresolved 0ms
+ ✓ |@klisson/ide| src/CompilerMessages.test.tsx > CompilerMessages > offers no action or hint for unrecognised text 1ms
+ ✓ |@klisson/ide| src/CompilerMessages.test.tsx > CompilerMessages > advertises the next-message command only when there is a current target 1ms
+ ✓ |@klisson/ide| src/CompilerMessages.test.tsx > CompilerMessages > shows the old warning without a jump action after editing 0ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  09:16:45
+   Duration  272ms (import 53%, transform 30%, tests 14%, worker 3%)
+

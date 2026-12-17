@@ -1,0 +1,9 @@
+count astral characters as one UTF-16 unit => |@klisson/core| test/diagnostics.test.ts > sourceMapper > maps line 2, byte column 11 to a caret
+undercount accented letters => |@klisson/core| test/diagnostics.test.ts > sourceMapper > maps line 2, byte column 4 to a caret
+round a split byte up => |@klisson/core| test/diagnostics.test.ts > sourceMapper > never rounds or clamps line 1, byte column 2
+accept reversed ranges => |@klisson/core| test/diagnostics.test.ts > sourceMapper > rejects a backwards range or invalid text before a column
+choose the last duplicate => |@klisson/core| test/diagnostics.test.ts > sourceMapper > refuses ambiguous paths
+lose quoted header locations => |@klisson/browser-runtime| test/diagnostics.test.ts > Clang diagnostics > maps real errors in an included header and its translation unit to separate files
+treat source excerpts as messages => |@klisson/browser-runtime| test/diagnostics.test.ts > Clang diagnostics > retains unknown and invalid locations as non-navigable messages
+shift all Clang columns => |@klisson/browser-runtime| test/diagnostics.test.ts > Clang diagnostics > maps real errors in an included header and its translation unit to separate files
+8 of 8 caught

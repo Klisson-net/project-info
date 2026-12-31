@@ -1,0 +1,15 @@
+vite v8.4.1 building client environment for studio...
+transforming...
+[plugin rolldown:vite-resolve] Module "node:fs/promises" has been externalized for browser compatibility, imported by "/tmp/wt/pr23/node_modules/.pnpm/@yowasp+clang@21.1.4-3/node_modules/@yowasp/clang/gen/bundle.js". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+✓ 41 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/studio/assets/__vite-browser-external-yD1Qrnfe.js    0.10 kB
+dist/studio/studio.html                                   0.73 kB │ gzip:   0.39 kB
+dist/studio/assets/compiler-worker-K0T6ZrGk.js           12.18 kB
+dist/studio/assets/runner-worker-Zt2zB9AD.js             15.76 kB
+dist/studio/assets/bundle-C1ZPyQim.js                   109.67 kB
+dist/studio/assets/studio-B9yTHdVe.css                   21.14 kB │ gzip:   5.76 kB
+dist/studio/assets/studio-BmH6POQo.js                   475.36 kB │ gzip: 243.92 kB
+
+✓ built in 205ms

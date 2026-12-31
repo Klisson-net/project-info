@@ -1,0 +1,13 @@
+$ vitest run
+
+ RUN  v5.1.2 /tmp/wt/combo
+
+
+ Test Files  20 passed (20)
+      Tests  228 passed (228)
+   Start at  02:42:42
+   Duration  8.34s (tests 82%, transform 10%, import 7%, worker 1%)
+
+    Isolate  20 workers spawned · ~274ms startup each (spawn + environment, per file)
+             at least ~1.55s faster with isolate: false — reuses workers across files instead of one per file
+

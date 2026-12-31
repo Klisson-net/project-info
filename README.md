@@ -7,7 +7,12 @@
 
 Klisson (pronounced /kli.sɔ̃/, "K-Li-SSON") is a planned, free C and C++ workspace for the browser and desktop. Choose the language standard your class or project uses, run the program on your own computer, and take your files with you. The name comes from the *calisson* (/ka.li.sɔ̃/), the almond sweet from Aix-en-Provence in the south of France.
 
-**Project stage — design.** This repository holds Klisson's product and engineering documentation. The IDE, notebook runner and Academy described here are planned. **TypeScript is the primary web language; Rust is reserved for native integration and justified performance-critical components.** Stability, security and professional code quality apply from the first prototype.
+> [!IMPORTANT]
+> **Klisson continues as [Clover Notebook](https://clover-notebook.net/)**, a free and open source C and C++ environment for the browser and the desktop. The work goes on there. By December 2026, Klisson had a working preview of its [browser IDE](https://github.com/Klisson-net/website_ide), which compiles and runs one C17 file in the browser. This handbook stays here as a record of its design, decisions and [test evidence](evidence/README.md), and describes the plans as they stood then.
+>
+> Clover Notebook's code is at [clover-notebook on GitHub](https://github.com/clover-notebook). It uses [C23_compat](https://github.com/S-L-A-K-E-R/C23_compat), the C23 library made for Klisson, which stays maintained.
+
+**Project stage — design and a first preview.** This repository holds Klisson's product and engineering documentation. Beyond the browser preview, the IDE, notebook runner and Academy described here are plans. **TypeScript is the primary web language; Rust is reserved for native integration and justified performance-critical components.** Stability, security and professional code quality apply from the first prototype.
 
 ## What you will be able to do
 

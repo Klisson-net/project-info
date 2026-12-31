@@ -1,6 +1,6 @@
 # WEB-07 evidence: standard input and bounded, separated output streams
 
-> **Archived** on 2026-12-09 from the project's working files. Apart from this note and the CI rows, text files are unchanged; the screenshots were re-encoded as 256-colour PNG (1.6 MB instead of 4.2 MB). PR #20 was merged on 2026-12-09 by rebase as website_ide [`74994db`](https://github.com/Klisson-net/website_ide/commit/74994db9d55fcc3008beeab23650a94aa34b9985f6f036e94c1a98d2be5a48e5); `a8c901e` below is the branch commit.
+> **Archived** on 2026-12-09 from the project's working files. Apart from this note and the CI rows, text files are unchanged; the screenshots were re-encoded as 256-colour PNG (1.6 MB instead of 4.2 MB). PR #20 was merged on 2026-12-09 by rebase as website_ide [`74994db`](https://github.com/Klisson-net/website_ide/commit/74994db9d55fcc3008beeab23650a94aa34b9985f6f036e94c1a98d2be5a48e5); `a8c901e` below is the branch commit. The WebKit-on-macOS check did run on `main` after the merge, and passed: see [macos-ci-2026-12-09](macos-ci-2026-12-09/README.md) (added 2026-12-31).
 
 Task: WEB-07, "Add stdin and stream capture". Done when a sample program consumes input and emits separated, bounded streams.
 

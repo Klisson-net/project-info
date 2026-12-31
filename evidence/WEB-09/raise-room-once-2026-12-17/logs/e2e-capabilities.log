@@ -1,0 +1,23 @@
+
+Running 18 tests using 2 workers
+
+  ✓   2 [chromium] › e2e/capabilities.e2e.ts:142:1 › a program works in a folder of its own and cannot leave it (8.5s)
+  ✓   1 [firefox] › e2e/capabilities.e2e.ts:142:1 › a program works in a folder of its own and cannot leave it (10.0s)
+  ✓   3 [chromium] › e2e/capabilities.e2e.ts:173:1 › a program that asks for network access is refused before it starts (6.0s)
+  ✓   4 [firefox] › e2e/capabilities.e2e.ts:173:1 › a program that asks for network access is refused before it starts (7.4s)
+  ✓   5 [chromium] › e2e/capabilities.e2e.ts:194:1 › a program that imports a function from JavaScript is refused before it starts (5.6s)
+  ✓   6 [firefox] › e2e/capabilities.e2e.ts:194:1 › a program that imports a function from JavaScript is refused before it starts (7.5s)
+  ✓   7 [chromium] › e2e/capabilities.e2e.ts:208:1 › a program that fills its folder gets ENOSPC and a warning of its own (6.9s)
+  ✓   9 [chromium] › e2e/capabilities.e2e.ts:239:1 › a program that makes too many files gets ENOSPC and the warning says so (6.2s)
+  ✓   8 [firefox] › e2e/capabilities.e2e.ts:208:1 › a program that fills its folder gets ENOSPC and a warning of its own (8.0s)
+  ✓  11 [firefox] › e2e/capabilities.e2e.ts:239:1 › a program that makes too many files gets ENOSPC and the warning says so (7.3s)
+  ✓  10 [chromium] › e2e/capabilities.e2e.ts:267:1 › the folder's room can be raised once, after confirming, until the page is reloaded (9.7s)
+  ✓  12 [firefox] › e2e/capabilities.e2e.ts:267:1 › the folder's room can be raised once, after confirming, until the page is reloaded (12.3s)
+  ✓  13 [webkit] › e2e/capabilities.e2e.ts:142:1 › a program works in a folder of its own and cannot leave it (11.9s)
+  ✓  14 [webkit] › e2e/capabilities.e2e.ts:173:1 › a program that asks for network access is refused before it starts (6.1s)
+  ✓  15 [webkit] › e2e/capabilities.e2e.ts:194:1 › a program that imports a function from JavaScript is refused before it starts (5.8s)
+  ✓  16 [webkit] › e2e/capabilities.e2e.ts:208:1 › a program that fills its folder gets ENOSPC and a warning of its own (6.1s)
+  ✓  17 [webkit] › e2e/capabilities.e2e.ts:239:1 › a program that makes too many files gets ENOSPC and the warning says so (5.8s)
+  ✓  18 [webkit] › e2e/capabilities.e2e.ts:267:1 › the folder's room can be raised once, after confirming, until the page is reloaded (13.5s)
+
+  18 passed (1.8m)

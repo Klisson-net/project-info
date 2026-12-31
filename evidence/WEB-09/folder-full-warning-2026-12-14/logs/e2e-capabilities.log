@@ -1,0 +1,20 @@
+
+Running 15 tests using 2 workers
+
+  ✓   1 [chromium] › e2e/capabilities.e2e.ts:138:1 › a program works in a folder of its own and cannot leave it (5.4s)
+  ✓   2 [firefox] › e2e/capabilities.e2e.ts:138:1 › a program works in a folder of its own and cannot leave it (7.4s)
+  ✓   3 [chromium] › e2e/capabilities.e2e.ts:169:1 › a program that asks for network access is refused before it starts (4.9s)
+  ✓   4 [firefox] › e2e/capabilities.e2e.ts:169:1 › a program that asks for network access is refused before it starts (6.3s)
+  ✓   5 [chromium] › e2e/capabilities.e2e.ts:190:1 › a program that imports a function from JavaScript is refused before it starts (5.0s)
+  ✓   6 [firefox] › e2e/capabilities.e2e.ts:190:1 › a program that imports a function from JavaScript is refused before it starts (7.0s)
+  ✓   7 [chromium] › e2e/capabilities.e2e.ts:204:1 › a program that fills its folder gets ENOSPC and a warning of its own (6.5s)
+  ✓   9 [chromium] › e2e/capabilities.e2e.ts:234:1 › a program that makes too many files gets ENOSPC and the warning says so (6.1s)
+  ✓   8 [firefox] › e2e/capabilities.e2e.ts:204:1 › a program that fills its folder gets ENOSPC and a warning of its own (7.4s)
+  ✓  10 [webkit] › e2e/capabilities.e2e.ts:138:1 › a program works in a folder of its own and cannot leave it (7.8s)
+  ✓  11 [firefox] › e2e/capabilities.e2e.ts:234:1 › a program that makes too many files gets ENOSPC and the warning says so (8.0s)
+  ✓  12 [webkit] › e2e/capabilities.e2e.ts:169:1 › a program that asks for network access is refused before it starts (5.6s)
+  ✓  13 [webkit] › e2e/capabilities.e2e.ts:190:1 › a program that imports a function from JavaScript is refused before it starts (4.7s)
+  ✓  14 [webkit] › e2e/capabilities.e2e.ts:204:1 › a program that fills its folder gets ENOSPC and a warning of its own (5.0s)
+  ✓  15 [webkit] › e2e/capabilities.e2e.ts:234:1 › a program that makes too many files gets ENOSPC and the warning says so (4.8s)
+
+  15 passed (57.7s)
